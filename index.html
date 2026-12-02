@@ -1251,7 +1251,38 @@ html:fullscreen .topbar{
  .top-actions{display:flex;grid-template-columns:none;width:auto;gap:5px}
  .top-actions .btn{width:auto;padding:8px 9px;font-size:10px}
 }
-\n</style>
+\n
+/* HALAMAN FOTO TAMBAHAN: full-width, tanpa judul/editor, mengikuti format foto lama */
+#page-photoqa3 .photo-title-editor,#page-photoqa4 .photo-title-editor,#page-photoqa5 .photo-title-editor,
+#page-photo5 .photo-title-editor,#page-photo6 .photo-title-editor,#page-photo7 .photo-title-editor,#page-photo8 .photo-title-editor,
+#page-photoqa3 .photo-title,#page-photoqa4 .photo-title,#page-photoqa5 .photo-title,
+#page-photo5 .photo-title,#page-photo6 .photo-title,#page-photo7 .photo-title,#page-photo8 .photo-title{display:none!important}
+#page-photoqa3,#page-photoqa4,#page-photoqa5,#page-photo5,#page-photo6,#page-photo7,#page-photo8{margin:0!important;padding:0!important}
+#page-photoqa3 .photo-paper,#page-photoqa4 .photo-paper,#page-photoqa5 .photo-paper,
+#page-photo5 .photo-paper,#page-photo6 .photo-paper,#page-photo7 .photo-paper,#page-photo8 .photo-paper{
+ width:100%;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none
+}
+#page-photoqa3 .photo-paper img,#page-photoqa4 .photo-paper img,#page-photoqa5 .photo-paper img,
+#page-photo5 .photo-paper img,#page-photo6 .photo-paper img,#page-photo7 .photo-paper img,#page-photo8 .photo-paper img{
+ display:block;width:100%;max-width:100%;height:auto;margin:0;object-fit:contain
+}
+@media print{
+ #page-photoqa3 .photo-paper,#page-photoqa4 .photo-paper,#page-photoqa5 .photo-paper,
+ #page-photo5 .photo-paper,#page-photo6 .photo-paper,#page-photo7 .photo-paper,#page-photo8 .photo-paper{padding:0;border:0;box-shadow:none}
+}
+/* FINISHING VISUAL: refined presentation polish */
+.app{isolation:isolate}
+.topbar:after{content:"";position:absolute;left:20px;right:20px;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(97,217,232,.42),rgba(66,165,255,.28),transparent);pointer-events:none}
+.sidebar{backdrop-filter:blur(12px)}
+.nav{min-height:42px}
+.nav.active{position:relative}
+.nav.active:after{content:"";position:absolute;right:10px;top:50%;width:5px;height:5px;border-radius:50%;background:#72e2eb;box-shadow:0 0 10px #72e2eb;transform:translateY(-50%)}
+.page-head h2{text-shadow:0 5px 24px rgba(66,165,255,.12)}
+.card,.report-paper,.photo-paper{transition:box-shadow .2s ease,border-color .2s ease}
+.status{padding:9px 12px;border:1px solid rgba(133,177,216,.12);border-radius:12px;background:rgba(8,24,41,.48)}
+@media(max-width:900px){.sidebar{padding:7px}.nav-list{padding-bottom:9px;scroll-snap-type:x proximity}.nav{scroll-snap-align:start}.nav.active:after{right:6px}}
+
+</style>
 </head>
 
 <body>
@@ -1311,19 +1342,26 @@ html:fullscreen .topbar{
   <button class="nav" data-page="introqm"><span class="num">02</span> ✦ OPENING PRESENTATION QM</button>
   <button class="nav" data-page="photoqa"><span class="num">03</span> ▧ GAMBARQA.jpg</button>
   <button class="nav" data-page="photoqa2"><span class="num">04</span> ▧ GAMBARQA2.jpg</button>
-  <button class="nav" data-page="overview"><span class="num">05</span> ◫ QUALITY OVERVIEW</button>
-  <button class="nav" data-page="trend"><span class="num">06</span> ↗ DEFECT TREND</button>
-  <button class="nav" data-page="machine"><span class="num">07</span> ⚙ MACHINE ANALYSIS</button>
-  <button class="nav" data-page="product"><span class="num">08</span> ◈ PRODUCT ANALYSIS</button>
-  <button class="nav" data-page="defect"><span class="num">09</span> ◉ DEFECT BREAKDOWN</button>
-  <button class="nav" data-page="data"><span class="num">10</span> ▤ DATA SUMMARY</button>
-  <button class="nav" data-page="operator"><span class="num">11</span> ★ TOP 10 OPERATOR</button>
-  <button class="nav" data-page="handling"><span class="num">12</span> ◈ DEFECT HANDLING</button>
-  <button class="nav" data-page="photo1"><span class="num">13</span> ▧ GAMBAR1.jpg</button>
-  <button class="nav" data-page="photo2"><span class="num">14</span> ▧ GAMBAR2.jpg</button>
-  <button class="nav" data-page="photo3"><span class="num">15</span> ▧ GAMBAR3.jpg</button>
-  <button class="nav" data-page="photo4"><span class="num">16</span> ▧ GAMBAR4.jpg</button>
-  <button class="nav" data-page="closing"><span class="num">17</span> ✦ CLOSING PRESENTATION</button>
+  <button class="nav" data-page="photoqa3"><span class="num">05</span> ▧ GAMBARQA3.jpg</button>
+  <button class="nav" data-page="photoqa4"><span class="num">06</span> ▧ GAMBARQA4.jpg</button>
+  <button class="nav" data-page="photoqa5"><span class="num">07</span> ▧ GAMBARQA5.jpg</button>
+  <button class="nav" data-page="overview"><span class="num">08</span> ◫ QUALITY OVERVIEW</button>
+  <button class="nav" data-page="trend"><span class="num">09</span> ↗ DEFECT TREND</button>
+  <button class="nav" data-page="machine"><span class="num">10</span> ⚙ MACHINE ANALYSIS</button>
+  <button class="nav" data-page="product"><span class="num">11</span> ◈ PRODUCT ANALYSIS</button>
+  <button class="nav" data-page="defect"><span class="num">12</span> ◉ DEFECT BREAKDOWN</button>
+  <button class="nav" data-page="data"><span class="num">13</span> ▤ DATA SUMMARY</button>
+  <button class="nav" data-page="operator"><span class="num">14</span> ★ TOP 10 OPERATOR</button>
+  <button class="nav" data-page="handling"><span class="num">15</span> ◈ DEFECT HANDLING</button>
+  <button class="nav" data-page="photo1"><span class="num">16</span> ▧ GAMBAR1.jpg</button>
+  <button class="nav" data-page="photo2"><span class="num">17</span> ▧ GAMBAR2.jpg</button>
+  <button class="nav" data-page="photo3"><span class="num">18</span> ▧ GAMBAR3.jpg</button>
+  <button class="nav" data-page="photo4"><span class="num">19</span> ▧ GAMBAR4.jpg</button>
+  <button class="nav" data-page="photo5"><span class="num">20</span> ▧ GAMBAR5.jpg</button>
+  <button class="nav" data-page="photo6"><span class="num">21</span> ▧ GAMBAR6.jpg</button>
+  <button class="nav" data-page="photo7"><span class="num">22</span> ▧ GAMBAR7.jpg</button>
+  <button class="nav" data-page="photo8"><span class="num">23</span> ▧ GAMBAR8.jpg</button>
+  <button class="nav" data-page="closing"><span class="num">24</span> ✦ CLOSING PRESENTATION</button>
  </div>
 
  <div class="side-foot">QUALITY MANAGEMENT<br>Data source: Google Spreadsheet · QM / QLTY</div>
@@ -1394,7 +1432,52 @@ html:fullscreen .topbar{
  </div>
 </section>
 
-<!-- HALAMAN 04: QUALITY OVERVIEW -->
+<!-- HALAMAN GAMBAR QA 3 -->
+<section class="page hidden" id="page-photoqa3">
+ <div class="photo-title-editor no-print">
+  <label>JUDUL GAMBAR QA 3
+   <input id="photoqa3-title-input" value="DOKUMENTASI QUALITY ASSURANCE 3" placeholder="Masukkan judul gambar">
+  </label>
+ </div>
+ <div class="photo-paper">
+  <h2 class="photo-title" id="photoqa3-title">DOKUMENTASI QUALITY ASSURANCE 3</h2>
+  <img src="./GAMBARQA3.jpg" alt="Dokumentasi Quality Assurance 3"
+   onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+  <div class="photo-empty" style="display:none">GAMBARQA3.jpg TIDAK DITEMUKAN. Periksa nama file di GitHub.</div>
+ </div>
+</section>
+
+<!-- HALAMAN GAMBAR QA 4 -->
+<section class="page hidden" id="page-photoqa4">
+ <div class="photo-title-editor no-print">
+  <label>JUDUL GAMBAR QA 4
+   <input id="photoqa4-title-input" value="DOKUMENTASI QUALITY ASSURANCE 4" placeholder="Masukkan judul gambar">
+  </label>
+ </div>
+ <div class="photo-paper">
+  <h2 class="photo-title" id="photoqa4-title">DOKUMENTASI QUALITY ASSURANCE 4</h2>
+  <img src="./GAMBARQA4.jpg" alt="Dokumentasi Quality Assurance 4"
+   onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+  <div class="photo-empty" style="display:none">GAMBARQA4.jpg TIDAK DITEMUKAN. Periksa nama file di GitHub.</div>
+ </div>
+</section>
+
+<!-- HALAMAN GAMBAR QA 5 -->
+<section class="page hidden" id="page-photoqa5">
+ <div class="photo-title-editor no-print">
+  <label>JUDUL GAMBAR QA 5
+   <input id="photoqa5-title-input" value="DOKUMENTASI QUALITY ASSURANCE 5" placeholder="Masukkan judul gambar">
+  </label>
+ </div>
+ <div class="photo-paper">
+  <h2 class="photo-title" id="photoqa5-title">DOKUMENTASI QUALITY ASSURANCE 5</h2>
+  <img src="./GAMBARQA5.jpg" alt="Dokumentasi Quality Assurance 5"
+   onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+  <div class="photo-empty" style="display:none">GAMBARQA5.jpg TIDAK DITEMUKAN. Periksa nama file di GitHub.</div>
+ </div>
+</section>
+
+<!-- HALAMAN 07: QUALITY OVERVIEW -->
 <section class="page hidden" id="page-overview">
  <div class="page-head">
   <div><h2>Quality Overview</h2><p>Ringkasan performa kualitas berdasarkan data defect.</p></div>
@@ -1615,7 +1698,59 @@ html:fullscreen .topbar{
  </div>
 </section>
 
-<!-- HALAMAN 15: CLOSING -->
+<!-- HALAMAN GAMBAR 5 -->
+<section class="page hidden" id="page-photo5">
+ <div class="photo-title-editor no-print">
+  <label>JUDUL GAMBAR 5<input id="photo5-title-input" value="DOKUMENTASI FOTO 5" placeholder="Masukkan judul gambar"></label>
+ </div>
+ <div class="photo-paper">
+  <h2 class="photo-title" id="photo5-title">DOKUMENTASI FOTO 5</h2>
+  <img src="./GAMBAR5.jpg" alt="Dokumentasi Foto 5"
+   onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+  <div class="photo-empty" style="display:none">GAMBAR5.jpg TIDAK DITEMUKAN. Periksa nama file di GitHub.</div>
+ </div>
+</section>
+
+<!-- HALAMAN GAMBAR 6 -->
+<section class="page hidden" id="page-photo6">
+ <div class="photo-title-editor no-print">
+  <label>JUDUL GAMBAR 6<input id="photo6-title-input" value="DOKUMENTASI FOTO 6" placeholder="Masukkan judul gambar"></label>
+ </div>
+ <div class="photo-paper">
+  <h2 class="photo-title" id="photo6-title">DOKUMENTASI FOTO 6</h2>
+  <img src="./GAMBAR6.jpg" alt="Dokumentasi Foto 6"
+   onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+  <div class="photo-empty" style="display:none">GAMBAR6.jpg TIDAK DITEMUKAN. Periksa nama file di GitHub.</div>
+ </div>
+</section>
+
+<!-- HALAMAN GAMBAR 7 -->
+<section class="page hidden" id="page-photo7">
+ <div class="photo-title-editor no-print">
+  <label>JUDUL GAMBAR 7<input id="photo7-title-input" value="DOKUMENTASI FOTO 7" placeholder="Masukkan judul gambar"></label>
+ </div>
+ <div class="photo-paper">
+  <h2 class="photo-title" id="photo7-title">DOKUMENTASI FOTO 7</h2>
+  <img src="./GAMBAR7.jpg" alt="Dokumentasi Foto 7"
+   onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+  <div class="photo-empty" style="display:none">GAMBAR7.jpg TIDAK DITEMUKAN. Periksa nama file di GitHub.</div>
+ </div>
+</section>
+
+<!-- HALAMAN GAMBAR 8 -->
+<section class="page hidden" id="page-photo8">
+ <div class="photo-title-editor no-print">
+  <label>JUDUL GAMBAR 8<input id="photo8-title-input" value="DOKUMENTASI FOTO 8" placeholder="Masukkan judul gambar"></label>
+ </div>
+ <div class="photo-paper">
+  <h2 class="photo-title" id="photo8-title">DOKUMENTASI FOTO 8</h2>
+  <img src="./GAMBAR8.jpg" alt="Dokumentasi Foto 8"
+   onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+  <div class="photo-empty" style="display:none">GAMBAR8.jpg TIDAK DITEMUKAN. Periksa nama file di GitHub.</div>
+ </div>
+</section>
+
+<!-- HALAMAN 24: CLOSING -->
 <section class="page hidden" id="page-closing">
  <div class="closing-page">
   <div class="closing-content">
@@ -1719,6 +1854,9 @@ const PAGE_NAMES={
  introqm:'Opening Presentation QM',
  photoqa:'GAMBAR QA',
  photoqa2:'GAMBAR QA 2',
+ photoqa3:'GAMBAR QA 3',
+ photoqa4:'GAMBAR QA 4',
+ photoqa5:'GAMBAR QA 5',
  overview:'Quality Overview',
  trend:'Defect Trend',
  machine:'Machine Analysis',
@@ -1731,6 +1869,10 @@ const PAGE_NAMES={
  photo2:'Dokumentasi Gambar 2',
  photo3:'Dokumentasi Gambar 3',
  photo4:'Dokumentasi Gambar 4',
+ photo5:'Dokumentasi Gambar 5',
+ photo6:'Dokumentasi Gambar 6',
+ photo7:'Dokumentasi Gambar 7',
+ photo8:'Dokumentasi Gambar 8',
  closing:'Closing Presentation'
 };
 
@@ -2259,10 +2401,17 @@ function renderHandling(){
 const PHOTO_CONFIG=[
  {number:'qa',input:'photoqa-title-input',title:'photoqa-title',defaultTitle:'DOKUMENTASI QUALITY ASSURANCE'},
  {number:'qa2',input:'photoqa2-title-input',title:'photoqa2-title',defaultTitle:'DOKUMENTASI QUALITY ASSURANCE 2'},
+ {number:'qa3',input:'photoqa3-title-input',title:'photoqa3-title',defaultTitle:'DOKUMENTASI QUALITY ASSURANCE 3'},
+ {number:'qa4',input:'photoqa4-title-input',title:'photoqa4-title',defaultTitle:'DOKUMENTASI QUALITY ASSURANCE 4'},
+ {number:'qa5',input:'photoqa5-title-input',title:'photoqa5-title',defaultTitle:'DOKUMENTASI QUALITY ASSURANCE 5'},
  {number:1,input:'photo1-title-input',title:'photo1-title',defaultTitle:'DOKUMENTASI FOTO 1'},
  {number:2,input:'photo2-title-input',title:'photo2-title',defaultTitle:'DOKUMENTASI FOTO 2'},
  {number:3,input:'photo3-title-input',title:'photo3-title',defaultTitle:'DOKUMENTASI FOTO 3'},
- {number:4,input:'photo4-title-input',title:'photo4-title',defaultTitle:'DOKUMENTASI FOTO 4'}
+ {number:4,input:'photo4-title-input',title:'photo4-title',defaultTitle:'DOKUMENTASI FOTO 4'},
+ {number:5,input:'photo5-title-input',title:'photo5-title',defaultTitle:'DOKUMENTASI FOTO 5'},
+ {number:6,input:'photo6-title-input',title:'photo6-title',defaultTitle:'DOKUMENTASI FOTO 6'},
+ {number:7,input:'photo7-title-input',title:'photo7-title',defaultTitle:'DOKUMENTASI FOTO 7'},
+ {number:8,input:'photo8-title-input',title:'photo8-title',defaultTitle:'DOKUMENTASI FOTO 8'}
 ];
 
 function loadPhotoTitles(){
@@ -2332,7 +2481,7 @@ function updatePrintSubtitle(){
 /* =========================================================
    MENU PRESENTASI - KUNCI GLOBAL SERVER + PIN ADMIN
 ========================================================= */
-const QR_PAGE_KEYS=['intro','introqm','photoqa','photoqa2','overview','trend','machine','product','defect','data','operator','handling','photo1','photo2','photo3','photo4','closing'];
+const QR_PAGE_KEYS=['intro','introqm','photoqa','photoqa2','photoqa3','photoqa4','photoqa5','overview','trend','machine','product','defect','data','operator','handling','photo1','photo2','photo3','photo4','photo5','photo6','photo7','photo8','closing'];
 let qrMenuState={};
 let qrMenuLocked=false;
 let qrShareToken='';
@@ -2430,7 +2579,7 @@ document.getElementById('qrLockMenuBtn').addEventListener('click',async()=>{
  finally{btn.disabled=false;updateQrLockUI();}
 });
 
-/* NAVIGASI 16 HALAMAN */
+/* NAVIGASI 24 HALAMAN */
 function showPage(page){
  if(!PAGE_NAMES[page])return;
  activePage=page;
