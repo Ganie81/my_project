@@ -2280,9 +2280,10 @@ function prepareData(rows){
             record.kebijakan
         ].map(value=>String(value ?? "").trim());
 
+        // Jangan buang baris hanya karena Grup Washing atau Mesin Washing kosong.
+        // Semua record dari Supabase tetap ditampilkan.
         const grup=row[7];
         const mesin=row[5];
-        if(isEmptyOrNA(grup) || isEmptyOrNA(mesin)) return null;
 
         const hasil=row[8];
         const kebijakan=row[18];
@@ -4003,8 +4004,9 @@ async function loadData(){
             const response=await fetch(url,{
                 method:"GET",cache:"no-store",
                 headers:{
+                    // Publishable key dikirim melalui header apikey.
+                    // Jangan kirim sebagai Bearer token karena bukan JWT.
                     "apikey":SUPABASE_KEY,
-                    "Authorization":"Bearer "+SUPABASE_KEY,
                     "Range":offset+"-"+(offset+pageSize-1),
                     "Range-Unit":"items"
                 }
@@ -4044,4 +4046,3 @@ loadData();
 
 </body>
 </html>
-
