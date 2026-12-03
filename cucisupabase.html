@@ -2228,7 +2228,7 @@ const SUPABASE_URL = "https://gdsjfhrysequkzgsadzy.supabase.co";
 const SUPABASE_KEY = "sb_publishable_QrF_t-ZlES4Rq-FvJqIVeg_n9_I-Sue";
 const SUPABASE_TABLE = "summary_pengujian_kain";
 
-const STORAGE_KEY="dashboardCuciFilter_v2";
+const STORAGE_KEY="dashboardCuciFilter_v3"; // Mulai tanpa filter lama agar semua data terlihat.
 
 let allData=[];
 let filteredData=[];
@@ -2953,9 +2953,7 @@ function applyFilter(){
     filteredData=
         allData.filter(item=>{
 
-            if(isEmptyOrNA(item.grup) || isEmptyOrNA(item.mesin)){
-                return false;
-            }
+            // Jangan sembunyikan record hanya karena Grup Washing atau Mesin Washing kosong.
 
             if(
                 startDate!==null &&
