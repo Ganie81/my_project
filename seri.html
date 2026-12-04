@@ -53,6 +53,7 @@ tfoot td{background:#f5dfad;color:#4b260e;font-weight:900}
 .detail-table-scroll{max-height:430px;overflow:auto;border-radius:0 0 14px 14px}
 .empty{padding:22px;text-align:center;color:#ffe5a1;font-weight:800}
 .badge{display:inline-block;padding:5px 9px;border-radius:20px;background:#065f46;color:#fff;font-size:12px;font-weight:bold;margin-left:5px}
+#tabelRekap tbody td,#tabelRekap tfoot td{font-size:16px;font-weight:900}
 #aksesOverlay{position:fixed;inset:0;z-index:999999;display:none;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#071426,#123c35,#071426);font-family:Arial,sans-serif}
 #aksesOverlay .akses-card{width:100%;max-width:390px;padding:26px 22px;border-radius:18px;background:#fff;box-shadow:0 15px 45px #0008;text-align:center;color:#0f172a}
 #aksesOverlay h2{margin:0 0 8px;color:#064e3b}
@@ -91,8 +92,7 @@ tfoot td{background:#f5dfad;color:#4b260e;font-weight:900}
    <div class="motif-heading">MOTIF: <span id="labelMotif">-</span></div>
    <div class="product-grid">
     <div class="product-item"><span class="product-label">Motif</span><div class="product-value" id="infoMotif">-</div></div>
-    <div class="product-item"><span class="product-label">Warna</span><div class="product-value" id="infoWarna">-</div></div>
-    <div class="product-item"><span class="product-label">Isian Warna</span><div class="product-value" id="infoIsianWarna">-</div></div>
+    <div class="product-item"><span class="product-label">Serian Warna</span><div class="product-value" id="infoSerianWarna">-</div></div>
     <div class="product-item"><span class="product-label">Kode Produk</span><div class="product-value" id="infoKodeProduk">-</div></div>
     <div class="product-item"><span class="product-label">Qty Flatprint</span><div class="product-value" id="infoQty">-</div></div>
    </div>
@@ -101,7 +101,7 @@ tfoot td{background:#f5dfad;color:#4b260e;font-weight:900}
    <div class="section-title">📊 REKAP DETAIL PRODUK PER SERIAN / WARNA</div>
    <div class="small" style="margin:0 0 10px">Akumulasi QTY (PCS) dari masing-masing proses produksi.</div>
    <div class="table-title">REKAP PRODUKSI PER WARNA</div>
-   <div class="table-wrap"><table id="tabelRekap"><thead><tr><th>SERIAN (WARNA)</th><th>FLATPRINT PEWARNA</th><th>STEAM</th><th>CURING</th><th>WASHING</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+   <div class="table-wrap"><table id="tabelRekap"><thead><tr><th>SERIAN (WARNA)</th><th>FLATBED</th><th>STEAM</th><th>CURING</th><th>WASHING</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
   </section>
   <section class="panel">
    <div class="section-head"><div class="section-title">📋 DETAIL SELURUH DATA PRODUKSI</div><button class="btn secondary" id="btnXls" type="button">⬇ UNDUH XLS</button></div>
@@ -185,8 +185,8 @@ function makeRekap(data){
  rows.forEach(r=>Object.keys(totals).forEach(k=>totals[k]+=r[k]));
  const tbody=$('tabelRekap').querySelector('tbody');tbody.innerHTML='';
  if(!rows.length)tbody.innerHTML='<tr><td colspan="5" class="empty">Tidak ada data warna.</td></tr>';
- else rows.forEach(r=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${escapeHtml(r.warna)}</td><td>${fmt(r.flat)}</td><td>${fmt(r.steam)}</td><td>${fmt(r.curing)}</td><td>${fmt(r.washing)}</td>`;tbody.appendChild(tr)});
- $('tabelRekap').querySelector('tfoot').innerHTML=`<tr><td>TOTAL</td><td>${fmt(totals.flat)}</td><td>${fmt(totals.steam)}</td><td>${fmt(totals.curing)}</td><td>${fmt(totals.washing)}</td></tr>`;
+ else rows.forEach(r=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${escapeHtml(r.warna)}</td><td>${fmt(r.flat)} Pcs</td><td>${fmt(r.steam)} Pcs</td><td>${fmt(r.curing)} Pcs</td><td>${fmt(r.washing)} Pcs</td>`;tbody.appendChild(tr)});
+ $('tabelRekap').querySelector('tfoot').innerHTML=`<tr><td>TOTAL</td><td>${fmt(totals.flat)} Pcs</td><td>${fmt(totals.steam)} Pcs</td><td>${fmt(totals.curing)} Pcs</td><td>${fmt(totals.washing)} Pcs</td></tr>`;
 }
 function renderDetails(data){
  const root=$('detailTables');root.innerHTML='';
@@ -197,7 +197,7 @@ function renderDetails(data){
   if(!rows.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Tidak ada data '+t.label+' untuk motif ini.';block.appendChild(empty);root.appendChild(block);continue}
   const cols=[];rows.forEach(r=>Object.keys(r).forEach(k=>{if(!cols.includes(k))cols.push(k)}));
   // Kolom pertama dan dua kolom terakhir disembunyikan sesuai sumber Spreadsheet.
-  const visibleCols=cols.length>3?cols.slice(1,-2):cols;
+  const visibleCols=cols.slice(1,Math.max(1,cols.length-2));
   const wrap=document.createElement('div');wrap.className='table-wrap detail-table-scroll';
   const table=document.createElement('table'),thead=document.createElement('thead'),hr=document.createElement('tr');
   visibleCols.forEach(c=>{const th=document.createElement('th');th.textContent=c.toUpperCase();hr.appendChild(th)});thead.appendChild(hr);table.appendChild(thead);
@@ -210,8 +210,7 @@ function render(data,motif){
  hasilData=data;$('hasil').classList.remove('hidden');$('labelMotif').textContent=motif.toUpperCase();
  const flat=data.flatprint,first=flat[0]||{};
  $('infoMotif').textContent=first.motif_printing||motif;
- $('infoWarna').textContent=first.warna||'-';
- $('infoIsianWarna').textContent=first.isian_warna||'-';
+ $('infoSerianWarna').textContent=first.warna||'-';
  const codes=[...new Set(flat.map(r=>String(r.kode_produk??'').trim()).filter(Boolean))];
  $('infoKodeProduk').textContent=codes.join(', ')||'-';
  $('infoQty').textContent=fmt(flat.reduce((sum,r)=>sum+qty(r),0))+' PCS';
@@ -244,7 +243,7 @@ $('btnXls').addEventListener('click',()=>{
  if(!hasilData){alert('Belum ada data untuk diunduh.');return}
  if(!window.XLSX){alert('Library XLS gagal dimuat. Periksa koneksi internet.');return}
  const wb=XLSX.utils.book_new(),motif=$('labelMotif').textContent;
- for(const t of TABLES){const rows=hasilData[t.key],cols=[];rows.forEach(r=>Object.keys(r).forEach(k=>{if(!cols.includes(k))cols.push(k)}));const sheetRows=rows.length?[cols.map(c=>c.toUpperCase()),...rows.map(r=>cols.map(c=>r[c]??''))]:[['TIDAK ADA DATA']];XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(sheetRows),t.label.slice(0,31))}
+ for(const t of TABLES){const rows=hasilData[t.key],cols=[];rows.forEach(r=>Object.keys(r).forEach(k=>{if(!cols.includes(k))cols.push(k)}));const visibleCols=cols.slice(1,Math.max(1,cols.length-2));const sheetRows=rows.length?[visibleCols.map(c=>c.toUpperCase()),...rows.map(r=>visibleCols.map(c=>r[c]??''))]:[['TIDAK ADA DATA']];XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(sheetRows),t.label.slice(0,31))}
  const safe=motif.replace(/[^a-z0-9_-]+/gi,'_').slice(0,60)||'MOTIF';XLSX.writeFile(wb,'CEK_SERIAN_'+safe+'.xlsx');
 });
 checkSession();
