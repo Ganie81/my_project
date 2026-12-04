@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#064E3B">
+<title>CEK SERIAN | PT BEHAESTEX</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;padding:16px;font-family:Arial,Helvetica,sans-serif;color:#fff;min-height:100vh;background:url('https://raw.githubusercontent.com/Ganie81/website-saya/main/15202-25_960x960.jpg') center/cover fixed no-repeat}body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(135deg,rgba(25,12,5,.65),rgba(35,18,8,.55),rgba(10,10,10,.68))}.container{width:100%;max-width:1500px;margin:auto}.header{display:flex;align-items:center;gap:16px;padding:8px 10px 18px}.logo{width:76px;height:76px;object-fit:contain;filter:drop-shadow(2px 3px 4px #0009)}.brand{font-size:clamp(23px,4vw,36px);font-weight:900;letter-spacing:2px;color:#fff4d2;text-shadow:2px 3px 5px #000}.sub{font-size:clamp(13px,2vw,19px);font-weight:bold;color:#ffe7a4;letter-spacing:2px;margin-top:5px}.panel{background:rgba(15,23,42,.88);border:1px solid #ffffff45;border-radius:15px;padding:18px;margin:12px 0;box-shadow:0 8px 25px #0005;backdrop-filter:blur(5px)}.title{font-weight:900;font-size:18px;color:#ffe7a4;margin-bottom:14px}.search-row{display:flex;gap:9px;flex-wrap:wrap}.search-row input{flex:1;min-width:220px;padding:14px;border-radius:9px;border:1px solid #cbd5e1;font-size:16px}.btn{border:0;border-radius:9px;padding:13px 17px;font-weight:800;cursor:pointer;background:#047857;color:#fff;font-size:14px}.btn:disabled{opacity:.55;cursor:wait}.btn.secondary{background:#1d4ed8}.btn.logout{background:#b91c1c;float:right}.hint,.message{font-size:13px;line-height:1.5;color:#e2e8f0;margin-top:10px}.message{padding:10px;border-radius:8px;background:#334155;display:none;overflow-wrap:anywhere}.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.kpi{background:rgba(255,255,255,.1);border:1px solid #ffffff30;border-radius:12px;padding:14px;min-width:0}.kpi-label{font-size:12px;color:#cbd5e1;font-weight:bold;text-transform:uppercase}.kpi-value{font-size:clamp(18px,3vw,26px);font-weight:900;color:#fff;margin-top:8px;overflow-wrap:anywhere}.table-wrap{width:100%;overflow:auto;border-radius:9px;background:#fff;color:#111827}table{border-collapse:collapse;width:100%;min-width:650px;font-size:13px}th,td{padding:9px 10px;border:1px solid #d1d5db;text-align:left;vertical-align:top;white-space:normal}th{background:#064e3b;color:#fff;position:sticky;top:0;z-index:1}tfoot td{background:#d1fae5;font-weight:900}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.section-head .title{margin:0 0 12px}.small{font-size:12px;color:#cbd5e1}.empty{padding:18px;text-align:center;color:#334155}.detail-block{margin-top:18px}.detail-title{font-size:15px;font-weight:900;color:#ffe7a4;margin:0 0 9px}.badge{display:inline-block;padding:5px 9px;border-radius:20px;background:#065f46;color:#fff;font-size:12px;font-weight:bold;margin-left:5px}.loading{display:none;text-align:center;padding:15px;font-weight:bold;color:#fff4d2}.hidden{display:none!important}#aksesOverlay{position:fixed;inset:0;z-index:999999;display:none;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#071426,#123c35,#071426);font-family:Arial,sans-serif}#aksesOverlay .akses-card{width:100%;max-width:390px;padding:26px 22px;border-radius:18px;background:#fff;box-shadow:0 15px 45px #0008;text-align:center;color:#0f172a}#aksesOverlay h2{margin:0 0 8px;color:#064e3b}#aksesOverlay p{color:#475569;font-size:14px;line-height:1.5}#aksesOverlay input{width:100%;box-sizing:border-box;padding:13px;margin:7px 0;border:1px solid #cbd5e1;border-radius:9px;font-size:16px}#aksesOverlay button{width:100%;padding:13px;margin-top:10px;border:0;border-radius:9px;background:#047857;color:white;font-weight:bold;font-size:16px;cursor:pointer}#aksesOverlay button:disabled{opacity:.6;cursor:wait}#aksesPesan{margin-top:14px;padding:12px;border-radius:8px;background:#374151;color:#f9fafb;border:1px solid #4b5563;font-size:13px;font-weight:600;line-height:1.6;overflow-wrap:anywhere}#tombolLogout{display:none;position:fixed;right:12px;top:12px;z-index:99990;padding:9px 13px;border:0;border-radius:9px;background:#b91c1c;color:#fff;font-weight:bold;box-shadow:0 3px 12px #0003}
+@media(max-width:650px){body{padding:9px}.header{gap:10px}.logo{width:58px;height:58px}.panel{padding:13px}.kpis{grid-template-columns:1fr}.kpi{padding:12px}.btn{flex:1}.search-row input{min-width:100%}}
+</style>
+</head>
+<body>
+<div class="container">
+ <header class="header">
+  <img class="logo" src="https://images.glints.com/unsafe/glints-dashboard.oss-ap-southeast-1.aliyuncs.com/company-logo/e941d780b6d2d89e5607fcab43672a3b.png" alt="Logo PT BEHAESTEX" onerror="this.style.display='none'">
+  <div><div class="brand">PT BEHAESTEX</div><div class="sub">DEPARTMENT PRINTING • CEK SERIAN</div></div>
+ </header>
+ <button class="btn logout" id="tombolLogout" type="button">LOGOUT</button>
+ <section class="panel">
+  <div class="title">🔎 PENCARIAN MOTIF</div>
+  <div class="search-row"><input id="inputMotif" type="search" placeholder="Masukkan nama motif dari Flatprint..." autocomplete="off"><button class="btn" id="btnCari">CARI MOTIF</button></div>
+  <div class="hint">Pencarian motif dimulai dari data FLATPRINT dan akan mengambil data serian warna pada FLATPRINT, STEAM, CURING, serta WASHING.</div>
+  <div id="pesan" class="message" role="status"></div>
+  <div id="loading" class="loading">⏳ Mengambil seluruh data motif dari Supabase...</div>
+ </section>
+ <div id="hasil" class="hidden">
+  <section class="panel">
+   <div class="section-head"><div class="title">📦 INFORMASI PRODUK</div><span class="badge" id="labelMotif">MOTIF</span></div>
+   <div class="kpis">
+    <div class="kpi"><div class="kpi-label">Kode Produk</div><div class="kpi-value" id="kpiKode">-</div></div>
+    <div class="kpi"><div class="kpi-label">Jumlah Serian Warna Diproduksi</div><div class="kpi-value" id="kpiSerian">0</div></div>
+    <div class="kpi"><div class="kpi-label">Total Qty Flatprint</div><div class="kpi-value" id="kpiQty">0</div></div>
+   </div>
+  </section>
+  <section class="panel">
+   <div class="title">📊 REKAP DETAIL PRODUK PER SERIAN / WARNA</div>
+   <div class="small" style="margin-bottom:9px">Angka proses merupakan akumulasi QTY (PCS) dari masing-masing tabel.</div>
+   <div class="table-wrap"><table id="tabelRekap"><thead><tr><th>SERIAN (WARNA)</th><th>TOTAL FLATPRINT PEWARNA</th><th>TOTAL STEAM</th><th>TOTAL CURING</th><th>TOTAL WASHING</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+  </section>
+  <section class="panel">
+   <div class="section-head"><div class="title">📋 DETAIL SELURUH DATA PRODUKSI</div><button class="btn secondary" id="btnXls">⬇ UNDUH XLS</button></div>
+   <div class="small">Seluruh kolom dan baris dari keempat tabel ditampilkan sesuai motif yang dicari.</div>
+   <div id="detailTables"></div>
+  </section>
+ </div>
+</div>
+<div id="aksesOverlay"><div class="akses-card"><h2>🔐 LOGIN APLIKASI</h2><p>PT BEHAESTEX<br>Masuk menggunakan email dan password yang terdaftar di Supabase Auth.</p><form id="formLoginSupabase"><input id="aksesEmail" type="email" placeholder="Email" autocomplete="username" required><input id="aksesPassword" type="password" placeholder="Password" autocomplete="current-password" required><button id="aksesTombol" type="submit">LOGIN</button></form><div id="aksesPesan" role="status">Memeriksa sesi login...</div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+(function(){
+'use strict';
+const SUPABASE_URL='https://gdsjfhrysequkzgsadzy.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_QrF_t-ZlES4Rq-FvJqIVeg_n9-I-Sue';
+const TABLES=[
+ {key:'flatprint',label:'FLATPRINT',table:'roll_flatprint',motif:'motif_printing'},
+ {key:'steamer',label:'STEAM',table:'roll_steamer',motif:'motif'},
+ {key:'curing',label:'CURING',table:'roll_curing',motif:'motif'},
+ {key:'washing',label:'WASHING',table:'roll_washing',motif:'motif'}
+];
+const $=id=>document.getElementById(id);
+let hasilData=null;
+const overlay=$('aksesOverlay'),pesanAuth=$('aksesPesan'),btnAuth=$('aksesTombol'),formAuth=$('formLoginSupabase'),btnLogout=$('tombolLogout');
+function loginView(msg){overlay.style.display='flex';pesanAuth.textContent=msg||'Silakan login.';btnLogout.style.display='none'}
+function appView(){overlay.style.display='none';btnLogout.style.display='block'}
+if(!window.supabase||!window.supabase.createClient){loginView('Library Supabase gagal dimuat. Periksa koneksi internet lalu muat ulang.');return}
+window.supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+async function checkSession(){pesanAuth.textContent='Memeriksa sesi login...';const {data,error}=await window.supabaseClient.auth.getSession();if(error)loginView('Gagal memeriksa sesi: '+error.message);else if(data.session)appView();else loginView('Masukkan email dan password Supabase Auth.')}
+formAuth.addEventListener('submit',async e=>{e.preventDefault();btnAuth.disabled=true;btnAuth.textContent='MEMERIKSA...';pesanAuth.textContent='Sedang memverifikasi akun...';try{const {data,error}=await window.supabaseClient.auth.signInWithPassword({email:$('aksesEmail').value.trim(),password:$('aksesPassword').value});if(error)throw error;if(!data.session)throw new Error('Sesi login tidak terbentuk.');$('aksesPassword').value='';appView()}catch(err){pesanAuth.textContent='Login gagal: '+err.message}finally{btnAuth.disabled=false;btnAuth.textContent='LOGIN'}});
+btnLogout.addEventListener('click',async()=>{if(!confirm('Keluar dari aplikasi?'))return;const {error}=await window.supabaseClient.auth.signOut();if(error)alert('Logout gagal: '+error.message);else{appView();loginView('Anda sudah logout. Silakan login kembali.');$('hasil').classList.add('hidden')}});
+window.supabaseClient.auth.onAuthStateChange((event,session)=>{if(session)appView();else loginView(event==='SIGNED_OUT'?'Anda sudah logout. Silakan login kembali.':'Silakan login untuk melanjutkan.')});
+function showMessage(msg){$('pesan').style.display='block';$('pesan').textContent=msg}
+function clearMessage(){$('pesan').style.display='none';$('pesan').textContent=''}
+function num(v){if(v===null||v===undefined||v==='')return 0;const n=Number(String(v).replace(/,/g,''));return Number.isFinite(n)?n:0}
+function fmt(v){return new Intl.NumberFormat('id-ID',{maximumFractionDigits:2}).format(v)}
+function norm(v){return String(v??'').trim().toLocaleUpperCase('id-ID')}
+function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function fetchAll(table,motifColumn,motif){const pageSize=1000;let all=[],from=0;while(true){const {data,error}=await window.supabaseClient.from(table).select('*').ilike(motifColumn,'%'+motif+'%').order('id',{ascending:true}).range(from,from+pageSize-1);if(error)throw new Error(table+': '+error.message);const rows=data||[];all=all.concat(rows);if(rows.length<pageSize)break;from+=pageSize}return all}
+function qty(row){return num(row.qty)}
+function makeRekap(data){const colors=new Map();for(const t of TABLES){for(const row of data[t.key]){const color=String(row.warna??'').trim()||'(WARNA KOSONG)';const key=norm(color);if(!colors.has(key))colors.set(key,{warna:color,flat:0,steam:0,curing:0,washing:0});colors.get(key)[t.key==='flatprint'?'flat':t.key==='steamer'?'steam':t.key]+=qty(row)}}
+ const rows=[...colors.values()].sort((a,b)=>a.warna.localeCompare(b.warna,'id'));
+ const totals={flat:0,steam:0,curing:0,washing:0};rows.forEach(r=>Object.keys(totals).forEach(k=>totals[k]+=r[k]));
+ const tbody=$('tabelRekap').querySelector('tbody');tbody.innerHTML='';
+ if(!rows.length){tbody.innerHTML='<tr><td colspan="5" class="empty">Tidak ada data warna.</td></tr>'}else rows.forEach(r=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${escapeHtml(r.warna)}</td><td>${fmt(r.flat)}</td><td>${fmt(r.steam)}</td><td>${fmt(r.curing)}</td><td>${fmt(r.washing)}</td>`;tbody.appendChild(tr)});
+ $('tabelRekap').querySelector('tfoot').innerHTML=`<tr><td>TOTAL</td><td>${fmt(totals.flat)}</td><td>${fmt(totals.steam)}</td><td>${fmt(totals.curing)}</td><td>${fmt(totals.washing)}</td></tr>`;
+}
+function renderDetails(data){const root=$('detailTables');root.innerHTML='';for(const t of TABLES){const rows=data[t.key];const block=document.createElement('div');block.className='detail-block';const title=document.createElement('div');title.className='detail-title';title.textContent=t.label+' ';const badge=document.createElement('span');badge.className='badge';badge.textContent=rows.length+' BARIS';title.appendChild(badge);block.appendChild(title);if(!rows.length){const empty=document.createElement('div');empty.className='table-wrap empty';empty.textContent='Tidak ada data '+t.label+' untuk motif ini.';block.appendChild(empty)}else{const wrap=document.createElement('div');wrap.className='table-wrap';const table=document.createElement('table');const cols=[];rows.forEach(r=>Object.keys(r).forEach(k=>{if(!cols.includes(k))cols.push(k)}));const thead=document.createElement('thead');const hr=document.createElement('tr');cols.forEach(c=>{const th=document.createElement('th');th.textContent=c.toUpperCase();hr.appendChild(th)});thead.appendChild(hr);table.appendChild(thead);const tb=document.createElement('tbody');rows.forEach(r=>{const tr=document.createElement('tr');cols.forEach(c=>{const td=document.createElement('td');td.textContent=r[c]===null||r[c]===undefined?'':String(r[c]);tr.appendChild(td)});tb.appendChild(tr)});table.appendChild(tb);wrap.appendChild(table);block.appendChild(wrap)}root.appendChild(block)}}
+function render(data,motif){hasilData=data;$('hasil').classList.remove('hidden');$('labelMotif').textContent=motif.toUpperCase();const flat=data.flatprint;const codes=[...new Set(flat.map(r=>String(r.kode_produk??'').trim()).filter(Boolean))];$('kpiKode').textContent=codes.join(', ')||'-';const colors=[...new Set(flat.map(r=>norm(r.warna)).filter(Boolean))];$('kpiSerian').textContent=fmt(colors.length)+' warna';$('kpiQty').textContent=fmt(flat.reduce((s,r)=>s+qty(r),0))+' PCS';makeRekap(data);renderDetails(data);$('hasil').scrollIntoView({behavior:'smooth',block:'start'})}
+async function search(){const motif=$('inputMotif').value.trim();if(!motif){showMessage('Masukkan nama motif terlebih dahulu.');$('inputMotif').focus();return}clearMessage();$('hasil').classList.add('hidden');$('loading').style.display='block';$('btnCari').disabled=true;try{const flat=await fetchAll('roll_flatprint','motif_printing',motif);if(!flat.length){hasilData=null;showMessage('Motif tidak ditemukan di tabel FLATPRINT. Periksa kembali nama motif.');return}const canonical=String(flat[0].motif_printing??motif).trim();const [steam,curing,washing]=await Promise.all([fetchAll('roll_steamer','motif',motif),fetchAll('roll_curing','motif',motif),fetchAll('roll_washing','motif',motif)]);const data={flatprint:flat,steamer:steam,curing:curing,washing:washing};render(data,canonical);showMessage('Pencarian selesai. Data ditemukan: Flatprint '+flat.length+' baris, Steam '+steam.length+' baris, Curing '+curing.length+' baris, Washing '+washing.length+' baris.')}catch(err){showMessage('Gagal mengambil data: '+err.message+'. Jika terkait izin, periksa GRANT SELECT dan RLS untuk role authenticated pada keempat tabel.')}finally{$('loading').style.display='none';$('btnCari').disabled=false}}
+$('btnCari').addEventListener('click',search);$('inputMotif').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
+$('btnXls').addEventListener('click',()=>{if(!hasilData){alert('Belum ada data untuk diunduh.');return}if(!window.XLSX){alert('Library XLS gagal dimuat. Periksa koneksi internet.');return}const wb=XLSX.utils.book_new();const motif=$('labelMotif').textContent;const flat=hasilData.flatprint;const summary=[['CEK SERIAN - '+motif],['Kode Produk',[...new Set(flat.map(r=>r.kode_produk).filter(Boolean))].join(', ')],['Jumlah Serian Warna',new Set(flat.map(r=>norm(r.warna)).filter(Boolean)).size],['Total Qty Flatprint',flat.reduce((s,r)=>s+qty(r),0)],[],['Serian (Warna)','Total Flatprint Pewarna','Total Steam','Total Curing','Total Washing']];const map=new Map();for(const t of TABLES){for(const r of hasilData[t.key]){const color=String(r.warna??'').trim()||'(WARNA KOSONG)',key=norm(color);if(!map.has(key))map.set(key,{warna:color,flat:0,steam:0,curing:0,washing:0});const k=t.key==='flatprint'?'flat':t.key==='steamer'?'steam':t.key;map.get(key)[k]+=qty(r)}}let totals={flat:0,steam:0,curing:0,washing:0};[...map.values()].sort((a,b)=>a.warna.localeCompare(b.warna,'id')).forEach(r=>{summary.push([r.warna,r.flat,r.steam,r.curing,r.washing]);Object.keys(totals).forEach(k=>totals[k]+=r[k])});summary.push(['TOTAL',totals.flat,totals.steam,totals.curing,totals.washing]);XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(summary),'REKAP SERIAN');for(const t of TABLES){const rows=hasilData[t.key];const cols=[];rows.forEach(r=>Object.keys(r).forEach(k=>{if(!cols.includes(k))cols.push(k)}));const sheetRows=[cols.map(c=>c.toUpperCase()),...rows.map(r=>cols.map(c=>r[c]??''))];XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(sheetRows),t.label.slice(0,31))}const safe=motif.replace(/[^a-z0-9_-]+/gi,'_').slice(0,60)||'MOTIF';XLSX.writeFile(wb,'CEK_SERIAN_'+safe+'.xlsx')});
+checkSession();
+})();
+</script>
+</body>
+</html>
