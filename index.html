@@ -1775,7 +1775,14 @@ html:fullscreen .topbar{
 <script>
 'use strict';
 
+// Apps Script dipertahankan HANYA untuk fitur pengunci halaman / tautan khusus.
+// Pengambilan data Quality Report dilakukan langsung dari Supabase.
 const API_URL='https://script.google.com/macros/s/AKfycbzaSdxh2gzhzSgkm4_p9RInl_Cij3HZzLFg3IAA485Meb6e5kkPZmMXJ-rrf1IwOD26/exec';
+const SUPABASE_URL='https://gdsjfhrysequkzgsadzy.supabase.co';
+const SUPABASE_KEY='sb_publishable_QrF_t-ZlES4Rq-FvJqIVeg_n9_I-Sue';
+const SUPABASE_TABLE='data_defect_fp_current';
+const SUPABASE_PAGE_SIZE=1000;
+const SUPABASE_CONCURRENCY=10;
 
 const DB_NAME='QLTY_EXECUTIVE_DATABASE';
 const DB_STORE='REPORT_DATA';
@@ -1900,8 +1907,78 @@ function normalizeMachineName(value){
  name=name.replace(/^FLAT\s+PRINT\s+(\d+)$/,'FLAT $1');
  return name;
 }
+function normalizeSourceDate(value){
+ let raw=String(value??'').trim();
+ if(!raw)return '';
+ // Format ISO dari Supabase.
+ let m=raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+ if(m)return `${m[1]}-${String(m[2]).padStart(2,'0')}-${String(m[3]).padStart(2,'0')}`;
+ // Format DD/MM/YYYY atau DD-MM-YYYY.
+ m=raw.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);
+ if(m)return `${m[3]}-${String(m[2]).padStart(2,'0')}-${String(m[1]).padStart(2,'0')}`;
+ // Nama bulan Indonesia/Inggris yang mungkin tersimpan sebagai teks.
+ const monthNames={jan:'Jan',januari:'January',feb:'Feb',februari:'February',mar:'Mar',maret:'March',apr:'Apr',april:'April',mei:'May',may:'May',jun:'Jun',juni:'June',jul:'Jul',juli:'July',agu:'Aug',agustus:'August',aug:'Aug',sep:'Sep',september:'September',okt:'Oct',oktober:'October',oct:'Oct',nov:'Nov',november:'November',des:'Dec',desember:'December',dec:'Dec'};
+ const normalized=raw.replace(/[A-Za-zÀ-ÿ]+/g,word=>monthNames[word.toLowerCase()]||word);
+ const parsed=new Date(normalized);
+ if(!Number.isNaN(parsed.getTime()))return `${parsed.getFullYear()}-${String(parsed.getMonth()+1).padStart(2,'0')}-${String(parsed.getDate()).padStart(2,'0')}`;
+ return '';
+}
 function normalizeRows(rows){
- return (rows||[]).map(r=>({...r,mesin:normalizeMachineName(r.mesin),jumlah:Number(r.jumlah)||0,tanggal:String(r.tanggal||'').slice(0,10),bulan:String(r.bulan||String(r.tanggal||'').slice(0,7))})).filter(r=>r.tanggal&&r.bulan);
+ return (rows||[]).map(r=>{
+  const tanggal=normalizeSourceDate(r.tanggal);
+  return {...r,mesin:normalizeMachineName(r.mesin),jumlah:Number(r.jumlah)||0,tanggal,bulan:String(r.bulan||tanggal.slice(0,7))};
+ }).filter(r=>r.tanggal&&r.bulan);
+}
+function mapSupabaseQualityRows(rows){
+ return (rows||[]).map(r=>{
+  const tanggal=normalizeSourceDate(r.tgl_p1);
+  return {
+   tanggal,
+   bulan:tanggal.slice(0,7),
+   roll:r.roll_id??'',
+   produk:r.kode_prod??'',
+   defect:r.jenis_defect??'',
+   mesin:r.mesin??'',
+   jumlah:Number(r.jumlah_pcs)||0,
+   grup:r.grup??'',
+   operator:r.operator??''
+  };
+ }).filter(r=>r.tanggal&&r.bulan);
+}
+async function supabaseRequest(path,options={}){
+ const response=await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}${path}`,{
+  ...options,
+  headers:{apikey:SUPABASE_KEY,Authorization:`Bearer ${SUPABASE_KEY}`,...(options.headers||{})},
+  cache:'no-store'
+ });
+ if(!response.ok){
+  let detail='';try{const body=await response.json();detail=body.message||body.details||body.hint||'';}catch(e){}
+  throw new Error(`Supabase HTTP ${response.status}${detail?': '+detail:''}`);
+ }
+ return response.json();
+}
+async function loadLatestSupabaseSnapshot(){
+ const latest=await supabaseRequest(`?select=snapshot_id,snapshot_at&snapshot_id=not.is.null&order=snapshot_at.desc,current_id.desc&limit=1`);
+ if(!Array.isArray(latest)||!latest.length||!latest[0].snapshot_id){
+  throw new Error('Snapshot terbaru tidak ditemukan atau snapshot_id masih kosong.');
+ }
+ const snapshotId=latest[0].snapshot_id;
+ const rows=[];
+ let start=0,done=false;
+ while(!done){
+  const starts=Array.from({length:SUPABASE_CONCURRENCY},(_,i)=>start+i*SUPABASE_PAGE_SIZE);
+  const pages=await Promise.all(starts.map(async from=>{
+   const params=`?select=current_id,tgl_p1,roll_id,kode_prod,jumlah_pcs,jenis_defect,mesin,motif,blok_plus_isian,grup,operator,snapshot_id,snapshot_at&snapshot_id=eq.${encodeURIComponent(snapshotId)}&order=current_id.asc&limit=${SUPABASE_PAGE_SIZE}&offset=${from}`;
+   return supabaseRequest(params);
+  }));
+  for(let i=0;i<pages.length;i++){
+   const page=pages[i];
+   rows.push(...page);
+   if(page.length<SUPABASE_PAGE_SIZE){done=true;break;}
+  }
+  start+=SUPABASE_CONCURRENCY*SUPABASE_PAGE_SIZE;
+ }
+ return {snapshotId,snapshotAt:latest[0].snapshot_at,rows};
 }
 function getMonths(){return [...new Set(allData.map(x=>x.bulan))].sort();}
 function filtered(){return allData.filter(r=>!currentMonth||r.bulan===currentMonth);}
@@ -2601,24 +2678,23 @@ function showPage(page){
  },80);
 }
 
-/* SINKRONISASI GOOGLE SPREADSHEET + CACHE */
+/* SINKRONISASI LANGSUNG SUPABASE + CACHE OFFLINE */
 async function syncData(){
  const notice=document.getElementById('apiNotice');notice.classList.add('hidden');
- setStatus('offline','Menghubungkan ke Spreadsheet...');
+ setStatus('offline','Menghubungkan langsung ke Supabase...');
  try{
-  const url=API_URL+(API_URL.includes('?')?'&':'?')+'t='+Date.now();
-  const response=await fetch(url,{method:'GET',cache:'no-store',redirect:'follow'});
-  if(!response.ok)throw new Error('HTTP '+response.status);
-  const json=await response.json();
-  if(json.status!=='success'||!Array.isArray(json.data))throw new Error(json.message||'Format data API tidak sesuai.');
-  const newData=normalizeRows(json.data);
-  await saveQLTYCache({data:newData,meta:json,savedAt:new Date().toISOString()});
-  allData=newData;meta=json;
+  const snapshot=await loadLatestSupabaseSnapshot();
+  const newData=mapSupabaseQualityRows(snapshot.rows);
+  const waktuUpdate=snapshot.snapshotAt?new Date(snapshot.snapshotAt).toLocaleString('id-ID'):'belum tersedia';
+  const supabaseMeta={status:'success',waktuUpdate,snapshotId:snapshot.snapshotId,totalRows:snapshot.rows.length};
+  if(!newData.length)throw new Error('Snapshot ditemukan, tetapi tidak ada baris dengan tanggal yang dapat dibaca.');
+  await saveQLTYCache({data:newData,meta:supabaseMeta,savedAt:new Date().toISOString()});
+  allData=newData;meta=supabaseMeta;
   fillFilters();renderAll();showPage(activePage);
-  setStatus('online','Terhubung · Data berhasil diperbarui');
-  document.getElementById('updateTime').textContent='· '+(meta.waktuUpdate||'');
+  setStatus('online',`Supabase · Snapshot terbaru · ${fmt(newData.length)} record`);
+  document.getElementById('updateTime').textContent='· '+waktuUpdate;
  }catch(err){
-  console.error(err);
+  console.error('Sinkronisasi Supabase:',err);
   try{
    const cache=await loadQLTYCache();
    if(cache){
@@ -2628,7 +2704,7 @@ async function syncData(){
     document.getElementById('updateTime').textContent='· '+(cache.savedAt?new Date(cache.savedAt).toLocaleString('id-ID'):'');
    }else{setStatus('offline','Belum ada data tersimpan');}
   }catch(cacheError){console.error('IndexedDB:',cacheError);setStatus('offline','Database lokal tidak dapat dibaca');}
-  notice.textContent='Sinkronisasi gagal: '+err.message+'. Dashboard mencoba menggunakan data terakhir dari IndexedDB. Pastikan koneksi internet aktif untuk sinkronisasi pertama.';
+  notice.textContent='Sinkronisasi Supabase gagal: '+err.message+'. Dashboard mencoba menggunakan data terakhir dari IndexedDB. Pastikan koneksi internet aktif untuk sinkronisasi pertama.';
   notice.classList.remove('hidden');
  }
 }
