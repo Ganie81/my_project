@@ -37,7 +37,8 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .section-title{font-size:22px;font-weight:900;letter-spacing:.7px;color:#ffe7a4;margin:0 0 12px}
 .motif-heading{font-size:28px;line-height:1.2;font-weight:900;color:#fff;text-shadow:2px 2px 4px #0008;overflow-wrap:anywhere;margin:0 0 16px}
-.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;width:100%}
+.product-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;width:100%}
+.product-item:nth-child(2){grid-column:span 2}
 .product-item{min-width:0;min-height:112px;padding:18px 16px;border-radius:14px;background:linear-gradient(145deg,#ffffff26,#00000024);border:1px solid #ffffff40;box-shadow:inset 1px 1px 3px #ffffff20,3px 3px 7px #0004}
 .product-label{display:block;margin-bottom:10px;font-size:16px;font-weight:900;color:#f6d98e;text-transform:uppercase}
 .product-value{font-size:23px;line-height:1.4;font-weight:900;color:#fff;overflow-wrap:anywhere}
@@ -64,7 +65,7 @@ tfoot td{background:#f5dfad;color:#4b260e;font-weight:900}
 #aksesOverlay button{width:100%;padding:13px;margin-top:10px;border:0;border-radius:9px;background:#047857;color:white;font-weight:bold;font-size:16px;cursor:pointer}
 #aksesOverlay button:disabled{opacity:.6;cursor:wait}
 #aksesPesan{margin-top:14px;padding:12px;border-radius:8px;background:#374151;color:#f9fafb;border:1px solid #4b5563;font-size:13px;font-weight:600;line-height:1.6;overflow-wrap:anywhere}
-@media(max-width:900px){body{padding:10px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product-item{min-height:104px}.product-value{font-size:20px}}
+@media(max-width:900px){body{padding:10px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product-item:nth-child(2){grid-column:span 2}.product-item{min-height:104px}.product-value{font-size:20px}}
 @media(max-width:600px){body{padding:0}.header{gap:10px;padding:12px 8px 16px}.logo{width:70px;height:70px}.panel{border-radius:0;margin:0 0 12px;padding:14px 10px}.brand{font-size:24px;letter-spacing:1px}.sub{font-size:14px;letter-spacing:1px}.title{font-size:18px}.search-row{gap:7px}.search-box input{height:53px;font-size:17px;padding:0 12px}.btn{height:53px;padding:0 14px;font-size:15px}.section-title{font-size:19px}.motif-heading{font-size:24px}.product-grid{grid-template-columns:1fr 1fr;gap:9px}.product-item{min-height:100px;padding:13px 10px;border-radius:11px}.product-label{font-size:13px;margin-bottom:8px}.product-value{font-size:18px}.color-chip{font-size:14px;padding:4px 7px}.table-title{border-radius:0;padding:14px 8px;font-size:19px}.table-wrap{width:100%;border-radius:0}.detail-table-scroll{max-height:380px}.detail-title{padding:0 10px}.btn.logout{top:7px;right:7px;font-size:12px;height:auto}}
 </style>
 </head>
@@ -127,7 +128,8 @@ const TABLES=[
  {key:'washing',label:'WASHING',table:'roll_washing',motif:'motif'}
 ];
 const $=id=>document.getElementById(id);
-let hasilData=null,motifListLoaded=false,motifListLoading=false,motifNames=[],activeMotifIndex=-1;
+let hasilData=null,motifListLoaded=false,motifListLoading=false,motifNames=[],activeMotifIndex=-1,motifRealtimeChannel=null;
+const MOTIF_CACHE_KEY='CEK_SERIAN_MOTIF_CACHE_V2';
 const overlay=$('aksesOverlay'),pesanAuth=$('aksesPesan'),btnAuth=$('aksesTombol'),formAuth=$('formLoginSupabase'),btnLogout=$('tombolLogout');
 function loginView(msg){overlay.style.display='flex';pesanAuth.textContent=msg||'Silakan login.';btnLogout.style.display='none'}
 function appView(){overlay.style.display='none';btnLogout.style.display='block'}
@@ -140,31 +142,83 @@ function clearMessage(){$('pesan').style.display='none';$('pesan').textContent='
 function qty(row){const candidates=['qty','qty_pcs','jumlah_pcs','jumlah','quantity','total_qty','qty_flatprint'];for(const key of candidates){if(row[key]!==undefined&&row[key]!==null&&row[key]!=='')return num(row[key])}return 0}
 if(!window.supabase||!window.supabase.createClient){loginView('Library Supabase gagal dimuat. Periksa koneksi internet lalu muat ulang.');return}
 window.supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+function saveMotifCache(){
+ try{localStorage.setItem(MOTIF_CACHE_KEY,JSON.stringify(motifNames))}catch(e){}
+}
+function mergeMotifNames(values){
+ const known=new Set(motifNames.map(norm));let added=0;
+ (values||[]).forEach(value=>{
+  const name=String(value??'').trim(),key=norm(name);
+  if(name&&key&&!known.has(key)){known.add(key);motifNames.push(name);added++}
+ });
+ if(added){
+  motifNames.sort((a,b)=>a.localeCompare(b,'id'));
+  saveMotifCache();
+  if(document.activeElement===$('inputMotif'))showMotifSuggestions();
+ }
+ return added;
+}
+function startMotifRealtime(){
+ if(motifRealtimeChannel)return;
+ motifRealtimeChannel=window.supabaseClient.channel('cek-serian-motif-live')
+  .on('postgres_changes',{event:'INSERT',schema:'public',table:'roll_flatprint'},payload=>{
+   const added=mergeMotifNames([payload.new?.motif_printing]);
+   if(added)$('statusMotif').textContent='✓ '+fmt(motifNames.length)+' motif tersimpan • diperbarui realtime';
+  })
+  .subscribe();
+}
 async function loadMotifOptions(){
- if(motifListLoaded||motifListLoading)return;
- motifListLoading=true;$('statusMotif').textContent='⏳ Mengambil daftar motif dari FLATPRINT...';
- try{
-  const pageSize=1000;let from=0;const unique=new Map();
-  while(true){
-   const {data,error}=await window.supabaseClient.from('roll_flatprint').select('motif_printing').not('motif_printing','is',null).order('motif_printing',{ascending:true}).range(from,from+pageSize-1);
-   if(error)throw new Error(error.message);
-   const rows=data||[];
-   rows.forEach(row=>{const name=String(row.motif_printing??'').trim();if(name){const key=norm(name);if(!unique.has(key))unique.set(key,name)}});
-   if(rows.length<pageSize)break;from+=pageSize;
-  }
-  motifNames=[...unique.values()].sort((a,b)=>a.localeCompare(b,'id'));
+ if(motifListLoading)return;
+ motifListLoading=true;
+ // Cache lokal ditampilkan dahulu agar daftar langsung tersedia saat pengguna mengetik.
+ if(!motifListLoaded){
+  try{
+   const cached=JSON.parse(localStorage.getItem(MOTIF_CACHE_KEY)||'[]');
+   if(Array.isArray(cached)&&cached.length)mergeMotifNames(cached);
+  }catch(e){}
   motifListLoaded=true;
-  $('statusMotif').textContent=motifNames.length?'✓ '+fmt(motifNames.length)+' motif terdaftar. Ketik untuk melihat pilihan motif.':'Belum ada nama motif pada data FLATPRINT.';
- }catch(err){$('statusMotif').textContent='Daftar motif gagal dimuat: '+err.message}
- finally{motifListLoading=false}
+ }
+ $('statusMotif').textContent=motifNames.length
+  ?'✓ '+fmt(motifNames.length)+' motif siap dari penyimpanan • memeriksa motif baru di latar belakang...'
+  :'Menyiapkan daftar motif pertama kali...';
+ startMotifRealtime();
+ try{
+  const pageSize=1000;
+  // Jika cache sudah ada, cukup periksa 1.000 baris terbaru untuk menemukan motif tambahan.
+  // Jika belum ada cache, bangun daftar lengkap satu kali.
+  if(motifNames.length){
+   const {data,error}=await window.supabaseClient.from('roll_flatprint')
+    .select('motif_printing').not('motif_printing','is',null)
+    .order('id',{ascending:false}).range(0,999);
+   if(error)throw new Error(error.message);
+   mergeMotifNames((data||[]).map(row=>row.motif_printing));
+  }else{
+   let from=0;const found=[];
+   while(true){
+    const {data,error}=await window.supabaseClient.from('roll_flatprint')
+     .select('motif_printing').not('motif_printing','is',null)
+     .order('motif_printing',{ascending:true}).range(from,from+pageSize-1);
+    if(error)throw new Error(error.message);
+    const rows=data||[];found.push(...rows.map(row=>row.motif_printing));
+    if(rows.length<pageSize)break;from+=pageSize;
+   }
+   mergeMotifNames(found);
+  }
+  $('statusMotif').textContent=motifNames.length
+   ?'✓ '+fmt(motifNames.length)+' motif siap • motif baru diperbarui otomatis'
+   :'Belum ada nama motif pada data FLATPRINT.';
+ }catch(err){
+  $('statusMotif').textContent=motifNames.length
+   ?'✓ '+fmt(motifNames.length)+' motif tersedia dari penyimpanan (pembaruan online gagal)'
+   :'Daftar motif gagal dimuat: '+err.message;
+ }finally{motifListLoading=false}
 }
 function closeMotifDropdown(){const box=$('motifDropdown');box.classList.remove('show');box.innerHTML='';$('inputMotif').setAttribute('aria-expanded','false');activeMotifIndex=-1}
 function chooseMotif(name){$('inputMotif').value=name;closeMotifDropdown();$('inputMotif').focus()}
 function showMotifSuggestions(){
  const input=$('inputMotif'),box=$('motifDropdown'),q=norm(input.value);
- if(!motifListLoaded){if(q)loadMotifOptions();closeMotifDropdown();return}
  const matches=(q?motifNames.filter(name=>norm(name).includes(q)):motifNames)
-  .sort((a,b)=>Number(!norm(a).startsWith(q))-Number(!norm(b).startsWith(q))||a.localeCompare(b,'id')).slice(0,35);
+  .sort((a,b)=>Number(!norm(a).startsWith(q))-Number(!norm(b).startsWith(q))||a.localeCompare(b,'id')).slice(0,50);
  box.innerHTML='';activeMotifIndex=-1;
  if(!matches.length){closeMotifDropdown();return}
  matches.forEach(name=>{const item=document.createElement('button');item.type='button';item.className='motif-option';item.setAttribute('role','option');item.textContent=name;item.addEventListener('mousedown',e=>e.preventDefault());item.addEventListener('click',()=>chooseMotif(name));box.appendChild(item)});
