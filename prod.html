@@ -765,23 +765,18 @@ async function fetchAllRows(){
     url.searchParams.set("select",columns);
     url.searchParams.set("order","id.asc");
     url.searchParams.set("limit",String(PAGE_SIZE));
+    // Gunakan parameter query offset, bukan header Range.
+    // Ini menghindari respons HTTP 416/PGRST103 pada permintaan halaman berikutnya.
+    url.searchParams.set("offset",String(offset));
 
     const response=await fetch(url.toString(),{
       method:"GET",
       headers:{
         "apikey":SUPABASE_KEY,
-        "Authorization":"Bearer "+SUPABASE_KEY,
-        "Range":`${offset}-${offset+PAGE_SIZE-1}`,
-        "Range-Unit":"items"
+        "Authorization":"Bearer "+SUPABASE_KEY
       }
     });
 
-    // Supabase/PostgREST dapat mengembalikan HTTP 416 ketika offset
-    // sudah melewati jumlah data (misalnya total data tepat kelipatan 1000).
-    // Kondisi ini berarti halaman berikutnya memang sudah tidak ada.
-    if(response.status===416){
-      break;
-    }
     if(!response.ok){
       const detail=await response.text();
       throw new Error(`Supabase HTTP ${response.status}: ${detail.slice(0,350)}`);
