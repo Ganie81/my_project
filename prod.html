@@ -757,23 +757,30 @@ async function fetchAllRows(){
     "warna_ground_blok","motif","qty_pcs","mc","tanggal",
     "jenis_print","created_at","source_row"
   ].join(",");
+
   let offset=0;
   const rows=[];
+  const seenIds=new Set();
+  let expectedTotal=null;
 
   while(true){
     const url=new URL(`${SUPABASE_URL}/rest/v1/${TABLE}`);
     url.searchParams.set("select",columns);
     url.searchParams.set("order","id.asc");
     url.searchParams.set("limit",String(PAGE_SIZE));
-    // Gunakan parameter query offset, bukan header Range.
-    // Ini menghindari respons HTTP 416/PGRST103 pada permintaan halaman berikutnya.
     url.searchParams.set("offset",String(offset));
+
+    setStatus(
+      `Mengambil data Supabase... ${num(rows.length)} baris sudah dibaca`+
+      (expectedTotal!==null?` dari ${num(expectedTotal)} baris`:"")
+    );
 
     const response=await fetch(url.toString(),{
       method:"GET",
       headers:{
         "apikey":SUPABASE_KEY,
-        "Authorization":"Bearer "+SUPABASE_KEY
+        "Authorization":"Bearer "+SUPABASE_KEY,
+        "Prefer":"count=exact"
       }
     });
 
@@ -782,13 +789,47 @@ async function fetchAllRows(){
       throw new Error(`Supabase HTTP ${response.status}: ${detail.slice(0,350)}`);
     }
 
-    const batch=await response.json();
-    if(!Array.isArray(batch))throw new Error("Respons Supabase bukan berupa daftar data.");
+    const contentRange=response.headers.get("content-range")||"";
+    const totalMatch=contentRange.match(/\/(\d+|\*)$/);
+    if(totalMatch&&totalMatch[1]!=="*"){
+      expectedTotal=Number(totalMatch[1]);
+    }
 
-    rows.push(...batch);
+    const batch=await response.json();
+    if(!Array.isArray(batch)){
+      throw new Error("Respons Supabase bukan berupa daftar data.");
+    }
+
+    if(batch.length===0)break;
+
+    // Pastikan halaman berikutnya benar-benar maju, bukan mengulang 1.000 baris pertama.
+    const duplicate=batch.find(row=>seenIds.has(String(row.id)));
+    if(duplicate){
+      throw new Error(
+        `Pagination tidak maju pada offset ${offset}. Data ID ${duplicate.id} terulang. `+
+        "Periksa dukungan offset atau batas API Supabase."
+      );
+    }
+
+    batch.forEach(row=>{
+      seenIds.add(String(row.id));
+      rows.push(row);
+    });
+
+    offset+=batch.length;
+
+    if(expectedTotal!==null&&rows.length>=expectedTotal)break;
     if(batch.length<PAGE_SIZE)break;
-    offset+=PAGE_SIZE;
   }
+
+  if(expectedTotal!==null&&rows.length<expectedTotal){
+    setStatus(
+      `Peringatan: Supabase melaporkan ${num(expectedTotal)} baris, `+
+      `tetapi baru ${num(rows.length)} baris yang dapat dibaca.`,
+      "error"
+    );
+  }
+
   return rows;
 }
 
@@ -923,7 +964,8 @@ async function loadDashboard(){
     updateOptions(dashboard.options);
     render(dashboard);
     setStatus(
-      `Terhubung ke Supabase. ${num(allRows.length)} baris sumber berhasil dibaca.`,
+      `Terhubung ke Supabase. ${num(allRows.length)} baris sumber berhasil dibaca`+
+      (allRows.length===0?".":". Seluruh halaman yang tersedia sudah dimuat."),
       "ok"
     );
   }catch(e){
