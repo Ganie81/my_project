@@ -556,6 +556,7 @@ td.left{
 
 <div class="footer">
   PENCAPAIAN PRODUKSI FLATBED PRINT · DEPARTEMEN PRINTING PT BEHAESTEX
+  <br>Hari produksi dihitung pukul 07.00–06.59 WIB · 20 PCS = 1 KD
 </div>
 
 </div>
@@ -563,15 +564,21 @@ td.left{
 <script>
 "use strict";
 
-const API="https://script.google.com/macros/s/AKfycbx4CcS1ZpZWAcPq1OI364KvAPonsjFbbEqru_BFOjW5l9hs_ko5LGwwqc7IECdGInh2/exec";
-
+const SUPABASE_URL="https://gdsjfhrysequkzgsadzy.supabase.co";
+const SUPABASE_KEY="sb_publishable_QrF_t-ZlES4Rq-FvJqIVeg_n9_I-Sue";
+const TABLE="resp_flat";
+const PAGE_SIZE=1000;
 const STORAGE_KEY="FLATBED_FILTER_V1";
+const DAILY_TARGET={
+  "FLAT 1":100,"FLAT 2":100,"FLAT 3":100,"FLAT 4":100,
+  "FLAT 5":133,"FLAT 6":133,"FLAT 7":133
+};
 
 let dashboard=null;
 let lockedFilters=null;
 let filterLocked=false;
 let loading=false;
-let requestNumber=0;
+let allRows=[];
 
 const el=id=>document.getElementById(id);
 
@@ -700,68 +707,188 @@ el("reset").addEventListener("click",async()=>{
   await loadDashboard();
 });
 
-el("refresh").addEventListener("click",loadDashboard);
+el("refresh").addEventListener("click",()=>{
+  allRows=[];
+  loadDashboard();
+});
 
-function jsonp(params){
-  return new Promise((resolve,reject)=>{
-    const cb="flatCallback"+(++requestNumber);
-    const script=document.createElement("script");
+function parseQty(value){
+  const cleaned=String(value??"").trim().replace(/\s/g,"").replace(",",".");
+  const n=Number(cleaned);
+  return Number.isFinite(n)?n:0;
+}
 
-    const query=new URLSearchParams({
-      ...params,
-      callback:cb,
-      _:Date.now()
+function productionDate(value){
+  if(!value)return "";
+  const d=new Date(value);
+  if(Number.isNaN(d.getTime()))return "";
+
+  // Gunakan zona waktu produksi Asia/Jakarta.
+  const parts=new Intl.DateTimeFormat("en-CA",{
+    timeZone:"Asia/Jakarta",
+    year:"numeric",month:"2-digit",day:"2-digit",
+    hour:"2-digit",hourCycle:"h23"
+  }).formatToParts(d);
+  const part=k=>parts.find(x=>x.type===k)?.value||"";
+  let year=Number(part("year"));
+  let month=Number(part("month"));
+  let day=Number(part("day"));
+  const hour=Number(part("hour"));
+
+  // Hari produksi berganti pukul 07.00.
+  if(hour<7){
+    const previous=new Date(Date.UTC(year,month-1,day)-86400000);
+    year=previous.getUTCFullYear();
+    month=previous.getUTCMonth()+1;
+    day=previous.getUTCDate();
+  }
+  return year+"-"+String(month).padStart(2,"0")+"-"+String(day).padStart(2,"0");
+}
+
+function displayDate(iso){
+  if(!iso)return "-";
+  const [y,m,d]=iso.split("-");
+  return `${d}-${m}-${y}`;
+}
+
+async function fetchAllRows(){
+  const columns=[
+    "id","timestamp","kashift_pc","shift","grup","kode_produk",
+    "warna_ground_blok","motif","qty_pcs","mc","tanggal",
+    "jenis_print","created_at","source_row"
+  ].join(",");
+  let offset=0;
+  const rows=[];
+
+  while(true){
+    const url=new URL(`${SUPABASE_URL}/rest/v1/${TABLE}`);
+    url.searchParams.set("select",columns);
+    url.searchParams.set("order","id.asc");
+    url.searchParams.set("limit",String(PAGE_SIZE));
+
+    const response=await fetch(url.toString(),{
+      method:"GET",
+      headers:{
+        "apikey":SUPABASE_KEY,
+        "Authorization":"Bearer "+SUPABASE_KEY,
+        "Range":`${offset}-${offset+PAGE_SIZE-1}`,
+        "Range-Unit":"items"
+      }
     });
 
-    let done=false;
+    if(!response.ok){
+      const detail=await response.text();
+      throw new Error(`Supabase HTTP ${response.status}: ${detail.slice(0,350)}`);
+    }
 
-    const clean=()=>{
-      script.remove();
+    const batch=await response.json();
+    if(!Array.isArray(batch))throw new Error("Respons Supabase bukan berupa daftar data.");
 
-      try{
-        delete window[cb];
-      }catch(e){
-        window[cb]=undefined;
-      }
-    };
+    rows.push(...batch);
+    if(batch.length<PAGE_SIZE)break;
+    offset+=PAGE_SIZE;
+  }
+  return rows;
+}
 
-    const timer=setTimeout(()=>{
-      if(done)return;
+function normalizedText(v){
+  return String(v??"").trim();
+}
 
-      done=true;
-      clean();
+function buildDashboard(rawRows,filters){
+  const prepared=rawRows.map(r=>({
+    ...r,
+    _date:productionDate(r.timestamp),
+    _qty:parseQty(r.qty_pcs),
+    _mc:normalizedText(r.mc).toUpperCase(),
+    _group:normalizedText(r.grup).toUpperCase(),
+    _motif:normalizedText(r.motif),
+    _warna:normalizedText(r.warna_ground_blok),
+    _kode:normalizedText(r.kode_produk)
+  })).filter(r=>r._date);
 
-      reject(new Error(
-        "Waktu tunggu 60 detik habis. Periksa eksekusi Apps Script, jumlah data, dan deployment."
-      ));
-    },60000);
+  // Hitung hari kerja dari seluruh mesin sebelum filter mesin/grup diterapkan.
+  const allWorkDates=new Set(
+    prepared.filter(r=>r._qty>0).map(r=>r._date)
+  );
 
-    window[cb]=data=>{
-      if(done)return;
+  const dateRows=prepared.filter(r=>
+    (!filters.start||r._date>=filters.start)&&
+    (!filters.end||r._date<=filters.end)
+  );
 
-      done=true;
-      clearTimeout(timer);
-      clean();
+  const workDates=[...new Set(
+    dateRows.filter(r=>r._qty>0).map(r=>r._date)
+  )].sort();
 
-      resolve(data);
-    };
+  const selected=dateRows.filter(r=>
+    (!filters.grup||r._group===filters.grup.toUpperCase())&&
+    (!filters.mc||r._mc===filters.mc.toUpperCase())&&
+    (!filters.motif||r._motif.toLowerCase().includes(filters.motif.toLowerCase()))&&
+    (!filters.warna||r._warna.toLowerCase().includes(filters.warna.toLowerCase()))&&
+    (!filters.kode||r._kode.toLowerCase().includes(filters.kode.toLowerCase()))
+  );
 
-    script.onerror=()=>{
-      if(done)return;
+  const machines=["FLAT 1","FLAT 2","FLAT 3","FLAT 4","FLAT 5","FLAT 6","FLAT 7"];
+  const machineMap=new Map(machines.map(mc=>[mc,{
+    mc,aPCS:0,bPCS:0,cPCS:0,totalPCS:0,totalKD:0,
+    targetKD:(DAILY_TARGET[mc]||0)*workDates.length
+  }]));
 
-      done=true;
-      clearTimeout(timer);
-      clean();
-
-      reject(new Error(
-        "URL Apps Script tidak dapat diakses. Periksa URL dan izin Web App."
-      ));
-    };
-
-    script.src=API+"?"+query.toString();
-
-    document.head.appendChild(script);
+  selected.forEach(r=>{
+    const item=machineMap.get(r._mc);
+    if(!item)return;
+    if(r._group==="A")item.aPCS+=r._qty;
+    if(r._group==="B")item.bPCS+=r._qty;
+    if(r._group==="C")item.cPCS+=r._qty;
+    item.totalPCS+=r._qty;
   });
+
+  const data=[...machineMap.values()].map(x=>({
+    ...x,totalKD:x.totalPCS/20
+  }));
+
+  const detailMap=new Map();
+  selected.forEach(r=>{
+    const key=[r._motif,r._warna,r._kode].join("\u0001");
+    if(!detailMap.has(key)){
+      detailMap.set(key,{
+        motif:r._motif,warna:r._warna,kode:r._kode,
+        aPCS:0,bPCS:0,cPCS:0,totalPCS:0
+      });
+    }
+    const item=detailMap.get(key);
+    if(r._group==="A")item.aPCS+=r._qty;
+    if(r._group==="B")item.bPCS+=r._qty;
+    if(r._group==="C")item.cPCS+=r._qty;
+    item.totalPCS+=r._qty;
+  });
+
+  const detail=[...detailMap.values()].sort((a,b)=>
+    a.motif.localeCompare(b.motif,"id")||
+    a.warna.localeCompare(b.warna,"id")||
+    a.kode.localeCompare(b.kode,"id")
+  );
+
+  const totalPCS=selected.reduce((sum,r)=>sum+r._qty,0);
+  const totalKD=totalPCS/20;
+  const options={
+    motif:[...new Set(prepared.map(r=>r._motif).filter(Boolean))].sort(),
+    warna:[...new Set(prepared.map(r=>r._warna).filter(Boolean))].sort(),
+    kode:[...new Set(prepared.map(r=>r._kode).filter(Boolean))].sort()
+  };
+
+  const selectedDates=selected.map(r=>r._date).sort();
+  return {
+    data,detail,options,
+    summary:{totalKD,totalPCS,transaksi:selected.length},
+    period:workDates.length?{
+      start:filters.start||workDates[0],
+      end:filters.end||workDates[workDates.length-1],
+      workDays:workDates.length
+    }:null,
+    workDays:workDates.length
+  };
 }
 
 function populateList(id,values){
@@ -782,39 +909,27 @@ async function loadDashboard(){
   if(loading)return;
 
   loading=true;
-
   el("refresh").disabled=true;
   el("refresh").textContent="MEMUAT...";
-
-  setStatus("Mengambil data produksi...");
+  setStatus("Mengambil data produksi dari Supabase...");
 
   try{
-    const result=await jsonp(
-      filterLocked&&lockedFilters
-        ?lockedFilters
-        :{}
-    );
-
-    if(!result||result.success!==true){
-      throw new Error(result?.message||"Respons API tidak valid.");
+    if(!allRows.length){
+      allRows=await fetchAllRows();
     }
-
-    dashboard=result;
-
-    updateOptions(result.options);
-
-    render(result);
-
-    setStatus("Data berhasil diperbarui.","ok");
-
+    const filters=filterLocked&&lockedFilters?lockedFilters:{};
+    dashboard=buildDashboard(allRows,filters);
+    updateOptions(dashboard.options);
+    render(dashboard);
+    setStatus(
+      `Terhubung ke Supabase. ${num(allRows.length)} baris sumber berhasil dibaca.`,
+      "ok"
+    );
   }catch(e){
     console.error(e);
-
-    setStatus("Gagal memuat data: "+e.message,"error");
-
+    setStatus("Gagal memuat data Supabase: "+e.message,"error");
   }finally{
     loading=false;
-
     el("refresh").disabled=false;
     el("refresh").textContent="↻ PERBARUI DATA";
   }
@@ -829,11 +944,11 @@ function render(d){
 
   el("periodText").textContent=d.period
     ?(
-      d.period.start===d.period.end
-        ?d.period.start
-        :d.period.start+" s.d. "+d.period.end
+      displayDate(d.period.start)+
+      (d.period.start===d.period.end?"":" s.d. "+displayDate(d.period.end))+
+      " · "+d.period.workDays+" hari kerja"
     )
-    :"Semua tanggal";
+    :"Tidak ada hari produksi";
 
   renderMain(d.data||[]);
   renderDetail(d.detail||[]);
