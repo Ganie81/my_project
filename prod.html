@@ -569,9 +569,12 @@ const SUPABASE_KEY="sb_publishable_QrF_t-ZlES4Rq-FvJqIVeg_n9_I-Sue";
 const TABLE="resp_flat";
 const PAGE_SIZE=1000;
 const STORAGE_KEY="FLATBED_FILTER_V1";
+// Target harian penuh per mesin (3 shift):
+// FLAT 1–4 = 400 KD/hari; FLAT 5–7 = 532 KD/hari.
+// Target periode = target harian × jumlah hari kerja pada filter.
 const DAILY_TARGET={
-  "FLAT 1":100,"FLAT 2":100,"FLAT 3":100,"FLAT 4":100,
-  "FLAT 5":133,"FLAT 6":133,"FLAT 7":133
+  "FLAT 1":400,"FLAT 2":400,"FLAT 3":400,"FLAT 4":400,
+  "FLAT 5":532,"FLAT 6":532,"FLAT 7":532
 };
 
 let dashboard=null;
@@ -1036,7 +1039,7 @@ function calculateRanking(x){
 
 /* =========================================
    TABEL PENCAPAIAN PER MESIN
-   TARGET DIKALIKAN 3
+   TARGET PERIODE = TARGET HARIAN × HARI KERJA
    ========================================= */
 
 function renderMain(items){
@@ -1061,7 +1064,7 @@ function renderMain(items){
       // dalam mesin yang sama.
       const ranking=calculateRanking(x);
 
-      // Target asli Apps Script dikalikan 3.
+      // Target sudah dihitung berdasarkan jumlah hari kerja pada filter.
       const target=Number(x.targetKD||0);
       return `
         <tr>
