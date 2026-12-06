@@ -1958,17 +1958,13 @@ async function supabaseRequest(path,options={}){
  return response.json();
 }
 async function loadLatestSupabaseSnapshot(){
- const latest=await supabaseRequest(`?select=snapshot_id,snapshot_at&snapshot_id=not.is.null&order=snapshot_at.desc,current_id.desc&limit=1`);
- if(!Array.isArray(latest)||!latest.length||!latest[0].snapshot_id){
-  throw new Error('Snapshot terbaru tidak ditemukan atau snapshot_id masih kosong.');
- }
- const snapshotId=latest[0].snapshot_id;
+ // CURRENT bersifat append-only: baca seluruh baris, tanpa filter snapshot_id.
  const rows=[];
  let start=0,done=false;
  while(!done){
   const starts=Array.from({length:SUPABASE_CONCURRENCY},(_,i)=>start+i*SUPABASE_PAGE_SIZE);
   const pages=await Promise.all(starts.map(async from=>{
-   const params=`?select=current_id,tgl_p1,roll_id,kode_prod,jumlah_pcs,jenis_defect,mesin,motif,blok_plus_isian,grup,operator,snapshot_id,snapshot_at&snapshot_id=eq.${encodeURIComponent(snapshotId)}&order=current_id.asc&limit=${SUPABASE_PAGE_SIZE}&offset=${from}`;
+   const params=`?select=current_id,tgl_p1,roll_id,kode_prod,jumlah_pcs,jenis_defect,mesin,motif,blok_plus_isian,grup,operator,snapshot_id,snapshot_at&order=current_id.asc&limit=${SUPABASE_PAGE_SIZE}&offset=${from}`;
    return supabaseRequest(params);
   }));
   for(let i=0;i<pages.length;i++){
@@ -1978,7 +1974,9 @@ async function loadLatestSupabaseSnapshot(){
   }
   start+=SUPABASE_CONCURRENCY*SUPABASE_PAGE_SIZE;
  }
- return {snapshotId,snapshotAt:latest[0].snapshot_at,rows};
+ const timestamps=rows.map(r=>r.snapshot_at).filter(Boolean).sort();
+ const snapshotAt=timestamps.length?timestamps[timestamps.length-1]:null;
+ return {snapshotId:'ALL_CURRENT',snapshotAt,rows};
 }
 function getMonths(){return [...new Set(allData.map(x=>x.bulan))].sort();}
 function filtered(){return allData.filter(r=>!currentMonth||r.bulan===currentMonth);}
@@ -2687,11 +2685,11 @@ async function syncData(){
   const newData=mapSupabaseQualityRows(snapshot.rows);
   const waktuUpdate=snapshot.snapshotAt?new Date(snapshot.snapshotAt).toLocaleString('id-ID'):'belum tersedia';
   const supabaseMeta={status:'success',waktuUpdate,snapshotId:snapshot.snapshotId,totalRows:snapshot.rows.length};
-  if(!newData.length)throw new Error('Snapshot ditemukan, tetapi tidak ada baris dengan tanggal yang dapat dibaca.');
+  if(!newData.length)throw new Error('CURRENT terbaca, tetapi tidak ada baris dengan tanggal yang dapat dibaca.');
   await saveQLTYCache({data:newData,meta:supabaseMeta,savedAt:new Date().toISOString()});
   allData=newData;meta=supabaseMeta;
   fillFilters();renderAll();showPage(activePage);
-  setStatus('online',`Supabase · Snapshot terbaru · ${fmt(newData.length)} record`);
+  setStatus('online',`Supabase · Seluruh CURRENT · ${fmt(newData.length)} record`);
   document.getElementById('updateTime').textContent='· '+waktuUpdate;
  }catch(err){
   console.error('Sinkronisasi Supabase:',err);
