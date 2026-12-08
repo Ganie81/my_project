@@ -48,8 +48,42 @@ button{cursor:pointer}
 }
 .btn.primary{background:linear-gradient(135deg,#1688e6,#27b6d7);border:0;color:#041426}
 .btn:hover{filter:brightness(1.12)}
-.status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;margin:0 0 17px}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--yellow);box-shadow:0 0 10px currentColor}
+.status{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ color:var(--muted);font-size:12px;margin:0 0 17px
+}
+.status-left{
+ display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 50%;
+}
+.status-left span:not(.dot){
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.status-marquee{
+ flex:0 0 50%;max-width:50%;min-width:0;
+ overflow:hidden;position:relative;white-space:nowrap;
+}
+.status-marquee-track{
+ display:inline-flex;align-items:center;
+ padding-left:100%;
+ will-change:transform;
+ animation:statusMarqueeSlow 28s linear infinite;
+}
+.status-marquee:hover .status-marquee-track{
+ animation-play-state:paused;
+}
+.status-marquee-text{
+ color:#55ff1a;
+ font-size:11px;
+ font-weight:850;
+ letter-spacing:.025em;
+ text-transform:uppercase;
+ text-shadow:0 0 10px rgba(85,255,26,.45);
+}
+@keyframes statusMarqueeSlow{
+ 0%{transform:translateX(0)}
+ 100%{transform:translateX(-100%)}
+}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--yellow);box-shadow:0 0 10px currentColor;flex:0 0 auto}
 .dot.online{background:var(--green)}
 .dot.offline{background:var(--yellow)}
 .layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:18px}
@@ -203,7 +237,7 @@ tr:hover td{background:#122b49}
  padding:clamp(28px,6vw,75px);isolation:isolate;
 }
 .closing-page:before,.closing-page:after{
- content:"";position:absolute;z-index:-1;pointer-events:none;border:1px solid #53d4e82b;border-radius:50%;
+ content:"";position:absolute;pointer-events:none;z-index:-1;border:1px solid #53d4e82b;border-radius:50%;
 }
 .closing-page:before{width:560px;height:560px;left:-230px;top:-310px}
 .closing-page:after{width:460px;height:460px;right:-210px;bottom:-260px}
@@ -539,8 +573,9 @@ body{
  box-shadow:0 7px 20px rgba(54,162,255,.2);
 }
 .status{
- margin:0 0 17px;padding:0 7px;
+ margin:0 0 17px;padding:9px 12px;
  color:#a9bfd5;font-size:11px;
+ border:1px solid rgba(133,177,216,.12);border-radius:12px;background:rgba(8,24,41,.48);
 }
 .dot{width:8px;height:8px}
 .layout{grid-template-columns:248px minmax(0,1fr);gap:20px}
@@ -772,6 +807,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{
  .top-actions{gap:6px}
  .top-actions .btn{padding:9px 10px;border-radius:10px}
  .nav{padding:10px 11px;font-size:10px}
+ .status-marquee-text{font-size:10px}
  .page-head h2{font-size:23px}
  .filter-wrap{border-radius:11px}
  .kpis{gap:9px}
@@ -1217,7 +1253,6 @@ html.presentation-active .pres-zoom-bar{
 .nav.active:after{content:"";position:absolute;right:10px;top:50%;width:5px;height:5px;border-radius:50%;background:#72e2eb;box-shadow:0 0 10px #72e2eb;transform:translateY(-50%)}
 .page-head h2{text-shadow:0 5px 24px rgba(66,165,255,.12)}
 .card,.report-paper,.photo-paper{transition:box-shadow .2s ease,border-color .2s ease}
-.status{padding:9px 12px;border:1px solid rgba(133,177,216,.12);border-radius:12px;background:rgba(8,24,41,.48)}
 @media(max-width:900px){.sidebar{padding:7px}.nav-list{padding-bottom:9px;scroll-snap-type:x proximity}.nav{scroll-snap-align:start}.nav.active:after{right:6px}}
 </style>
 </head>
@@ -1264,9 +1299,16 @@ html.presentation-active .pres-zoom-bar{
 </section>
 
 <div class="status">
- <span class="dot offline" id="statusDot"></span>
- <span id="statusText">Memuat data tersimpan...</span>
- <span id="updateTime"></span>
+ <div class="status-left">
+  <span class="dot offline" id="statusDot"></span>
+  <span id="statusText">Memuat data tersimpan...</span>
+  <span id="updateTime"></span>
+ </div>
+ <div class="status-marquee" aria-label="Pesan Kualitas dan Keselamatan Kerja">
+  <div class="status-marquee-track">
+   <span class="status-marquee-text">🥇 KUALITAS BERARTI MELAKUKANNYA DENGAN BENAR KETIKA TIDAK ADA YANG MELIHAT. &nbsp;&nbsp;&nbsp;&nbsp; 🕌 UTAMAKAN SHOLAT &amp; KESELAMATAN KERJA</span>
+  </div>
+ </div>
 </div>
 <div id="apiNotice" class="notice hidden"></div>
 
@@ -2399,7 +2441,6 @@ function applyPresentationZoom(val){
    content.style.transform='';
    content.style.transformOrigin='';
   }else{
-   // Gunakan CSS zoom bila didukung agar layout & scroll tetap presisi, fallback ke transform
    if('zoom' in document.body.style){
     content.style.zoom=String(presZoom);
     content.style.transform='';
@@ -2428,7 +2469,6 @@ document.getElementById('fullBtn').addEventListener('click',async()=>{
   try{
    await document.documentElement.requestFullscreen?.();
   }catch(e){
-   // Tetap aktifkan mode presentasi meski fullscreen diblokir browser
   }
  }else{
   try{
@@ -2455,7 +2495,6 @@ document.getElementById('presZoomInBtn').addEventListener('click',()=>applyPrese
 document.getElementById('presZoomOutBtn').addEventListener('click',()=>applyPresentationZoom(presZoom-PRES_ZOOM_STEP));
 document.getElementById('presZoomResetBtn').addEventListener('click',()=>applyPresentationZoom(1));
 
-// Zoom dengan Ctrl/Cmd + Scroll atau pinch dua jari pada halaman presentasi
 document.getElementById('presentationContent').addEventListener('wheel',e=>{
  if(!document.documentElement.classList.contains('presentation-active'))return;
  if(e.ctrlKey||e.metaKey){
