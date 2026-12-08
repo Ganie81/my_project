@@ -1252,31 +1252,6 @@ html:fullscreen .topbar{
  .top-actions .btn{width:auto;padding:8px 9px;font-size:10px}
 }
 \n
-
-/* QA3: tampilkan gambar saja, tanpa kotak atau judul */
-#page-photoqa3 {
- margin:0 !important;
- padding:0 !important;
-}
-#page-photoqa3 .photo-paper {
- width:100% !important;
- min-height:0 !important;
- margin:0 !important;
- padding:0 !important;
- border:0 !important;
- border-radius:0 !important;
- background:transparent !important;
- box-shadow:none !important;
-}
-#page-photoqa3 .photo-paper img {
- display:block !important;
- width:100% !important;
- max-width:100% !important;
- height:auto !important;
- margin:0 !important;
- object-fit:contain !important;
-}
-
 /* HALAMAN FOTO TAMBAHAN: full-width, tanpa judul/editor, mengikuti format foto lama */
 #page-photoqa3 .photo-title-editor,#page-photoqa4 .photo-title-editor,#page-photoqa5 .photo-title-editor,
 #page-photo5 .photo-title-editor,#page-photo6 .photo-title-editor,#page-photo7 .photo-title-editor,#page-photo8 .photo-title-editor,
@@ -1457,9 +1432,15 @@ html:fullscreen .topbar{
  </div>
 </section>
 
-<!-- HALAMAN GAMBAR QA 3: HANYA GAMBAR -->
+<!-- HALAMAN GAMBAR QA 3 -->
 <section class="page hidden" id="page-photoqa3">
+ <div class="photo-title-editor no-print">
+  <label>JUDUL GAMBAR QA 3
+   <input id="photoqa3-title-input" value="DOKUMENTASI QUALITY ASSURANCE 3" placeholder="Masukkan judul gambar">
+  </label>
+ </div>
  <div class="photo-paper">
+  <h2 class="photo-title" id="photoqa3-title">DOKUMENTASI QUALITY ASSURANCE 3</h2>
   <img src="./GAMBARQA3.jpg" alt="Dokumentasi Quality Assurance 3"
    onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
   <div class="photo-empty" style="display:none">GAMBARQA3.jpg TIDAK DITEMUKAN. Periksa nama file di GitHub.</div>
