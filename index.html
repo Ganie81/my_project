@@ -354,7 +354,7 @@ tr:hover td{background:#122b49}
  .photo-title{font-size:24px;margin:0 0 8mm;text-align:left}
  .analysis-item{break-inside:avoid}
 }
- 
+
 /* PERBAIKAN PRESENTASI FULLSCREEN DI HP */
 @media(max-width:900px){
  html,body{
@@ -480,11 +480,8 @@ tr:hover td{background:#122b49}
  }
 }
 
-
 /* =========================================================
    PREMIUM ENTERPRISE REDESIGN
-   Lapisan visual tambahan — seluruh HTML dan JavaScript
-   asli, API, filter, grafik, cache, serta navigasi dipertahankan.
 ========================================================= */
 :root{
  --bg:#06111f;
@@ -665,7 +662,6 @@ tr:hover td{background:rgba(51,135,190,.13)}
 .footer{color:#7894af;font-size:10px}
 .empty{color:#91a9c2}
 
-/* Cover dan closing tetap mempertahankan konten, diberi finishing premium */
 .cover-page,.closing-page{
  border:1px solid rgba(102,197,226,.35);
  border-radius:24px;
@@ -694,7 +690,6 @@ tr:hover td{background:rgba(51,135,190,.13)}
 }
 .closing-caption{color:#9ab5cd}
 
-/* Ornament khusus Opening Presentation QM: dinamis, tegas, dan berbeda dari cover utama */
 .qm-cover{
  background:
   radial-gradient(ellipse at 78% 22%,rgba(255,174,74,.22),transparent 34%),
@@ -729,7 +724,6 @@ tr:hover td{background:rgba(51,135,190,.13)}
 .qm-cover .cover-meeting{color:#ffe2bd}
 .qm-cover .cover-bottom{color:#8fe4d9}
 
-/* Kertas laporan dan dokumentasi dibuat lebih bersih */
 .report-editor,.photo-title-editor{
  background:linear-gradient(145deg,#102a44,#0b1d31);
  border:1px solid rgba(133,177,216,.2);
@@ -750,7 +744,6 @@ tr:hover td{background:rgba(51,135,190,.13)}
 .photo-title{letter-spacing:-.025em}
 #page-intro .cover-page,#page-closing .closing-page{border-radius:24px}
 
-/* Fokus keyboard dan scrollbar */
 button:focus-visible,select:focus-visible,input:focus-visible{
  outline:2px solid #65dce8;outline-offset:3px;
 }
@@ -796,7 +789,6 @@ button:focus-visible,select:focus-visible,input:focus-visible{
  .cover-page,.closing-page{box-shadow:none!important}
 }
 
-
 /* HALAMAN MACHINE ANALYSIS: PROPORSI KOTAK DAN RANKING */
 #page-machine .grid.two{
  grid-template-columns:minmax(0,42fr) minmax(0,58fr);
@@ -804,7 +796,6 @@ button:focus-visible,select:focus-visible,input:focus-visible{
 }
 #page-machine .grid.two > .card{min-width:0;}
 #page-machine #chart-machine{max-width:100%;}
-/* Ruang label dan angka dipadatkan agar batang lebih panjang */
 #page-machine #machine-ranking .bar-row{
  grid-template-columns:minmax(58px,20%) minmax(0,1fr) minmax(58px,68px);
  gap:6px;
@@ -819,7 +810,6 @@ button:focus-visible,select:focus-visible,input:focus-visible{
  }
 }
 
-/* Judul Defect Handling menjadi tombol buka/tutup input laporan */
 .handling-toggle-title{
  display:inline-flex;align-items:center;gap:9px;padding:0;margin:0;border:0;
  background:transparent;color:inherit;cursor:pointer;text-align:left;
@@ -828,9 +818,8 @@ button:focus-visible,select:focus-visible,input:focus-visible{
 .handling-toggle-icon{font-size:20px;line-height:1;color:#65d9e8;transition:transform .2s ease}
 .handling-toggle-title[aria-expanded="false"] .handling-toggle-icon{transform:rotate(-90deg)}
 .handling-toggle-title:focus-visible{outline:2px solid #65d9e8;outline-offset:5px;border-radius:5px}
- 
+
 /* HALAMAN 04 - GRAFIK GABUNGAN 3 DEFECT TERBESAR */
-/* HALAMAN 04 - TINGGI TOTAL MENDEKATI HALAMAN 01 */
 #page-trend .trend-chart-card{
  min-height:0;
  height:450px;
@@ -890,7 +879,6 @@ button:focus-visible,select:focus-visible,input:focus-visible{
  }
 }
 
-/* MODE PRESENTASI LAPTOP / OHP - KHUSUS SAAT FULLSCREEN */
 @media screen and (min-width:901px){
  html:fullscreen #page-trend .trend-chart-card{
   height:600px !important;
@@ -901,28 +889,24 @@ button:focus-visible,select:focus-visible,input:focus-visible{
  }
 }
 
- /* FIX TOMBOL PRESENTASI HP PORTRAIT */
+/* FIX TOMBOL PRESENTASI HP PORTRAIT */
 @media (max-width:560px) and (orientation:portrait){
-
  .topbar{
   display:flex;
   flex-direction:column;
   align-items:stretch;
   width:100%;
  }
-
  .brand{
   width:100%;
   flex:0 0 auto;
  }
-
  .top-actions{
   display:grid;
   grid-template-columns:1fr;
   width:100%;
   gap:8px;
  }
-
  .top-actions .btn{
   width:100%;
   min-width:0;
@@ -930,85 +914,84 @@ button:focus-visible,select:focus-visible,input:focus-visible{
   padding:12px;
   font-size:12px;
  }
-
 }
 
 /* =========================================================
    MODE PRESENTASI (FULLSCREEN):
-   HEADER & KOTAK PRESENTATION MENU TETAP MENGAMBANG (TIDAK TENGGELAM)
+   SEMBUNYIKAN MENU SAMPING KIRI + ZOOM HALAMAN PRESENTASI
 ========================================================= */
-html:fullscreen .app{
- overflow:visible !important;
+html.presentation-active .sidebar{
+ display:none !important;
 }
-
+html.presentation-active .layout{
+ grid-template-columns:minmax(0,1fr) !important;
+ display:grid !important;
+ width:100% !important;
+}
+html.presentation-active .sidebar.pres-sidebar-peek{
+ display:block !important;
+ position:fixed !important;
+ left:14px !important;
+ top:76px !important;
+ z-index:1200 !important;
+ width:min(280px,84vw) !important;
+ max-height:calc(100vh - 96px) !important;
+ overflow-y:auto !important;
+ background:linear-gradient(180deg,rgba(12,31,51,.98),rgba(8,23,39,.98)) !important;
+ box-shadow:0 18px 45px rgba(0,0,0,.65) !important;
+}
 html:fullscreen .topbar{
  position:sticky !important;
- top:10px !important;
+ top:8px !important;
  z-index:1000 !important;
  background:linear-gradient(120deg,rgba(13,35,58,.97),rgba(7,21,37,.96)) !important;
  box-shadow:0 14px 36px rgba(0,0,0,.55) !important;
 }
 
-@media screen and (min-width:901px){
- html:fullscreen .sidebar{
-  position:sticky !important;
-  top:118px !important;
-  z-index:900 !important;
- }
- html:fullscreen .nav-list{
-  max-height:415px !important;
- }
+.pres-zoom-bar{
+ position:fixed;
+ right:18px;
+ bottom:18px;
+ z-index:1250;
+ display:none;
+ align-items:center;
+ gap:6px;
+ padding:7px 10px;
+ border-radius:999px;
+ background:rgba(8,23,41,.92);
+ border:1px solid rgba(97,217,232,.42);
+ box-shadow:0 12px 30px rgba(0,0,0,.45);
+ backdrop-filter:blur(10px);
 }
-
-@media screen and (max-width:900px){
- html:fullscreen .sidebar{
-  position:sticky !important;
-  top:105px !important;
-  z-index:900 !important;
-  background:rgba(10,27,48,.97) !important;
-  box-shadow:0 10px 26px rgba(0,0,0,.5) !important;
- }
+html.presentation-active .pres-zoom-bar{
+ display:flex;
 }
-
-/* HP PORTRAIT - SUSUNAN KHUSUS MODE PRESENTASI */
-@media screen and (max-width:600px) and (orientation:portrait){
-
-  html:fullscreen .topbar{
-    position:sticky !important;
-    top:6px !important;
-    z-index:1000 !important;
-  }
-
-  html:fullscreen .layout{
-    display:flex !important;
-    flex-direction:column !important;
-    width:100% !important;
-    gap:14px !important;
-  }
-
-  html:fullscreen .sidebar{
-    order:1 !important;
-    position:sticky !important;
-    top:195px !important;
-    z-index:900 !important;
-    width:100% !important;
-  }
-
-  html:fullscreen .content{
-    order:2 !important;
-    width:100% !important;
-    min-width:0 !important;
-  }
-
-  html:fullscreen .page{
-    width:100% !important;
-    max-width:100% !important;
-    min-width:0 !important;
-  }
-
+.pres-zoom-btn{
+ border:1px solid rgba(141,187,224,.28);
+ background:#122b49;
+ color:#eef7ff;
+ border-radius:999px;
+ min-width:30px;
+ height:30px;
+ padding:0 9px;
+ font-size:11px;
+ font-weight:900;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
 }
- 
-
+.pres-zoom-btn:hover{
+ border-color:#61d9e8;
+ filter:brightness(1.15);
+}
+.pres-zoom-label{
+ min-width:46px;
+ text-align:center;
+ font-size:11px;
+ font-weight:950;
+ color:#79ddec;
+ user-select:none;
+}
 
 /* DEFECT BREAKDOWN: TAMPILKAN SATU MESIN DALAM SATU WAKTU */
 #page-defect .machine-defect-tabs{
@@ -1028,20 +1011,16 @@ html:fullscreen .topbar{
  #page-defect .machine-defect-tab{padding:8px 10px;font-size:10px}
 }
 
-/* PENDEKKAN JARAK HEADER DARI ATAS LAYAR */
 .app{
  padding-top:5px !important;
 }
-
 @media(max-width:560px){
  .app{
   padding-top:3px !important;
  }
 }
 
-/* =========================================================
-   MENU TERSEMBUNYI PENGATURAN MENU PRESENTASI (QUALITY REPORT)
-========================================================= */
+/* MENU TERSEMBUNYI PENGATURAN MENU PRESENTASI */
 #qualityReportMenuTrigger{
  cursor:pointer;
  user-select:none;
@@ -1124,8 +1103,7 @@ html:fullscreen .topbar{
  font-weight:950;
 }
 
-
-/* KECILKAN JUDUL GAMBAR: HALAMAN 02, 03, 12, 13, 14, 15 */
+/* KECILKAN JUDUL GAMBAR */
 #page-photoqa .photo-title,
 #page-photoqa2 .photo-title,
 #page-photo1 .photo-title,
@@ -1136,31 +1114,7 @@ html:fullscreen .topbar{
  line-height:1.25;
  margin-bottom:12px;
 }
-@media(max-width:560px){
- #page-photoqa .photo-title,
- #page-photoqa2 .photo-title,
- #page-photo1 .photo-title,
- #page-photo2 .photo-title,
- #page-photo3 .photo-title,
- #page-photo4 .photo-title{
-  font-size:16px;
-  margin-bottom:10px;
- }
-}
-@media print{
- #page-photoqa .photo-title,
- #page-photoqa2 .photo-title,
- #page-photo1 .photo-title,
- #page-photo2 .photo-title,
- #page-photo3 .photo-title,
- #page-photo4 .photo-title{
-  font-size:18px;
-  margin-bottom:6mm;
- }
-}
 
-
-/* PERMINTAAN: HALAMAN FOTO 02, 03, 12, 13, 14, 15 HANYA MENAMPILKAN GAMBAR */
 #page-photoqa .photo-title-editor,
 #page-photoqa2 .photo-title-editor,
 #page-photo1 .photo-title-editor,
@@ -1176,7 +1130,6 @@ html:fullscreen .topbar{
  display:none !important;
 }
 
-/* Area gambar dimulai sejajar bagian atas area konten/menu presentasi. */
 .layout{align-items:start}
 #page-photoqa,
 #page-photoqa2,
@@ -1215,17 +1168,7 @@ html:fullscreen .topbar{
  margin:0;
  object-fit:contain;
 }
-@media print{
- #page-photoqa .photo-paper,
- #page-photoqa2 .photo-paper,
- #page-photo1 .photo-paper,
- #page-photo2 .photo-paper,
- #page-photo3 .photo-paper,
- #page-photo4 .photo-paper{padding:0;border:0;box-shadow:none}
-}
 
-
-/* POSISI TOMBOL HEADER: MEPEt KANAN DAN ATAS */
 .topbar{position:relative}
 .top-actions{
  position:absolute;top:2px;right:2px;z-index:20;
@@ -1251,8 +1194,7 @@ html:fullscreen .topbar{
  .top-actions{display:flex;grid-template-columns:none;width:auto;gap:5px}
  .top-actions .btn{width:auto;padding:8px 9px;font-size:10px}
 }
-\n
-/* HALAMAN FOTO TAMBAHAN: full-width, tanpa judul/editor, mengikuti format foto lama */
+
 #page-photoqa3 .photo-title-editor,#page-photoqa4 .photo-title-editor,#page-photoqa5 .photo-title-editor,
 #page-photo5 .photo-title-editor,#page-photo6 .photo-title-editor,#page-photo7 .photo-title-editor,#page-photo8 .photo-title-editor,
 #page-photoqa3 .photo-title,#page-photoqa4 .photo-title,#page-photoqa5 .photo-title,
@@ -1266,11 +1208,7 @@ html:fullscreen .topbar{
 #page-photo5 .photo-paper img,#page-photo6 .photo-paper img,#page-photo7 .photo-paper img,#page-photo8 .photo-paper img{
  display:block;width:100%;max-width:100%;height:auto;margin:0;object-fit:contain
 }
-@media print{
- #page-photoqa3 .photo-paper,#page-photoqa4 .photo-paper,#page-photoqa5 .photo-paper,
- #page-photo5 .photo-paper,#page-photo6 .photo-paper,#page-photo7 .photo-paper,#page-photo8 .photo-paper{padding:0;border:0;box-shadow:none}
-}
-/* FINISHING VISUAL: refined presentation polish */
+
 .app{isolation:isolate}
 .topbar:after{content:"";position:absolute;left:20px;right:20px;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(97,217,232,.42),rgba(66,165,255,.28),transparent);pointer-events:none}
 .sidebar{backdrop-filter:blur(12px)}
@@ -1281,7 +1219,6 @@ html:fullscreen .topbar{
 .card,.report-paper,.photo-paper{transition:box-shadow .2s ease,border-color .2s ease}
 .status{padding:9px 12px;border:1px solid rgba(133,177,216,.12);border-radius:12px;background:rgba(8,24,41,.48)}
 @media(max-width:900px){.sidebar{padding:7px}.nav-list{padding-bottom:9px;scroll-snap-type:x proximity}.nav{scroll-snap-align:start}.nav.active:after{right:6px}}
-
 </style>
 </head>
 
@@ -1334,7 +1271,7 @@ html:fullscreen .topbar{
 <div id="apiNotice" class="notice hidden"></div>
 
 <div class="layout">
-<aside class="sidebar">
+<aside class="sidebar" id="presentationSidebar">
  <div class="side-label">PRESENTATION MENU</div>
 
  <div class="nav-list">
@@ -1367,7 +1304,7 @@ html:fullscreen .topbar{
  <div class="side-foot">QUALITY MANAGEMENT<br>Data source: Google Spreadsheet · QM / QLTY</div>
 </aside>
 
-<main class="content">
+<main class="content" id="presentationContent">
 <div id="printTitle" class="hidden">
  <h1>QUALITY REPORT — PT BEHAESTEX</h1>
  <p id="printSubtitle"></p>
@@ -1417,7 +1354,7 @@ html:fullscreen .topbar{
  </div>
 </section>
 
-<!-- HALAMAN 03: GAMBAR QA 2 -->
+<!-- HALAMAN 04: GAMBAR QA 2 -->
 <section class="page hidden" id="page-photoqa2">
  <div class="photo-title-editor no-print">
   <label>JUDUL GAMBAR QA 2
@@ -1477,7 +1414,7 @@ html:fullscreen .topbar{
  </div>
 </section>
 
-<!-- HALAMAN 07: QUALITY OVERVIEW -->
+<!-- HALAMAN 08: QUALITY OVERVIEW -->
 <section class="page hidden" id="page-overview">
  <div class="page-head">
   <div><h2>Quality Overview</h2><p>Ringkasan performa kualitas berdasarkan data defect.</p></div>
@@ -1498,8 +1435,7 @@ html:fullscreen .topbar{
  </div>
 </section>
 
-
-<!-- HALAMAN 04: DEFECT TREND -->
+<!-- HALAMAN 09: DEFECT TREND -->
 <section class="page hidden" id="page-trend">
  <div class="page-head">
   <div>
@@ -1526,8 +1462,7 @@ html:fullscreen .topbar{
  </div>
 </section>
 
-
-<!-- HALAMAN 05: MACHINE ANALYSIS -->
+<!-- HALAMAN 10: MACHINE ANALYSIS -->
 <section class="page hidden" id="page-machine">
  <div class="page-head">
   <div><h2>Machine Analysis</h2><p>Kontribusi defect berdasarkan mesin produksi.</p></div>
@@ -1547,7 +1482,7 @@ html:fullscreen .topbar{
  </div>
 </section>
 
-<!-- HALAMAN 06: PRODUCT ANALYSIS -->
+<!-- HALAMAN 11: PRODUCT ANALYSIS -->
 <section class="page hidden" id="page-product">
  <div class="page-head">
   <div><h2>Product Analysis</h2><p>Produk dengan jumlah defect tertinggi.</p></div>
@@ -1560,7 +1495,7 @@ html:fullscreen .topbar{
  </div>
 </section>
 
-<!-- HALAMAN 07: DEFECT BREAKDOWN -->
+<!-- HALAMAN 12: DEFECT BREAKDOWN -->
 <section class="page hidden" id="page-defect">
  <div class="page-head">
   <div><h2>Defect Breakdown</h2><p>Analisis jenis defect, kontribusi grup, dan mesin.</p></div>
@@ -1583,7 +1518,7 @@ html:fullscreen .topbar{
  </div>
 </section>
 
-<!-- HALAMAN 08: DATA SUMMARY -->
+<!-- HALAMAN 13: DATA SUMMARY -->
 <section class="page hidden" id="page-data">
  <div class="page-head">
   <div><h2>Data Summary</h2><p>Rincian record QLTY sesuai periode terpilih.</p></div>
@@ -1605,7 +1540,7 @@ html:fullscreen .topbar{
  </div>
 </section>
 
-<!-- HALAMAN 09: TOP 10 OPERATOR -->
+<!-- HALAMAN 14: TOP 10 OPERATOR -->
 <section class="page hidden operator-ranking-page" id="page-operator">
  <div class="page-head">
   <div><h2>Top 10 Operator Defect</h2><p>Ranking operator berdasarkan jumlah defect dan kontribusi persentase.</p></div>
@@ -1627,7 +1562,7 @@ html:fullscreen .topbar{
  </div>
 </section>
 
-<!-- HALAMAN 10: DEFECT HANDLING -->
+<!-- HALAMAN 15: DEFECT HANDLING -->
 <section class="page hidden" id="page-handling">
 <div class="page-head">
  <div><button type="button" class="handling-toggle-title" id="handling-editor-toggle" aria-expanded="true" aria-controls="handling-report-editor"><h2>Defect Handling Analysis</h2><span class="handling-toggle-icon" aria-hidden="true">⌄</span></button><p>Analisis penanganan berdasarkan jenis defect yang dipilih.</p></div>
@@ -1646,7 +1581,7 @@ html:fullscreen .topbar{
 </div>
 </section>
 
-<!-- HALAMAN 11: GAMBAR1 -->
+<!-- HALAMAN 16: GAMBAR1 -->
 <section class="page hidden" id="page-photo1">
  <div class="photo-title-editor no-print">
   <label>JUDUL GAMBAR 1<input id="photo1-title-input" value="DOKUMENTASI FOTO 1" placeholder="Masukkan judul gambar"></label>
@@ -1659,7 +1594,7 @@ html:fullscreen .topbar{
  </div>
 </section>
 
-<!-- HALAMAN 12: GAMBAR2 -->
+<!-- HALAMAN 17: GAMBAR2 -->
 <section class="page hidden" id="page-photo2">
  <div class="photo-title-editor no-print">
   <label>JUDUL GAMBAR 2<input id="photo2-title-input" value="DOKUMENTASI FOTO 2" placeholder="Masukkan judul gambar"></label>
@@ -1672,7 +1607,7 @@ html:fullscreen .topbar{
  </div>
 </section>
 
-<!-- HALAMAN 13: GAMBAR3 -->
+<!-- HALAMAN 18: GAMBAR3 -->
 <section class="page hidden" id="page-photo3">
  <div class="photo-title-editor no-print">
   <label>JUDUL GAMBAR 3<input id="photo3-title-input" value="DOKUMENTASI FOTO 3" placeholder="Masukkan judul gambar"></label>
@@ -1685,7 +1620,7 @@ html:fullscreen .topbar{
  </div>
 </section>
 
-<!-- HALAMAN 14: GAMBAR4 -->
+<!-- HALAMAN 19: GAMBAR4 -->
 <section class="page hidden" id="page-photo4">
  <div class="photo-title-editor no-print">
   <label>JUDUL GAMBAR 4<input id="photo4-title-input" value="DOKUMENTASI FOTO 4" placeholder="Masukkan judul gambar"></label>
@@ -1771,12 +1706,19 @@ html:fullscreen .topbar{
 </div>
 </div>
 
+<!-- KONTROL ZOOM & MENU SAAT MODE PRESENTASI -->
+<div class="pres-zoom-bar no-print" id="presZoomBar" aria-label="Kontrol Zoom Presentasi">
+ <button type="button" class="pres-zoom-btn" id="presMenuPeekBtn" title="Buka/Tutup Menu">☰ Menu</button>
+ <button type="button" class="pres-zoom-btn" id="presZoomOutBtn" title="Perkecil (Zoom Out)">−</button>
+ <span class="pres-zoom-label" id="presZoomLabel">100%</span>
+ <button type="button" class="pres-zoom-btn" id="presZoomInBtn" title="Perbesar (Zoom In)">+</button>
+ <button type="button" class="pres-zoom-btn" id="presZoomResetBtn" title="Reset Zoom">100%</button>
+</div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
 'use strict';
 
-// Apps Script dipertahankan HANYA untuk fitur pengunci halaman / tautan khusus.
-// Pengambilan data Quality Report dilakukan langsung dari Supabase.
 const API_URL='https://script.google.com/macros/s/AKfycbzaSdxh2gzhzSgkm4_p9RInl_Cij3HZzLFg3IAA485Meb6e5kkPZmMXJ-rrf1IwOD26/exec';
 const SUPABASE_URL='https://gdsjfhrysequkzgsadzy.supabase.co';
 const SUPABASE_KEY='sb_publishable_QrF_t-ZlES4Rq-FvJqIVeg_n9_I-Sue';
@@ -1902,7 +1844,6 @@ function setStatus(mode,msg){
 }
 function normalizeMachineName(value){
  let name=String(value??'').trim().replace(/\s+/g,' ').toUpperCase();
- // Samakan penulisan FLAT PRINT n menjadi FLAT n, termasuk FLAT PRINT 7 = FLAT 7.
  name=name.replace(/^MESIN\s+/,'');
  name=name.replace(/^FLAT\s+PRINT\s+(\d+)$/,'FLAT $1');
  return name;
@@ -1910,13 +1851,10 @@ function normalizeMachineName(value){
 function normalizeSourceDate(value){
  let raw=String(value??'').trim();
  if(!raw)return '';
- // Format ISO dari Supabase.
  let m=raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
  if(m)return `${m[1]}-${String(m[2]).padStart(2,'0')}-${String(m[3]).padStart(2,'0')}`;
- // Format DD/MM/YYYY atau DD-MM-YYYY.
  m=raw.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);
  if(m)return `${m[3]}-${String(m[2]).padStart(2,'0')}-${String(m[1]).padStart(2,'0')}`;
- // Nama bulan Indonesia/Inggris yang mungkin tersimpan sebagai teks.
  const monthNames={jan:'Jan',januari:'January',feb:'Feb',februari:'February',mar:'Mar',maret:'March',apr:'Apr',april:'April',mei:'May',may:'May',jun:'Jun',juni:'June',jul:'Jul',juli:'July',agu:'Aug',agustus:'August',aug:'Aug',sep:'Sep',september:'September',okt:'Oct',oktober:'October',oct:'Oct',nov:'Nov',november:'November',des:'Dec',desember:'December',dec:'Dec'};
  const normalized=raw.replace(/[A-Za-zÀ-ÿ]+/g,word=>monthNames[word.toLowerCase()]||word);
  const parsed=new Date(normalized);
@@ -1958,7 +1896,6 @@ async function supabaseRequest(path,options={}){
  return response.json();
 }
 async function loadLatestSupabaseSnapshot(){
- // CURRENT bersifat append-only: baca seluruh baris, tanpa filter snapshot_id.
  const rows=[];
  let start=0,done=false;
  while(!done){
@@ -2002,15 +1939,13 @@ function groupSum(rows,key){
  });
  return Object.entries(map).sort((a,b)=>b[1]-a[1]);
 }
- function formatGroupKashift(group){
+function formatGroupKashift(group){
  const key=String(group??'').trim().toUpperCase();
-
  const leaders={
   'A':'A - (RIDWAN)',
   'B':'B - (ULIS)',
   'C':'C - (SAICHU)'
  };
-
  return leaders[key]||group;
 }
 function uniqueCount(rows,key){
@@ -2059,8 +1994,6 @@ function drawDonut(id,items,legendId){
  const total=items.reduce((a,x)=>a+x[1],0);
  if(!total){ctx.fillStyle='#a9bfd8';ctx.font='bold 13px sans-serif';ctx.textAlign='center';ctx.fillText('Tidak ada data',w/2,h/2);return;}
  const shown=items.slice(0,7);
- // Warna peringkat: tertinggi merah tua soft, kedua kuning/oranye soft,
- // terendah hijau soft tua. Potongan tengah memakai warna kontras.
  const middleColors=['#4FA8D8','#A78BDA','#D58AAE','#58B8B0','#D59A68'];
  const colors=shown.map((item,i)=>{
   if(i===0)return '#C96F78';
@@ -2069,7 +2002,6 @@ function drawDonut(id,items,legendId){
   return middleColors[(i-2+middleColors.length)%middleColors.length];
  });
  const cx=w/2,cy=h/2;const radius=Math.min(w,h)*.25;const inner=radius*.60;let start=-Math.PI/2;
- // Jarak fisik antar-potongan dijaga sekitar 0,5 px pada tepi luar.
  const sliceGap=0.5/Math.max(1,radius);
  shown.forEach((item,i)=>{
   const angle=item[1]/total*Math.PI*2;const end=start+angle;
@@ -2127,7 +2059,6 @@ function drawTop3Trend(rows){
  ctx.clearRect(0,0,w,h);
 
  const colors=['#39FF14','#FF2BD6','#00E5FF'];
-
  const top3=groupSum(rows,'defect').slice(0,3);
 
  if(!top3.length){
@@ -2139,22 +2070,14 @@ function drawTop3Trend(rows){
   return;
  }
 
- const dates=[...new Set(rows.map(r=>r.tanggal))]
-  .filter(Boolean)
-  .sort();
-
- if(!dates.length){
-  if(legend)legend.innerHTML='';
-  return;
- }
+ const dates=[...new Set(rows.map(r=>r.tanggal))].filter(Boolean).sort();
+ if(!dates.length){if(legend)legend.innerHTML='';return;}
 
  const daily={};
-
  top3.forEach(([name])=>{
   daily[name]={};
   dates.forEach(date=>daily[name][date]=0);
  });
-
  rows.forEach(r=>{
   const name=String(r.defect??'').trim();
   if(daily[name]&&daily[name][r.tanggal]!==undefined){
@@ -2164,9 +2087,7 @@ function drawTop3Trend(rows){
 
  let maxValue=0;
  top3.forEach(([name])=>{
-  dates.forEach(date=>{
-   maxValue=Math.max(maxValue,daily[name][date]||0);
-  });
+  dates.forEach(date=>{maxValue=Math.max(maxValue,daily[name][date]||0);});
  });
 
  const maxY=Math.max(4,Math.ceil(maxValue/4)*4);
@@ -2177,136 +2098,77 @@ function drawTop3Trend(rows){
  const xPos=i=>pad.l+(dates.length===1?cw/2:i*cw/(dates.length-1));
  const yPos=value=>pad.t+ch-(value/maxY)*ch;
 
- // LATAR GRAFIK
  ctx.fillStyle='rgba(4,15,28,.22)';
  ctx.fillRect(pad.l,pad.t,cw,ch);
 
- // GARIS KOORDINAT HORIZONTAL
  ctx.font='bold 10px sans-serif';
  ctx.textAlign='right';
 
  for(let i=0;i<=4;i++){
   const value=maxY-(maxY*i/4);
   const y=pad.t+(ch*i/4);
-
-  ctx.beginPath();
-  ctx.moveTo(pad.l,y);
-  ctx.lineTo(w-pad.r,y);
-  ctx.strokeStyle='rgba(150,190,220,.24)';
-  ctx.lineWidth=1;
-  ctx.stroke();
-
-  ctx.fillStyle='#b7cce0';
-  ctx.fillText(fmt(Math.round(value)),pad.l-9,y+4);
+  ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);
+  ctx.strokeStyle='rgba(150,190,220,.24)';ctx.lineWidth=1;ctx.stroke();
+  ctx.fillStyle='#b7cce0';ctx.fillText(fmt(Math.round(value)),pad.l-9,y+4);
  }
 
- // GARIS KOORDINAT VERTIKAL
  dates.forEach((date,i)=>{
   const x=xPos(i);
-
-  ctx.beginPath();
-  ctx.moveTo(x,pad.t);
-  ctx.lineTo(x,pad.t+ch);
-  ctx.strokeStyle='rgba(150,190,220,.13)';
-  ctx.lineWidth=1;
-  ctx.stroke();
+  ctx.beginPath();ctx.moveTo(x,pad.t);ctx.lineTo(x,pad.t+ch);
+  ctx.strokeStyle='rgba(150,190,220,.13)';ctx.lineWidth=1;ctx.stroke();
  });
 
- // GARIS TREN MASING-MASING DEFECT
  top3.forEach(([name,total],seriesIndex)=>{
   const color=colors[seriesIndex];
-
   const points=dates.map((date,i)=>({
-   x:xPos(i),
-   y:yPos(daily[name][date]||0),
-   value:daily[name][date]||0,
-   date
+   x:xPos(i),y:yPos(daily[name][date]||0),value:daily[name][date]||0,date
   }));
 
-  // GARIS UTAMA
   ctx.save();
   ctx.beginPath();
-
-  points.forEach((p,i)=>{
-   if(i===0)ctx.moveTo(p.x,p.y);
-   else ctx.lineTo(p.x,p.y);
-  });
-
-  ctx.strokeStyle=color;
-  ctx.lineWidth=3;
-  ctx.lineJoin='round';
-  ctx.lineCap='round';
-  ctx.shadowColor=color;
-  ctx.shadowBlur=12;
-  ctx.stroke();
+  points.forEach((p,i)=>{if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);});
+  ctx.strokeStyle=color;ctx.lineWidth=3;ctx.lineJoin='round';ctx.lineCap='round';
+  ctx.shadowColor=color;ctx.shadowBlur=12;ctx.stroke();
   ctx.restore();
 
-  // TITIK DATA + ANGKA PENCAPAIAN TANPA SATUAN
-  points.forEach((p,i)=>{
-   ctx.beginPath();
-   ctx.arc(p.x,p.y,4,0,Math.PI*2);
-   ctx.fillStyle=color;
-   ctx.shadowColor=color;
-   ctx.shadowBlur=10;
-   ctx.fill();
-
-   ctx.shadowBlur=0;
-   ctx.strokeStyle='#ffffff';
-   ctx.lineWidth=1;
-   ctx.stroke();
+  points.forEach((p)=>{
+   ctx.beginPath();ctx.arc(p.x,p.y,4,0,Math.PI*2);
+   ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=10;ctx.fill();
+   ctx.shadowBlur=0;ctx.strokeStyle='#ffffff';ctx.lineWidth=1;ctx.stroke();
 
    const label=fmt(p.value);
-   // Jarak angka 2 px dari tepi titik data (radius titik 4 px).
    const labelY=p.y+(seriesIndex===2?6:-6);
    ctx.save();
-   ctx.font='500 8px sans-serif';
-   ctx.textAlign='center';
-   ctx.textBaseline='middle';
-   ctx.lineWidth=2.5;
-   ctx.strokeStyle='rgba(4,15,28,.95)';
-   ctx.strokeText(label,p.x,labelY);
-   ctx.fillStyle='#ffffff';
-   ctx.fillText(label,p.x,labelY);
+   ctx.font='500 8px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+   ctx.lineWidth=2.5;ctx.strokeStyle='rgba(4,15,28,.95)';ctx.strokeText(label,p.x,labelY);
+   ctx.fillStyle='#ffffff';ctx.fillText(label,p.x,labelY);
    ctx.restore();
   });
  });
 
- // LABEL TANGGAL SUMBU X
  const labelStep=Math.max(1,Math.ceil(dates.length/12));
- ctx.textAlign='center';
- ctx.font='bold 10px sans-serif';
- ctx.fillStyle='#c5d9ec';
-
+ ctx.textAlign='center';ctx.font='bold 10px sans-serif';ctx.fillStyle='#c5d9ec';
  dates.forEach((date,i)=>{
   if(i%labelStep===0||i===dates.length-1){
    ctx.fillText(date.slice(8,10),xPos(i),h-15);
   }
  });
 
- // LABEL SUMBU Y
  ctx.save();
- ctx.translate(13,pad.t+ch/2);
- ctx.rotate(-Math.PI/2);
- ctx.textAlign='center';
- ctx.fillStyle='#a9bfd8';
- ctx.font='bold 10px sans-serif';
- ctx.fillText('JUMLAH DEFECT (PCS)',0,0);
+ ctx.translate(13,pad.t+ch/2);ctx.rotate(-Math.PI/2);ctx.textAlign='center';
+ ctx.fillStyle='#a9bfd8';ctx.font='bold 10px sans-serif';ctx.fillText('JUMLAH DEFECT (PCS)',0,0);
  ctx.restore();
 
- // LEGENDA DAN TOTAL MASING-MASING DEFECT
  if(legend){
   legend.innerHTML=top3.map(([name,total],i)=>`
    <div class="trend-legend-item">
-    <span class="trend-legend-line"
-     style="background:${colors[i]};color:${colors[i]}"></span>
+    <span class="trend-legend-line" style="background:${colors[i]};color:${colors[i]}"></span>
     <span>${escapeHtml(name)} · ${fmt(total)} PCS</span>
    </div>
   `).join('');
  }
 }
 
-
-/* HALAMAN ANALISIS */
 function renderOverview(){
  const r=filtered();renderKpis('kpi-overview',r);
  const defects=groupSum(r,'defect');const topDefects=defects.slice(0,5);
@@ -2319,7 +2181,8 @@ function renderTrend(){
  const r=filtered();
  renderKpis('kpi-trend',r);
  drawTop3Trend(r);
-}function renderMachine(){
+}
+function renderMachine(){
  const r=filtered();renderKpis('kpi-machine',r);
  const machines=groupSum(r,'mesin');const total=sum(r);
  drawBars('machine-ranking',machines,total);drawDonut('chart-machine',machines.slice(0,8),'legend-machine');
@@ -2328,17 +2191,11 @@ function renderProduct(){const r=filtered();renderKpis('kpi-product',r);drawBars
 function renderDefect(){
  const r=filtered();
  renderKpis('kpi-defect',r);
-
  const total=sum(r);
  const defects=groupSum(r,'defect');
-
- const groups=groupSum(r,'grup').map(([name,value])=>[
-  formatGroupKashift(name),value
- ]);
-
+ const groups=groupSum(r,'grup').map(([name,value])=>[formatGroupKashift(name),value]);
  drawBars('defect-ranking',defects.slice(0,5),total);
  drawBars('group-ranking',groups,total);
-
  renderMachineDefectBreakdown(r);
 }
 let selectedDefectMachineIndex=0;
@@ -2351,7 +2208,6 @@ function renderMachineDefectBreakdown(rows){
   container.innerHTML='<div class="empty">Belum ada data mesin.</div>';
   return;
  }
-
  if(selectedDefectMachineIndex>=machines.length)selectedDefectMachineIndex=0;
  const selectedMachine=machines[selectedDefectMachineIndex][0];
  const machineRows=rows.filter(r=>safe(r.mesin)===selectedMachine);
@@ -2406,7 +2262,6 @@ function renderOperator(){
  `).join(''):'<tr><td colspan="4" class="empty">Belum ada data operator.</td></tr>';
 }
 
-/* HALAMAN DEFECT HANDLING */
 function fillHandlingDefects(){
  const select=document.getElementById('handling-defect-select');const defects=groupSum(filtered(),'defect');const previous=select.value;
  select.innerHTML=defects.map(([name])=>`<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join('');
@@ -2416,22 +2271,12 @@ function fillHandlingDefects(){
 function renderHandling(){
  const rows=filtered();
  const selected=document.getElementById('handling-defect-select').value;
-
- const title=document.getElementById('handling-title-input').value.trim()
-  ||'ANALISA PENANGANAN DEFECT';
-
+ const title=document.getElementById('handling-title-input').value.trim()||'ANALISA PENANGANAN DEFECT';
  document.getElementById('handling-title').textContent=title;
  document.getElementById('handling-subtitle').textContent=selected||'BELUM ADA DATA';
-
  const now=new Date();
-
  document.getElementById('handling-date').textContent=
-  now.toLocaleDateString('id-ID',{
-   weekday:'long',
-   day:'2-digit',
-   month:'long',
-   year:'numeric'
-  }).toUpperCase();
+  now.toLocaleDateString('id-ID',{weekday:'long',day:'2-digit',month:'long',year:'numeric'}).toUpperCase();
 
  const selectedRows=rows.filter(r=>safe(r.defect)===selected);
  const total=sum(selectedRows);
@@ -2452,27 +2297,18 @@ function renderHandling(){
     <div class="analysis-detail">${escapeHtml(item.detail)}</div>
    </div>`;
   }
-
   const first=item.data[0];
-
-  const displayName=first
-   ?(item.isGroup?formatGroupKashift(first[0]):first[0])
-   :'BELUM ADA DATA';
-
+  const displayName=first?(item.isGroup?formatGroupKashift(first[0]):first[0]):'BELUM ADA DATA';
   return `<div class="analysis-item">
    <h3>${item.title}</h3>
    ${first
     ?`<div class="analysis-value"><b>${escapeHtml(displayName)}</b></div>
-      <div class="analysis-detail">
-       Jumlah defect: <b>${fmt(first[1])} PCS</b>
-       · Kontribusi: ${pctText(first[1],total)}
-      </div>`
+      <div class="analysis-detail">Jumlah defect: <b>${fmt(first[1])} PCS</b> · Kontribusi: ${pctText(first[1],total)}</div>`
     :`<div class="analysis-value">BELUM ADA DATA</div>`}
   </div>`;
  }).join('');
 }
 
-/* JUDUL FOTO DISIMPAN DI BROWSER */
 const PHOTO_CONFIG=[
  {number:'qa',input:'photoqa-title-input',title:'photoqa-title',defaultTitle:'DOKUMENTASI QUALITY ASSURANCE'},
  {number:'qa2',input:'photoqa2-title-input',title:'photoqa2-title',defaultTitle:'DOKUMENTASI QUALITY ASSURANCE 2'},
@@ -2500,7 +2336,6 @@ function loadPhotoTitles(){
   heading.textContent=title;
  });
 }
-
 function savePhotoTitle(number){
  const item=PHOTO_CONFIG.find(x=>String(x.number)===String(number));
  if(!item)return;
@@ -2514,7 +2349,6 @@ function savePhotoTitle(number){
  saved[number]=title;
  try{localStorage.setItem(PHOTO_TITLES_KEY,JSON.stringify(saved));}catch(e){}
 }
-
 PHOTO_CONFIG.forEach(item=>{
  document.getElementById(item.input).addEventListener('input',()=>{
   document.getElementById(item.title).textContent=
@@ -2525,24 +2359,18 @@ PHOTO_CONFIG.forEach(item=>{
 });
 loadPhotoTitles();
 
-/* TANGGAL OTOMATIS HALAMAN PEMBUKA */
 function updateCoverDate(){
  const now=new Date();
  document.getElementById('coverDate').textContent=
-  now.toLocaleDateString('id-ID',{
-   weekday:'long',day:'2-digit',month:'long',year:'numeric'
-  }).toUpperCase();
+  now.toLocaleDateString('id-ID',{weekday:'long',day:'2-digit',month:'long',year:'numeric'}).toUpperCase();
 }
 updateCoverDate();
 const coverDateQM=document.getElementById('coverDateQM');
 if(coverDateQM){
  const now=new Date();
- coverDateQM.textContent=now.toLocaleDateString('id-ID',{
-  weekday:'long',day:'2-digit',month:'long',year:'numeric'
- }).toUpperCase();
+ coverDateQM.textContent=now.toLocaleDateString('id-ID',{weekday:'long',day:'2-digit',month:'long',year:'numeric'}).toUpperCase();
 }
 
-/* RENDER SEMUA HALAMAN */
 function renderAll(){
  renderOverview();renderTrend();renderMachine();renderProduct();renderDefect();renderData();renderOperator();fillHandlingDefects();
  document.getElementById('footerInfo').textContent=`${fmt(allData.length)} record · Update: ${meta.waktuUpdate||'belum tersedia'}`;
@@ -2552,6 +2380,111 @@ function updatePrintSubtitle(){
  const p=filtered();
  document.getElementById('printSubtitle').textContent=PAGE_NAMES[activePage]+' · '+monthLabel(currentMonth)+' · '+fmt(p.length)+' record';
 }
+
+/* =========================================================
+   MODE PRESENTASI (FULLSCREEN + MENU KIRI TERSEMBUNYI) & ZOOM
+========================================================= */
+let presZoom=1;
+const PRES_ZOOM_MIN=0.6;
+const PRES_ZOOM_MAX=3.0;
+const PRES_ZOOM_STEP=0.15;
+
+function applyPresentationZoom(val){
+ presZoom=Math.min(PRES_ZOOM_MAX,Math.max(PRES_ZOOM_MIN,Number(val)||1));
+ const content=document.getElementById('presentationContent');
+ const label=document.getElementById('presZoomLabel');
+ if(content){
+  if(Math.abs(presZoom-1)<0.001){
+   content.style.zoom='';
+   content.style.transform='';
+   content.style.transformOrigin='';
+  }else{
+   // Gunakan CSS zoom bila didukung agar layout & scroll tetap presisi, fallback ke transform
+   if('zoom' in document.body.style){
+    content.style.zoom=String(presZoom);
+    content.style.transform='';
+   }else{
+    content.style.zoom='';
+    content.style.transformOrigin='top center';
+    content.style.transform=`scale(${presZoom})`;
+   }
+  }
+ }
+ if(label)label.textContent=Math.round(presZoom*100)+'%';
+}
+
+function setPresentationMode(active){
+ document.documentElement.classList.toggle('presentation-active',!!active);
+ if(!active){
+  const sidebar=document.getElementById('presentationSidebar');
+  if(sidebar)sidebar.classList.remove('pres-sidebar-peek');
+  applyPresentationZoom(1);
+ }
+}
+
+document.getElementById('fullBtn').addEventListener('click',async()=>{
+ if(!document.fullscreenElement){
+  setPresentationMode(true);
+  try{
+   await document.documentElement.requestFullscreen?.();
+  }catch(e){
+   // Tetap aktifkan mode presentasi meski fullscreen diblokir browser
+  }
+ }else{
+  try{
+   await document.exitFullscreen?.();
+  }finally{
+   setPresentationMode(false);
+  }
+ }
+});
+
+document.addEventListener('fullscreenchange',()=>{
+ if(!document.fullscreenElement){
+  setPresentationMode(false);
+ }else{
+  setPresentationMode(true);
+ }
+});
+
+document.getElementById('presMenuPeekBtn').addEventListener('click',()=>{
+ const sidebar=document.getElementById('presentationSidebar');
+ if(sidebar)sidebar.classList.toggle('pres-sidebar-peek');
+});
+document.getElementById('presZoomInBtn').addEventListener('click',()=>applyPresentationZoom(presZoom+PRES_ZOOM_STEP));
+document.getElementById('presZoomOutBtn').addEventListener('click',()=>applyPresentationZoom(presZoom-PRES_ZOOM_STEP));
+document.getElementById('presZoomResetBtn').addEventListener('click',()=>applyPresentationZoom(1));
+
+// Zoom dengan Ctrl/Cmd + Scroll atau pinch dua jari pada halaman presentasi
+document.getElementById('presentationContent').addEventListener('wheel',e=>{
+ if(!document.documentElement.classList.contains('presentation-active'))return;
+ if(e.ctrlKey||e.metaKey){
+  e.preventDefault();
+  applyPresentationZoom(presZoom+(e.deltaY<0?PRES_ZOOM_STEP:-PRES_ZOOM_STEP));
+ }
+},{passive:false});
+
+let pinchStartDist=0;
+let pinchStartZoom=1;
+document.getElementById('presentationContent').addEventListener('touchstart',e=>{
+ if(!document.documentElement.classList.contains('presentation-active'))return;
+ if(e.touches.length===2){
+  const dx=e.touches[0].clientX-e.touches[1].clientX;
+  const dy=e.touches[0].clientY-e.touches[1].clientY;
+  pinchStartDist=Math.hypot(dx,dy);
+  pinchStartZoom=presZoom;
+ }
+},{passive:true});
+
+document.getElementById('presentationContent').addEventListener('touchmove',e=>{
+ if(!document.documentElement.classList.contains('presentation-active'))return;
+ if(e.touches.length===2&&pinchStartDist>0){
+  const dx=e.touches[0].clientX-e.touches[1].clientX;
+  const dy=e.touches[0].clientY-e.touches[1].clientY;
+  const dist=Math.hypot(dx,dy);
+  applyPresentationZoom(pinchStartZoom*(dist/pinchStartDist));
+ }
+},{passive:true});
 
 /* =========================================================
    MENU PRESENTASI - KUNCI GLOBAL SERVER + PIN ADMIN
@@ -2585,13 +2518,11 @@ async function loadQrServerConfig(){
   return true;
  }catch(e){
   console.warn('Pengaturan halaman global:',e);
-  // Bila API lock belum tersedia, jangan mengunci berdasarkan localStorage.
   QR_PAGE_KEYS.forEach(k=>qrMenuState[k]=true);
   applyQrMenuVisibility();buildQrHiddenMenuChecklist();
   return false;
  }
 }
-function saveQrMenuConfig(){ /* Konfigurasi hanya boleh disimpan server-side melalui PIN Admin. */ }
 function applyQrMenuVisibility(){
  const navButtons=getAllNavButtons();
  navButtons.forEach(btn=>{
@@ -2658,6 +2589,10 @@ document.getElementById('qrLockMenuBtn').addEventListener('click',async()=>{
 function showPage(page){
  if(!PAGE_NAMES[page])return;
  activePage=page;
+ applyPresentationZoom(1);
+ const sidebar=document.getElementById('presentationSidebar');
+ if(sidebar)sidebar.classList.remove('pres-sidebar-peek');
+
  document.querySelectorAll('.page').forEach(x=>x.classList.toggle('hidden',x.id!=='page-'+page));
  document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===page));
 
@@ -2707,10 +2642,8 @@ async function syncData(){
  }
 }
 
-/* EVENT NAVIGASI */
 document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 
-/* FILTER GLOBAL */
 document.querySelectorAll('[data-filter]').forEach(el=>{
  el.addEventListener('change',()=>{
   currentMonth=el.value;
@@ -2720,11 +2653,9 @@ document.querySelectorAll('[data-filter]').forEach(el=>{
  });
 });
 
-/* EVENT HALAMAN 10 */
 document.getElementById('handling-defect-select').addEventListener('change',renderHandling);
 document.getElementById('handling-title-input').addEventListener('input',renderHandling);
 
-/* EXPORT JPG FULL HD - HALAMAN YANG SEDANG DIPILIH */
 async function exportCurrentPageJPG(){
  const button=document.getElementById('exportBtn');
  const page=document.getElementById('page-'+activePage);
@@ -2789,7 +2720,6 @@ async function exportCurrentPageJPG(){
  }
 }
 
-/* TOMBOL */
 const exportBtn=document.getElementById('exportBtn');
 const exportMenu=document.getElementById('exportMenu');
 exportBtn.addEventListener('click',()=>{
@@ -2814,13 +2744,13 @@ document.addEventListener('click',e=>{
  }
 });
 document.getElementById('refreshBtn').addEventListener('click',syncData);
-document.getElementById('fullBtn').addEventListener('click',()=>{
- if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();
- else document.exitFullscreen?.();
-});
 
-/* KEYBOARD NAVIGASI SESUAI URUTAN MENU YANG TAMPIL */
 document.addEventListener('keydown',e=>{
+ if(document.documentElement.classList.contains('presentation-active')){
+  if(e.key==='='||e.key==='+'){e.preventDefault();applyPresentationZoom(presZoom+PRES_ZOOM_STEP);return;}
+  if(e.key==='-'||e.key==='_'){e.preventDefault();applyPresentationZoom(presZoom-PRES_ZOOM_STEP);return;}
+  if(e.key==='0'){e.preventDefault();applyPresentationZoom(1);return;}
+ }
  if(e.key==='ArrowRight'||e.key==='PageDown'){
   e.preventDefault();
   const order=getVisiblePresentationOrder();
@@ -2838,7 +2768,6 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&document.fullscreenElement)document.exitFullscreen?.();
 });
 
-/* RESPONSIVE CHART */
 window.addEventListener('resize',()=>{
  if(!allData.length)return;
  setTimeout(()=>{
@@ -2848,7 +2777,6 @@ window.addEventListener('resize',()=>{
  },120);
 });
 
-// Judul halaman membuka/menyembunyikan kolom input judul laporan dan subtitle
 document.getElementById('handling-editor-toggle').addEventListener('click',()=>{
  const editor=document.getElementById('handling-report-editor');
  const toggle=document.getElementById('handling-editor-toggle');
@@ -2857,13 +2785,11 @@ document.getElementById('handling-editor-toggle').addEventListener('click',()=>{
  toggle.setAttribute('aria-expanded',String(!isOpen));
 });
 
-/* INISIALISASI MENU GLOBAL; TAUTAN BERTOKEN DISEMBUNYIKAN SAMPAI VALIDASI SERVER SELESAI */
 if(new URLSearchParams(location.search).has('qltyToken')){
  document.querySelectorAll('.nav-list .nav,.page').forEach(el=>el.classList.add('hidden'));
 }
 loadQrServerConfig();
 
-/* LOAD CACHE DULU, KEMUDIAN SINKRONISASI */
 (async function loadCacheFirst(){
  try{
   const cache=await loadQLTYCache();
