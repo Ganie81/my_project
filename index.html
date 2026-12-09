@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -60,12 +59,11 @@ button{cursor:pointer}
  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
 .status-marquee{
- flex:0 0 50%;max-width:50%;min-width:0;
+ flex:1 1 50%;min-width:0;
  overflow:hidden;position:relative;white-space:nowrap;
 }
 .status-marquee-track{
  display:inline-flex;align-items:center;
- padding-left:100%;
  will-change:transform;
  animation:statusMarqueeSlow 28s linear infinite;
 }
@@ -73,6 +71,8 @@ button{cursor:pointer}
  animation-play-state:paused;
 }
 .status-marquee-text{
+ flex:0 0 auto;
+ padding-right:48px;
  color:#55ff1a;
  font-size:11px;
  font-weight:850;
@@ -82,7 +82,7 @@ button{cursor:pointer}
 }
 @keyframes statusMarqueeSlow{
  0%{transform:translateX(0)}
- 100%{transform:translateX(-100%)}
+ 100%{transform:translateX(-50%)}
 }
 .dot{width:9px;height:9px;border-radius:50%;background:var(--yellow);box-shadow:0 0 10px currentColor;flex:0 0 auto}
 .dot.online{background:var(--green)}
@@ -1346,7 +1346,8 @@ html.presentation-active .photo-paper{
  </div>
  <div class="status-marquee" aria-label="Pesan Kualitas dan Keselamatan Kerja">
   <div class="status-marquee-track">
-   <span class="status-marquee-text">🥇 KUALITAS BERARTI MELAKUKANNYA DENGAN BENAR KETIKA TIDAK ADA YANG MELIHAT. &nbsp; 🕌 UTAMAKAN SHOLAT &amp; KESELAMATAN KERJA&nbsp;&nbsp;&nbsp;&nbsp; ⚙️ بِسْــــــــــــــــــمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ⚙️</span>
+   <span class="status-marquee-text">🥇 KUALITAS BERARTI MELAKUKANNYA DENGAN BENAR KETIKA TIDAK ADA YANG MELIHAT. &nbsp;&nbsp;&nbsp;&nbsp; 🕌 UTAMAKAN SHOLAT &amp; KESELAMATAN KERJA&nbsp;&nbsp;&nbsp;&nbsp; ⚙️ بِسْــــــــــــــــــمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ⚙️</span>
+   <span class="status-marquee-text" aria-hidden="true">🥇 KUALITAS BERARTI MELAKUKANNYA DENGAN BENAR KETIKA TIDAK ADA YANG MELIHAT. &nbsp;&nbsp;&nbsp;&nbsp; 🕌 UTAMAKAN SHOLAT &amp; KESELAMATAN KERJA&nbsp;&nbsp;&nbsp;&nbsp; ⚙️ بِسْــــــــــــــــــمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ⚙️</span>
   </div>
  </div>
 </div>
