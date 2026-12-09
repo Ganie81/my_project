@@ -1029,13 +1029,28 @@ html.presentation-active .pres-zoom-bar{
  color:#79ddec;
  user-select:none;
 }
-/* ZOOM SIMETRIS & PROPORSIONAL SAAT PRESENTASI */
+/* ZOOM SIMETRIS & PROPORSIONAL SAAT PRESENTASI (TERMASUK HALAMAN GAMBAR) */
+html.presentation-active,
+html.presentation-active body{
+ overflow:auto !important;
+}
+html.presentation-active .app{
+ overflow:visible !important;
+ max-width:none !important;
+}
 html.presentation-active .layout{
- overflow:auto;
+ overflow:visible !important;
+}
+html.presentation-active .page{
+ overflow:visible !important;
+}
+html.presentation-active .photo-paper{
+ overflow:visible !important;
 }
 #presentationContent{
  transform-origin:top left;
  transition:transform .12s ease-out;
+ will-change:transform;
 }
 
 /* DEFECT BREAKDOWN: TAMPILKAN SATU MESIN DALAM SATU WAKTU */
@@ -2448,11 +2463,13 @@ function applyPresentationZoom(val){
   content.style.zoom='';
   content.style.transform='';
   content.style.transformOrigin='';
+  content.style.width='';
   content.style.marginRight='';
   content.style.marginBottom='';
   if(Math.abs(presZoom-1)>=0.001){
-   const baseW=content.offsetWidth;
-   const baseH=content.offsetHeight;
+   const baseW=Math.max(content.offsetWidth,content.scrollWidth);
+   const baseH=Math.max(content.offsetHeight,content.scrollHeight);
+   content.style.width=baseW+'px';
    content.style.transformOrigin='top left';
    content.style.transform=`scale(${presZoom})`;
    content.style.marginRight=`${Math.round(baseW*(presZoom-1))}px`;
@@ -2792,28 +2809,40 @@ document.addEventListener('click',e=>{
 });
 document.getElementById('refreshBtn').addEventListener('click',syncData);
 
-document.addEventListener('keydown',e=>{
+window.addEventListener('keydown',e=>{
+ const tag=(e.target&&e.target.tagName)?e.target.tagName.toUpperCase():'';
+ const isTyping=(tag==='INPUT'||tag==='TEXTAREA'||(e.target&&e.target.isContentEditable));
+ if(isTyping)return;
+
  if(document.documentElement.classList.contains('presentation-active')){
   if(e.key==='='||e.key==='+'){e.preventDefault();applyPresentationZoom(presZoom+PRES_ZOOM_STEP);return;}
   if(e.key==='-'||e.key==='_'){e.preventDefault();applyPresentationZoom(presZoom-PRES_ZOOM_STEP);return;}
   if(e.key==='0'){e.preventDefault();applyPresentationZoom(1);return;}
  }
  if(e.key==='ArrowRight'||e.key==='PageDown'){
+  if(e.ctrlKey||e.altKey||e.metaKey)return;
+  if(tag==='SELECT')e.target.blur();
   e.preventDefault();
+  e.stopPropagation();
   const order=getVisiblePresentationOrder();
   if(!order.length)return;
   const i=order.indexOf(activePage);
-  showPage(order[Math.min(order.length-1,i+1)]);
+  const nextIndex=i<0?0:Math.min(order.length-1,i+1);
+  showPage(order[nextIndex]);
  }
  if(e.key==='ArrowLeft'||e.key==='PageUp'){
+  if(e.ctrlKey||e.altKey||e.metaKey)return;
+  if(tag==='SELECT')e.target.blur();
   e.preventDefault();
+  e.stopPropagation();
   const order=getVisiblePresentationOrder();
   if(!order.length)return;
   const i=order.indexOf(activePage);
-  showPage(order[Math.max(0,i-1)]);
+  const prevIndex=i<0?0:Math.max(0,i-1);
+  showPage(order[prevIndex]);
  }
  if(e.key==='Escape'&&document.fullscreenElement)document.exitFullscreen?.();
-});
+},true);
 
 window.addEventListener('resize',()=>{
  if(!allData.length)return;
