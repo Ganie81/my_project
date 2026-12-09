@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -1027,6 +1028,14 @@ html.presentation-active .pres-zoom-bar{
  font-weight:950;
  color:#79ddec;
  user-select:none;
+}
+/* ZOOM SIMETRIS & PROPORSIONAL SAAT PRESENTASI */
+html.presentation-active .layout{
+ overflow:auto;
+}
+#presentationContent{
+ transform-origin:top left;
+ transition:transform .12s ease-out;
 }
 
 /* DEFECT BREAKDOWN: TAMPILKAN SATU MESIN DALAM SATU WAKTU */
@@ -2436,19 +2445,18 @@ function applyPresentationZoom(val){
  const content=document.getElementById('presentationContent');
  const label=document.getElementById('presZoomLabel');
  if(content){
-  if(Math.abs(presZoom-1)<0.001){
-   content.style.zoom='';
-   content.style.transform='';
-   content.style.transformOrigin='';
-  }else{
-   if('zoom' in document.body.style){
-    content.style.zoom=String(presZoom);
-    content.style.transform='';
-   }else{
-    content.style.zoom='';
-    content.style.transformOrigin='top center';
-    content.style.transform=`scale(${presZoom})`;
-   }
+  content.style.zoom='';
+  content.style.transform='';
+  content.style.transformOrigin='';
+  content.style.marginRight='';
+  content.style.marginBottom='';
+  if(Math.abs(presZoom-1)>=0.001){
+   const baseW=content.offsetWidth;
+   const baseH=content.offsetHeight;
+   content.style.transformOrigin='top left';
+   content.style.transform=`scale(${presZoom})`;
+   content.style.marginRight=`${Math.round(baseW*(presZoom-1))}px`;
+   content.style.marginBottom=`${Math.round(baseH*(presZoom-1))}px`;
   }
  }
  if(label)label.textContent=Math.round(presZoom*100)+'%';
