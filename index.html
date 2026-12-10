@@ -1313,7 +1313,8 @@ html.presentation-active .photo-paper{
   </div>
  </div>
  <div class="top-actions">
-  <button class="btn" id="refreshBtn">↻ Sinkronisasi</button>
+  <button class="btn" id="refreshBtn">↻ Muat Data</button>
+  <button class="btn primary" id="migrationBtn" type="button">⇄ Migrasi LOOKER</button>
   <button class="btn" id="fullBtn">⛶ Presentasi</button>
   <div class="export-wrap">
    <button class="btn" id="exportBtn" aria-haspopup="true" aria-expanded="false">⇩ EXPORT</button>
@@ -1352,6 +1353,7 @@ html.presentation-active .photo-paper{
  </div>
 </div>
 <div id="apiNotice" class="notice hidden"></div>
+<div id="migrationNotice" class="notice hidden" role="status" aria-live="polite"></div>
 
 <div class="layout">
 <aside class="sidebar" id="presentationSidebar">
@@ -2733,6 +2735,100 @@ async function syncData(){
  }
 }
 
+
+/* =========================================================
+   MIGRASI MANUAL LOOKER -> SUPABASE CURRENT
+   - PIN hanya dikirim ke backend QLTY
+   - Shared secret tidak pernah berada di HTML
+   - Tidak berjalan saat halaman dibuka
+   - CURRENT tetap dikendalikan V5 dengan APPEND ONLY
+========================================================= */
+async function runManualLookerMigration(){
+ const button=document.getElementById('migrationBtn');
+ const notice=document.getElementById('migrationNotice');
+ const pin=prompt('Masukkan PIN ADMIN untuk migrasi manual LOOKER ke Supabase:');
+ if(pin===null)return;
+ if(!String(pin).trim()){
+  alert('PIN Admin wajib diisi.');
+  return;
+ }
+
+ const oldText=button.textContent;
+ button.disabled=true;
+ button.textContent='Memeriksa...';
+ notice.classList.remove('hidden');
+ notice.textContent='Memeriksa status migrasi V5...';
+
+ try{
+  // Status diperiksa dahulu agar klik berikutnya melanjutkan proses aktif,
+  // bukan membuat proses baru.
+  const statusResult=await qrPost({
+   action:'manualMigration',
+   command:'status',
+   pin:String(pin)
+  });
+  if(!statusResult||statusResult.status==='error'){
+   throw new Error(statusResult?.message||'Gagal membaca status migrasi.');
+  }
+
+  const isRunning=['running','processing','active'].includes(
+   String(statusResult.status||'').toLowerCase()
+  );
+  const command=isRunning?'continue':'start';
+
+  if(command==='start'){
+   const confirmed=confirm(
+    'Tidak ada migrasi aktif. Mulai migrasi manual dari LOOKER sekarang?\n\n' +
+    'Data tujuan: data_defect_fp_current\n' +
+    'Mode: APPEND ONLY (INSERT data baru saja).'
+   );
+   if(!confirmed){
+    notice.textContent='Migrasi dibatalkan. Tidak ada perubahan data.';
+    return;
+   }
+  }else{
+   notice.textContent='Migrasi sedang berjalan. Melanjutkan batch berikutnya...';
+  }
+
+  button.textContent=command==='start'?'Memulai migrasi...':'Melanjutkan...';
+  const result=await qrPost({
+   action:'manualMigration',
+   command:command,
+   pin:String(pin)
+  });
+  if(!result||result.status==='error'){
+   throw new Error(result?.message||'Perintah migrasi gagal diproses.');
+  }
+
+  const status=String(result.status||'').toLowerCase();
+  const total=result.lastTotalRows??result.totalRows??result.total??null;
+  const added=result.lastNewRows??result.newRows??result.inserted??null;
+  const parts=['Hasil perintah migrasi: '+(result.status||'diterima')];
+  if(result.message)parts.push(result.message);
+  if(total!==null)parts.push('Total baris: '+Number(total).toLocaleString('id-ID'));
+  if(added!==null)parts.push('Baris baru: '+Number(added).toLocaleString('id-ID'));
+  if(result.snapshotId||result.lastSnapshot)parts.push('Snapshot: '+(result.snapshotId||result.lastSnapshot));
+  notice.textContent=parts.join(' · ');
+
+  const finished=['idle','complete','completed','success','done'].includes(status);
+  if(finished && (result.lastSnapshot||result.snapshotId||status!=='idle')){
+   notice.textContent+=' · Memuat ulang dashboard dari CURRENT...';
+   await syncData();
+   notice.textContent+=' Dashboard sudah diperbarui dari data CURRENT.';
+  }else if(['running','processing','active'].includes(status)){
+   notice.textContent+=' · Proses masih berjalan. Tekan Migrasi LOOKER lagi untuk melanjutkan.';
+  }
+
+ }catch(err){
+  console.error('Migrasi manual LOOKER:',err);
+  notice.textContent='Migrasi gagal: '+(err.message||err);
+  alert('Migrasi manual gagal: '+(err.message||err));
+ }finally{
+  button.disabled=false;
+  button.textContent=oldText;
+ }
+}
+
 document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 
 document.querySelectorAll('[data-filter]').forEach(el=>{
@@ -2835,6 +2931,7 @@ document.addEventListener('click',e=>{
  }
 });
 document.getElementById('refreshBtn').addEventListener('click',syncData);
+document.getElementById('migrationBtn').addEventListener('click',runManualLookerMigration);
 
 window.addEventListener('keydown',e=>{
  const tag=(e.target&&e.target.tagName)?e.target.tagName.toUpperCase():'';
