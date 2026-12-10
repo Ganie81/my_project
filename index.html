@@ -1314,7 +1314,7 @@ html.presentation-active .photo-paper{
  </div>
  <div class="top-actions">
   <button class="btn" id="refreshBtn">↻ Muat Data</button>
-  <button class="btn primary" id="migrationBtn" type="button">⇄ Migrasi LOOKER</button>
+  <button class="btn" id="migrationBtn" type="button">⇄ Migrasi</button>
   <button class="btn" id="fullBtn">⛶ Presentasi</button>
   <div class="export-wrap">
    <button class="btn" id="exportBtn" aria-haspopup="true" aria-expanded="false">⇩ EXPORT</button>
@@ -2816,7 +2816,7 @@ async function runManualLookerMigration(){
    await syncData();
    notice.textContent+=' Dashboard sudah diperbarui dari data CURRENT.';
   }else if(['running','processing','active'].includes(status)){
-   notice.textContent+=' · Proses masih berjalan. Tekan Migrasi LOOKER lagi untuk melanjutkan.';
+   notice.textContent+=' · Proses masih berjalan. Tekan Migrasi lagi untuk melanjutkan.';
   }
 
  }catch(err){
