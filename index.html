@@ -2968,6 +2968,29 @@ window.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&document.fullscreenElement)document.exitFullscreen?.();
 },true);
 
+
+/* NAVIGASI PRESENTASI DENGAN KETUKAN LAYAR HP */
+document.getElementById('presentationContent').addEventListener('click',e=>{
+ if(!document.documentElement.classList.contains('presentation-active'))return;
+
+ // Jangan alihkan halaman ketika pengguna menekan kontrol/form di dalam dashboard.
+ if(e.target.closest('button,a,input,select,textarea,label,[role="button"],.pres-zoom-bar'))return;
+
+ const order=getVisiblePresentationOrder();
+ if(!order.length)return;
+
+ const currentIndex=order.indexOf(activePage);
+ const splitPoint=window.innerWidth/2;
+
+ if(e.clientX>=splitPoint){
+  const nextIndex=currentIndex<0?0:Math.min(order.length-1,currentIndex+1);
+  if(nextIndex!==currentIndex)showPage(order[nextIndex]);
+ }else{
+  const previousIndex=currentIndex<0?0:Math.max(0,currentIndex-1);
+  if(previousIndex!==currentIndex)showPage(order[previousIndex]);
+ }
+},{passive:true});
+
 window.addEventListener('resize',()=>{
  if(!allData.length)return;
  setTimeout(()=>{
