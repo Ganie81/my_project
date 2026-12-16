@@ -1099,8 +1099,12 @@ function firstValue(row, keys){
 function pcsValue(value){
   if(value===null || value===undefined || value==='') return 0;
   if(typeof value==='number') return Number.isFinite(value)?value:0;
-  const cleaned=String(value).trim().replace(/[^0-9-]/g,'');
-  const n=Number(cleaned);
+  let raw=String(value).trim().replace(/\s/g,'').replace(/[^0-9,.-]/g,'');
+  if(!raw) return 0;
+  // Kolom PCS biasanya teks berformat 1.234 atau 1,234 (pemisah ribuan).
+  // Buang pemisah ribuan agar nilai tidak berubah menjadi desimal.
+  raw=raw.replace(/[.,](?=\d{3}(?:\D|$))/g,'').replace(',', '.');
+  const n=Number(raw);
   return Number.isFinite(n)?n:0;
 }
 function normKey(value){ return String(value??'').trim().replace(/\s+/g,' ').toLocaleLowerCase('id-ID'); }
@@ -1210,9 +1214,11 @@ function makeDashboardData(src,start,end,rankStart,rankEnd,motifFilter){
     kirim:dlvrColor.get(key)?.qty || 0
   }));
 
+  // Ranking petugas berdiri sendiri: filter motif halaman detail warna
+  // tidak boleh ikut menyaring ranking. Ranking hanya mengikuti tanggalnya.
   const rankFlat=src.dlvr.filter(r=>inDateRange(r,rankStart,rankEnd));
   const rankHand=src.handprint.filter(r=>inDateRange(r,rankStart,rankEnd));
-  const rankDelivery=selected(rankFlat.concat(rankHand));
+  const rankDelivery=rankFlat.concat(rankHand);
   const officers=new Map();
   rankDelivery.forEach(row=>{
     const label=rowOfficer(row), key=normKey(label);
@@ -1256,7 +1262,8 @@ async function loadData(force=false){
     if(thisRequest!==requestNumber) return;
     dashboardData=makeDashboardData(src,start,end,rankStart,rankEnd,selectedMotif);
     renderAll();
-    setStatus('online','TERHUBUNG · FLAT + DLVR + HANDPRINT · SUPABASE');
+    const rankingRows=dashboardData.ranking || [];
+    setStatus('online','TERHUBUNG · SUPABASE · '+rankingRows.length+' PETUGAS');
     $('updateTime').textContent='· '+new Date().toLocaleString('id-ID');
     $('footerInfo').textContent='SUPABASE · RESP 2024 + PRODUKSI · UPDATE '+new Date().toLocaleString('id-ID');
   }catch(error){
