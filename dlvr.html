@@ -30,7 +30,7 @@ body{
 }
 button,input,select{font:inherit}
 button{cursor:pointer}
-.app{max-width:1550px;margin:auto;padding:20px}
+.app{width:100%;max-width:none;margin:0;padding:12px 16px 24px}
 .topbar{
   display:flex;align-items:center;justify-content:space-between;
   gap:15px;margin-bottom:16px;flex-wrap:wrap
@@ -67,7 +67,7 @@ button{cursor:pointer}
 }
 .dot.online{background:var(--green)}
 .dot.error{background:var(--red)}
-.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:17px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .sidebar{
   background:#0a1b30e8;border:1px solid var(--line);
   border-radius:17px;padding:13px;height:max-content;
@@ -90,12 +90,8 @@ button{cursor:pointer}
   border-color:#24517a;color:#fff
 }
 .nav.active .num{color:var(--cyan)}
-.side-foot{
-  border-top:1px solid var(--line);margin-top:13px;
-  padding:13px 9px 3px;color:#7893b1;
-  font-size:9px;line-height:1.7
-}
-.content{min-width:0}
+.side-foot{display:none}
+.content{min-width:0;width:100%}
 .page-head{
   display:flex;align-items:flex-end;justify-content:space-between;
   gap:14px;margin:3px 0 16px;flex-wrap:wrap
@@ -259,6 +255,107 @@ td.num,th.num{text-align:right}
   .page.hidden{display:none!important}
   .table-wrap{max-height:none;overflow:visible}
 }
+
+
+/* LAYOUT FULL WIDTH, NAVIGASI HORIZONTAL, FILTER GLOBAL */
+@media(min-width:561px){
+  .app{padding-left:20px;padding-right:20px}
+  .topbar{margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}
+}
+.sidebar .nav{min-height:39px}
+.sidebar .nav.active{background:linear-gradient(110deg,#1266a4,#123c62);border-color:#3b8ac0;box-shadow:0 4px 14px #1688e633}
+.page-head{align-items:center}
+.page-head h2{cursor:default}
+.page-head h2:hover{color:var(--text)}
+.page .filter-panel{display:none}
+.page.active .filter-panel{display:flex}
+body.filters-hidden .page .filter-panel{display:none!important}
+#toggleFiltersBtn{display:inline-flex;align-items:center;gap:3px}
+#toggleFiltersBtn img{border-radius:50%;background:#fff;padding:1px}
+#page-qc .grid-two{align-items:stretch}
+#page-qc .bar-list{gap:12px}
+#page-qc .qc-podium{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;border:1px solid #294766;border-radius:12px;background:linear-gradient(120deg,#173b5c,#10243c)}
+#page-qc .qc-podium strong{font-size:12px}
+#page-qc .qc-podium .medal{font-size:22px}
+#page-qc .qc-podium .score{font-size:12px;color:var(--cyan);font-weight:900}
+#page-qc .qc-rank{box-shadow:0 3px 8px #0003}
+.table-wrap{max-width:100%}
+@media(max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .sidebar{position:relative;top:auto;display:flex;overflow-x:auto;gap:6px;padding:5px 1px 10px}
+  .side-label,.side-foot{display:none}
+  .nav{white-space:nowrap;width:auto;flex:0 0 auto;padding:10px 13px}
+  .nav .num{display:none}
+  .grid-two{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .app{padding:9px 9px 20px}
+  .topbar{margin:-9px -9px 8px;padding:9px;gap:9px}
+  .brand img{width:52px;height:52px}
+  .brand{gap:8px}
+  .brand h1{font-size:17px}
+  .brand p{font-size:9px}
+  .eyebrow{font-size:8px;letter-spacing:1px}
+  .actions{width:100%;gap:5px}
+  .actions .btn{flex:1;padding:8px 5px;font-size:9px}
+  .actions .btn img{width:15px!important;height:15px!important}
+  .sidebar{margin-bottom:4px}
+  .nav{font-size:10px;padding:9px 12px}
+  .page-head{gap:10px}
+  .page-head h2{font-size:18px}
+  .page-head p{font-size:10px}
+  .filter-panel{width:100%}
+  .filter-panel input,.filter-panel select{flex:1;min-width:95px}
+  .motif-search{flex:1;min-width:100%;width:100%}
+  .card{padding:11px}
+  .bar-row{grid-template-columns:85px 1fr 52px}
+  .footer{flex-direction:column}
+}
+@page{size:A4 landscape;margin:10mm}
+@media print{
+  html,body{background:#f4f7fb!important;color:#13243a!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  body:before{content:"";position:fixed;inset:0;z-index:-1;opacity:.13;background:repeating-linear-gradient(135deg,transparent 0 18px,#8ba8c4 19px 20px,transparent 21px 39px),radial-gradient(circle at 90% 8%,#7bb4d8 0 2px,transparent 3px)}
+  .app{max-width:none;width:100%;padding:0}
+  .topbar{position:static;margin:0 0 7mm;padding:0 0 5mm;background:transparent;border-bottom:2px solid #17466e;box-shadow:none}
+  .brand img{width:58px;height:58px}
+  .brand h1{color:#123858;font-size:21px}
+  .brand p,.eyebrow{color:#3d6487}
+  .actions,.sidebar,.status-line,.message,.filter-panel,#toggleFiltersBtn{display:none!important}
+  .layout{display:block}
+  .content{width:100%}
+  .page.hidden{display:none!important}
+  .page.active{display:block!important}
+  .page-head{margin:0 0 4mm}
+  .page-head h2{color:#123858;font-size:19px}
+  .page-head p{color:#55718d}
+  .card{background:linear-gradient(145deg,#fff,#edf4fa)!important;border:1px solid #b9cbdc;box-shadow:none;color:#152b40;break-inside:avoid}
+  .card-title h3{color:#163d60}
+  .card-title span{color:#55718d}
+  .summary-line{color:#45627d}
+  .summary-line strong{color:#123858}
+  th{position:static!important;background:#17466e!important;color:#fff!important;padding:8px 7px}
+  td{color:#20384f!important;border-top:1px solid #d5e0e9;padding:7px}
+  tbody tr:nth-child(even) td{background:#edf3f8}
+  .table-wrap{max-height:none!important;overflow:visible!important;border-color:#bdcddd}
+  table{font-size:9px;white-space:normal}
+  .grid-two{gap:8px}
+  .bar-track{background:#dce7f0}
+  .bar-fill{background:linear-gradient(90deg,#1477b8,#42b8cf)!important}
+  .footer{color:#54718c;border-top:1px solid #c4d3e0;padding-top:3mm}
+  #page-qc .qc-podium{background:#eaf2f8!important;border-color:#bfd0df}
+  #page-qc .qc-podium strong{color:#173b5c}
+  #page-qc .qc-podium .score{color:#087b9d}
+}
+
+
+/* Override layout lama agar navigasi menjadi baris menu horizontal */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(5,16,30,.97);backdrop-filter:blur(14px);margin-top:-12px;padding-top:12px;border-bottom:1px solid #294766;box-shadow:0 8px 22px #0005}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.sidebar{display:flex;align-items:center;gap:6px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:5px 2px 10px;margin:0 0 7px;position:relative;background:transparent;border:0;border-radius:0;scrollbar-width:thin}
+.side-label,.side-foot{display:none!important}
+.nav{display:flex;align-items:center;gap:8px;flex:0 0 auto;width:auto;text-align:left;background:#0d2038;border:1px solid #294766;color:#a9bdd5;padding:10px 15px;border-radius:10px;margin:0;font-size:11px;font-weight:850}
+@media(max-width:560px){.topbar{margin-top:-9px;padding-top:9px}.sidebar{position:relative;top:auto}.nav{padding:9px 12px;font-size:10px}}
+
 </style>
 </head>
 
@@ -277,6 +374,7 @@ td.num,th.num{text-align:right}
   </div>
 
   <div class="actions">
+    <button class="btn" id="toggleFiltersBtn" title="Tampilkan / sembunyikan filter"><img src="https://www.behaestex.co.id/bima-themes/www/newbehaestex/bima-assets/images/logoutama-small.webp" alt="" style="width:17px;height:17px;object-fit:contain;vertical-align:middle;margin-right:5px"> FILTER</button>
     <button class="btn" id="refreshBtn">↻ SINKRONISASI</button>
     <button class="btn" id="fullBtn">⛶ PRESENTASI</button>
     <button class="btn primary" id="printBtn">⇩ CETAK / PDF</button>
@@ -322,7 +420,7 @@ td.num,th.num{text-align:right}
   <main class="content">
 
     <!-- HALAMAN 1 -->
-    <section class="page" id="page-motif">
+    <section class="page active" id="page-motif">
       <div class="page-head">
         <div>
           <h2>PRT vs DELIVERY BY MOTIF</h2>
@@ -561,12 +659,22 @@ td.num,th.num{text-align:right}
 
       <div class="grid-two">
         <div class="card">
-          <div class="card-title"><h3>RANKING OPERATOR QC</h3><span>BERDASARKAN JUMLAH SAMPLE</span></div>
-          <div class="table-wrap">
-            <table><thead><tr><th>RANK</th><th>OPERATOR PENGUJIAN</th><th class="num">SAMPLE</th><th class="num">LAYAK</th><th class="num">TIDAK LAYAK</th></tr></thead>
-            <tbody id="qcOperatorBody"><tr><td colspan="5" class="empty">Memuat data QC...</td></tr></tbody></table>
-          </div>
+          <div class="card-title"><h3>TOP OPERATOR QC PERFORMANCE</h3><span>RANKING JUMLAH SAMPLE</span></div>
+          <div class="bar-list" id="qcOperatorBars"><div class="empty">Memuat data QC...</div></div>
         </div>
+        <div class="card">
+          <div class="card-title"><h3>TOP 3 OPERATOR QC</h3><span>SAMPLE TERBANYAK</span></div>
+          <div class="bar-list" id="qcTopThree"><div class="empty">Memuat data QC...</div></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:13px">
+        <div class="card-title"><h3>RANKING SELURUH OPERATOR QC</h3><span>BERDASARKAN JUMLAH SAMPLE</span></div>
+        <div class="table-wrap">
+          <table><thead><tr><th>RANK</th><th>OPERATOR PENGUJIAN</th><th class="num">SAMPLE</th><th class="num">LAYAK</th><th class="num">TIDAK LAYAK</th></tr></thead>
+          <tbody id="qcOperatorBody"><tr><td colspan="5" class="empty">Memuat data QC...</td></tr></tbody></table>
+        </div>
+      </div>
+      <div class="grid-two">
         <div class="card">
           <div class="card-title"><h3>RANKING PER GRUP WASHING</h3><span>JUMLAH SAMPLE</span></div>
           <div class="table-wrap">
@@ -1262,6 +1370,8 @@ async function loadQCData(force=false){
     renderQC();
   }catch(e){
     console.error(e);
+    $('qcOperatorBars').innerHTML='<div class="empty">Data QC tidak tersedia.</div>';
+    $('qcTopThree').innerHTML='<div class="empty">Data QC tidak tersedia.</div>';
     $('qcOperatorBody').innerHTML=`<tr><td colspan="5" class="empty">Gagal memuat QC: ${qcEscape(e.message)}<br>Periksa izin SELECT/RLS tabel summary_pengujian_kain.</td></tr>`;
     $('qcGroupBody').innerHTML='<tr><td colspan="4" class="empty">Data tidak tersedia</td></tr>';
     $('qcMachineBody').innerHTML='<tr><td colspan="4" class="empty">Data tidak tersedia</td></tr>';
@@ -1274,16 +1384,17 @@ function qcBuildSelects(){
   $('qcGroupFilter').innerHTML='<option value="">SEMUA GRUP</option>'+groups.map(x=>`<option value="${qcEscape(x)}">${qcEscape(x)}</option>`).join('');
   $('qcMachineFilter').innerHTML='<option value="">SEMUA MESIN</option>'+machines.map(x=>`<option value="${qcEscape(x)}">${qcEscape(x)}</option>`).join('');
 }
-function qcAggregate(rows,keyFn){
+function qcAggregate(rows,keyFn,caseInsensitive=false){
   const map=new Map();
   rows.forEach(r=>{
-    const key=keyFn(r);
-    if(!key || key===' - ') return;
-    if(!map.has(key)) map.set(key,{key,total:0,layak:0,tidak:0,operators:new Set()});
-    const x=map.get(key);x.total++;
+    const rawKey=String(keyFn(r) ?? '').trim();
+    if(!rawKey || rawKey==='-') return;
+    const mapKey=caseInsensitive?rawKey.toLocaleLowerCase('id-ID'):rawKey;
+    if(!map.has(mapKey)) map.set(mapKey,{key:rawKey,total:0,layak:0,tidak:0,operators:new Set()});
+    const x=map.get(mapKey);x.total++;
     if(r.status==='layak')x.layak++;
     if(r.status==='tidak')x.tidak++;
-    if(r.operator)x.operators.add(r.operator);
+    if(r.operator)x.operators.add(r.operator.trim().toLocaleLowerCase('id-ID'));
   });
   return [...map.values()].sort((a,b)=>b.total-a.total||String(a.key).localeCompare(String(b.key),'id'));
 }
@@ -1300,12 +1411,29 @@ function renderQC(){
   const from=start?new Date(start+'T00:00:00').getTime():null;
   const to=end?new Date(end+'T00:00:00').getTime()+86400000-1:null;
   const rows=qcAllRows.filter(r=>(from===null||(r.date!==null&&r.date>=from))&&(to===null||(r.date!==null&&r.date<=to))&&(!group||r.grup===group)&&(!machine||r.mesin===machine));
-  const operators=qcAggregate(rows,r=>r.operator);
+  const operators=qcAggregate(rows,r=>r.operator,true);
   const groups=qcAggregate(rows,r=>r.grup);
   const machines=qcAggregate(rows,r=>r.mesin);
   const combos=qcAggregate(rows,r=>(r.grup||'-')+'||'+(r.mesin||'-'));
   const layak=rows.filter(r=>r.status==='layak').length;
   const tidak=rows.filter(r=>r.status==='tidak').length;
+  const maxOperatorSample=Math.max(1,...operators.map(x=>x.total));
+  $('qcOperatorBars').innerHTML=operators.length?operators.slice(0,10).map((x,i)=>`
+    <div>
+      <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:5px;font-size:10px">
+        <strong>${i+1}. ${qcEscape(x.key)}</strong>
+        <span style="color:var(--muted)">${fmt(x.total)} SAMPLE</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill" style="width:${x.total/maxOperatorSample*100}%"></div></div>
+    </div>`).join(''):'<div class="empty">Tidak ada data operator.</div>';
+  const medals=['🥇','🥈','🥉'];
+  $('qcTopThree').innerHTML=operators.length?operators.slice(0,3).map((x,i)=>`
+    <div class="qc-podium">
+      <div style="display:flex;align-items:center;gap:11px;min-width:0">
+        <span class="medal">${medals[i]}</span><strong>${qcEscape(x.key)}</strong>
+      </div>
+      <span class="score">${fmt(x.total)} SAMPLE</span>
+    </div>`).join(''):'<div class="empty">Belum ada data.</div>';
   $('qcSummary').innerHTML=`<span>TOTAL SAMPLE: <strong>${fmt(rows.length)}</strong></span><span>OPERATOR: <strong>${fmt(operators.length)}</strong></span><span>LAYAK: <strong class="qc-layak">${fmt(layak)}</strong></span><span>TIDAK LAYAK: <strong class="qc-tidak">${fmt(tidak)}</strong></span>`;
   $('qcOperatorBody').innerHTML=qcRankRows(operators,5,(x,i)=>`<tr><td><span class="qc-rank ${i===0?'top':''}">${i+1}</span></td><td>${qcEscape(x.key)}</td><td class="num"><b>${fmt(x.total)}</b></td><td class="num qc-layak">${fmt(x.layak)}</td><td class="num qc-tidak">${fmt(x.tidak)}</td></tr>`);
   $('qcGroupBody').innerHTML=qcRankRows(groups,4,(x,i)=>`<tr><td><span class="qc-rank ${i===0?'top':''}">${i+1}</span></td><td>${qcEscape(x.key)}</td><td class="num"><b>${fmt(x.total)}</b></td><td class="num">${fmt(x.operators.size)}</td></tr>`);
@@ -1341,10 +1469,8 @@ function showPage(page){
   activePage = page;
 
   document.querySelectorAll('.page').forEach(el=>{
-    el.classList.toggle(
-      'hidden',
-      el.id !== 'page-'+page
-    );
+    el.classList.toggle('hidden', el.id !== 'page-'+page);
+    el.classList.toggle('active', el.id === 'page-'+page);
   });
 
   document.querySelectorAll('.nav').forEach(el=>{
@@ -1368,36 +1494,15 @@ document.querySelectorAll('.nav').forEach(btn=>{
 });
 
 /* =========================================================
-   FITUR BUKA / TUTUP FILTER MELALUI JUDUL HALAMAN
+   FILTER GLOBAL MELALUI TOMBOL LOGO BHS
 ========================================================= */
-
-document.querySelectorAll('.page-head h2').forEach(title=>{
-
-  const pageHead = title.closest('.page-head');
-  const filterPanel = pageHead.querySelector('.filter-panel');
-
-  if(!filterPanel) return;
-
-  title.setAttribute('role','button');
-  title.setAttribute('tabindex','0');
-  title.setAttribute('aria-expanded','true');
-  title.setAttribute('title','Tekan judul untuk membuka atau menutup filter');
-
-  function toggleFilter(){
-    const isHidden = filterPanel.classList.toggle('filter-collapsed');
-
-    title.setAttribute('aria-expanded',String(!isHidden));
-  }
-
-  title.addEventListener('click',toggleFilter);
-
-  title.addEventListener('keydown',event=>{
-    if(event.key === 'Enter' || event.key === ' '){
-      event.preventDefault();
-      toggleFilter();
-    }
-  });
-
+let filtersVisible = true;
+$('toggleFiltersBtn').addEventListener('click',()=>{
+  filtersVisible = !filtersVisible;
+  document.body.classList.toggle('filters-hidden',!filtersVisible);
+  $('toggleFiltersBtn').innerHTML =
+    '<img src="https://www.behaestex.co.id/bima-themes/www/newbehaestex/bima-assets/images/logoutama-small.webp" alt="" style="width:17px;height:17px;object-fit:contain;vertical-align:middle;margin-right:5px"> '+
+    (filtersVisible?'SEMBUNYIKAN FILTER':'TAMPILKAN FILTER');
 });
 
 /* =========================================================
