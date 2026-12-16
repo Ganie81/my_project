@@ -213,6 +213,19 @@ td.num,th.num{text-align:right}
   color:#6885a6;font-size:9px;margin-top:18px
 }
 .page.hidden{display:none}
+#page-qc .filter-panel{background:var(--panel);border:1px solid var(--line);padding:9px;border-radius:12px}
+#page-qc .filter-panel input,#page-qc .filter-panel select{
+  background:#07182c;color:var(--text);border:1px solid var(--line);
+  border-radius:8px;padding:9px;font-size:10px;min-width:115px
+}
+#page-qc .table-wrap{max-height:420px;overflow:auto}
+#page-qc th{position:sticky;top:0;z-index:1}
+#page-qc td{white-space:nowrap}
+#page-qc .qc-rank{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;background:#183b5e;color:var(--cyan);font-weight:900}
+#page-qc .qc-rank.top{background:#614c19;color:#ffe18a}
+#page-qc .qc-layak{color:var(--green);font-weight:800}
+#page-qc .qc-tidak{color:var(--red);font-weight:800}
+
 @media(max-width:900px){
   .layout{grid-template-columns:1fr}
   .sidebar{position:static;display:flex;overflow-x:auto;gap:4px;padding:8px}
@@ -293,6 +306,10 @@ td.num,th.num{text-align:right}
 
     <button class="nav" data-page="petugas">
       <span class="num">03</span> ♙ RANKING PETUGAS
+    </button>
+
+    <button class="nav" data-page="qc">
+      <span class="num">04</span> ◈ QC WASHING
     </button>
 
     <div class="side-foot">
@@ -515,6 +532,77 @@ td.num,th.num{text-align:right}
           </table>
         </div>
       </div>
+    </section>
+
+
+    <!-- HALAMAN 4: QC WASHING -->
+    <section class="page hidden" id="page-qc">
+      <div class="page-head">
+        <div>
+          <h2>QC WASHING · RANKING OPERATOR</h2>
+          <p>Analisis hasil pengujian berdasarkan operator, Grup Washing, dan Mesin Washing.</p>
+        </div>
+        <div class="filter-panel" style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
+          <label>DARI</label><input type="date" id="qcStartDate">
+          <label>SAMPAI</label><input type="date" id="qcEndDate">
+          <select id="qcGroupFilter"><option value="">SEMUA GRUP</option></select>
+          <select id="qcMachineFilter"><option value="">SEMUA MESIN</option></select>
+          <button class="btn primary" id="qcApplyBtn">TERAPKAN</button>
+          <button class="btn" id="qcResetBtn">RESET</button>
+        </div>
+      </div>
+
+      <div class="summary-line" id="qcSummary">
+        <span>TOTAL SAMPLE: <strong>—</strong></span>
+        <span>OPERATOR: <strong>—</strong></span>
+        <span>LAYAK: <strong>—</strong></span>
+        <span>TIDAK LAYAK: <strong>—</strong></span>
+      </div>
+
+      <div class="grid-two">
+        <div class="card">
+          <div class="card-title"><h3>RANKING OPERATOR QC</h3><span>BERDASARKAN JUMLAH SAMPLE</span></div>
+          <div class="table-wrap">
+            <table><thead><tr><th>RANK</th><th>OPERATOR PENGUJIAN</th><th class="num">SAMPLE</th><th class="num">LAYAK</th><th class="num">TIDAK LAYAK</th></tr></thead>
+            <tbody id="qcOperatorBody"><tr><td colspan="5" class="empty">Memuat data QC...</td></tr></tbody></table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title"><h3>RANKING PER GRUP WASHING</h3><span>JUMLAH SAMPLE</span></div>
+          <div class="table-wrap">
+            <table><thead><tr><th>RANK</th><th>GRUP</th><th class="num">SAMPLE</th><th class="num">OPERATOR</th></tr></thead>
+            <tbody id="qcGroupBody"><tr><td colspan="4" class="empty">Memuat data QC...</td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-two" style="margin-top:13px">
+        <div class="card">
+          <div class="card-title"><h3>RANKING PER MESIN WASHING</h3><span>JUMLAH SAMPLE</span></div>
+          <div class="table-wrap">
+            <table><thead><tr><th>RANK</th><th>MESIN</th><th class="num">SAMPLE</th><th class="num">OPERATOR</th></tr></thead>
+            <tbody id="qcMachineBody"><tr><td colspan="4" class="empty">Memuat data QC...</td></tr></tbody></table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title"><h3>RANKING GRUP + MESIN</h3><span>JUMLAH SAMPLE</span></div>
+          <div class="table-wrap">
+            <table><thead><tr><th>RANK</th><th>GRUP</th><th>MESIN</th><th class="num">SAMPLE</th></tr></thead>
+            <tbody id="qcGroupMachineBody"><tr><td colspan="4" class="empty">Memuat data QC...</td></tr></tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:13px">
+        <div class="card-title"><h3>RINCIAN DATA QC WASHING</h3><span id="qcDetailCount">0 DATA</span></div>
+        <div class="table-wrap">
+          <table><thead><tr>
+            <th>TANGGAL</th><th>NO ROLL</th><th>MOTIF</th><th>WARNA BLOK</th>
+            <th>GRUP</th><th>MESIN</th><th>SAMPLE</th><th>HASIL UJI</th><th>OPERATOR</th><th>KEBIJAKAN</th>
+          </tr></thead><tbody id="qcDetailBody"><tr><td colspan="10" class="empty">Memuat data QC...</td></tr></tbody></table>
+        </div>
+      </div>
+      <div class="footer"><span>PT BEHAESTEX · DEPARTEMEN PRINTING</span><span>DATABASE SUPABASE · SUMMARY PENGUJIAN KAIN</span></div>
     </section>
 
     <footer class="footer">
@@ -1102,6 +1190,137 @@ function renderPetugas(){
   }).join('');
 }
 
+
+/* =========================================================
+   QC WASHING - SUPABASE (SESUAI PEMETAAN cuci.html)
+========================================================= */
+const QC_SUPABASE_URL = "https://gdsjfhrysequkzgsadzy.supabase.co";
+const QC_SUPABASE_KEY = "sb_publishable_QrF_t-ZlES4Rq-FvJqIVeg_n9_I-Sue";
+const QC_TABLE = "summary_pengujian_kain";
+let qcAllRows = [];
+let qcLoaded = false;
+let qcLoading = false;
+
+function qcText(v){ return String(v ?? '').trim(); }
+function qcDateOnly(v){
+  if(!v) return null;
+  const s=String(v).trim();
+  let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if(m) return new Date(+m[1],+m[2]-1,+m[3]).getTime();
+  m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if(m) return new Date(+m[3],+m[2]-1,+m[1]).getTime();
+  m=s.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})/);
+  if(m) return new Date(+m[1],+m[2]-1,+m[3]).getTime();
+  const d=new Date(s);
+  return Number.isNaN(d.getTime())?null:new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime();
+}
+function qcStatus(hasil,kebijakan){
+  const h=hasil.toLowerCase(), k=kebijakan.toLowerCase(), t=h+' '+k;
+  if(t.includes('tidak layak')||t.includes('tidak_layak')||t.includes('reject')||h==='tl'||k==='tl') return 'tidak';
+  if(t.includes('layak')||t.includes('pass')||t.includes('approve')||h==='ok'||k==='ok') return 'layak';
+  return 'lain';
+}
+function qcEscape(v){return esc(v);}
+function qcDateLabel(ts){
+  if(ts===null) return '-';
+  return new Date(ts).toLocaleDateString('id-ID',{day:'2-digit',month:'2-digit',year:'numeric'});
+}
+async function loadQCData(force=false){
+  if(qcLoading) return;
+  if(qcLoaded && !force){renderQC();return;}
+  qcLoading=true;
+  $('qcOperatorBody').innerHTML='<tr><td colspan="5" class="empty">Mengambil data Supabase...</td></tr>';
+  try{
+    const cols='id,timestamp,kode_roduk,no_roll,motif,warna_blok,mesin_washing,sampel,grup_washing,hasil_uji,rubbing_dry,rubbing_wet,sublimasi,rayon_acetate,cotton,polyamide,polyester,polyacrylic,operator_pengujian,kebijakan';
+    let offset=0, rows=[];
+    const size=1000;
+    while(true){
+      const url=QC_SUPABASE_URL+'/rest/v1/'+QC_TABLE+'?select='+cols+'&order=id.asc';
+      const res=await fetch(url,{method:'GET',cache:'no-store',headers:{
+        apikey:QC_SUPABASE_KEY,'Range':offset+'-'+(offset+size-1),'Range-Unit':'items'
+      }});
+      if(!res.ok) throw new Error('Supabase '+res.status+': '+await res.text());
+      const page=await res.json();
+      if(!Array.isArray(page)) throw new Error('Format data Supabase tidak valid.');
+      rows=rows.concat(page);
+      if(page.length<size) break;
+      offset+=size;
+    }
+    qcAllRows=rows.map(r=>{
+      const hasil=qcText(r.hasil_uji), kebijakan=qcText(r.kebijakan);
+      return {
+        date:qcDateOnly(r.timestamp),timestamp:qcText(r.timestamp),
+        kode:qcText(r.kode_roduk),roll:qcText(r.no_roll),motif:qcText(r.motif),
+        warna:qcText(r.warna_blok),mesin:qcText(r.mesin_washing),
+        sampel:qcText(r.sampel),grup:qcText(r.grup_washing),
+        hasil,kebijakan,operator:qcText(r.operator_pengujian),
+        status:qcStatus(hasil,kebijakan)
+      };
+    });
+    qcLoaded=true;
+    qcBuildSelects();
+    renderQC();
+  }catch(e){
+    console.error(e);
+    $('qcOperatorBody').innerHTML=`<tr><td colspan="5" class="empty">Gagal memuat QC: ${qcEscape(e.message)}<br>Periksa izin SELECT/RLS tabel summary_pengujian_kain.</td></tr>`;
+    $('qcGroupBody').innerHTML='<tr><td colspan="4" class="empty">Data tidak tersedia</td></tr>';
+    $('qcMachineBody').innerHTML='<tr><td colspan="4" class="empty">Data tidak tersedia</td></tr>';
+    $('qcGroupMachineBody').innerHTML='<tr><td colspan="4" class="empty">Data tidak tersedia</td></tr>';
+  }finally{qcLoading=false;}
+}
+function qcBuildSelects(){
+  const groups=[...new Set(qcAllRows.map(x=>x.grup).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'id'));
+  const machines=[...new Set(qcAllRows.map(x=>x.mesin).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'id'));
+  $('qcGroupFilter').innerHTML='<option value="">SEMUA GRUP</option>'+groups.map(x=>`<option value="${qcEscape(x)}">${qcEscape(x)}</option>`).join('');
+  $('qcMachineFilter').innerHTML='<option value="">SEMUA MESIN</option>'+machines.map(x=>`<option value="${qcEscape(x)}">${qcEscape(x)}</option>`).join('');
+}
+function qcAggregate(rows,keyFn){
+  const map=new Map();
+  rows.forEach(r=>{
+    const key=keyFn(r);
+    if(!key || key===' - ') return;
+    if(!map.has(key)) map.set(key,{key,total:0,layak:0,tidak:0,operators:new Set()});
+    const x=map.get(key);x.total++;
+    if(r.status==='layak')x.layak++;
+    if(r.status==='tidak')x.tidak++;
+    if(r.operator)x.operators.add(r.operator);
+  });
+  return [...map.values()].sort((a,b)=>b.total-a.total||String(a.key).localeCompare(String(b.key),'id'));
+}
+function qcRankRows(items,cols,render){
+  if(!items.length)return `<tr><td colspan="${cols}" class="empty">Tidak ada data pada filter ini.</td></tr>`;
+  return items.map((x,i)=>render(x,i)).join('');
+}
+function renderQC(){
+  const start=$('qcStartDate').value, end=$('qcEndDate').value;
+  const group=$('qcGroupFilter').value, machine=$('qcMachineFilter').value;
+  if(start&&end&&start>end){
+    $('qcOperatorBody').innerHTML='<tr><td colspan="5" class="empty">Tanggal awal melebihi tanggal akhir.</td></tr>';return;
+  }
+  const from=start?new Date(start+'T00:00:00').getTime():null;
+  const to=end?new Date(end+'T00:00:00').getTime()+86400000-1:null;
+  const rows=qcAllRows.filter(r=>(from===null||(r.date!==null&&r.date>=from))&&(to===null||(r.date!==null&&r.date<=to))&&(!group||r.grup===group)&&(!machine||r.mesin===machine));
+  const operators=qcAggregate(rows,r=>r.operator);
+  const groups=qcAggregate(rows,r=>r.grup);
+  const machines=qcAggregate(rows,r=>r.mesin);
+  const combos=qcAggregate(rows,r=>(r.grup||'-')+'||'+(r.mesin||'-'));
+  const layak=rows.filter(r=>r.status==='layak').length;
+  const tidak=rows.filter(r=>r.status==='tidak').length;
+  $('qcSummary').innerHTML=`<span>TOTAL SAMPLE: <strong>${fmt(rows.length)}</strong></span><span>OPERATOR: <strong>${fmt(operators.length)}</strong></span><span>LAYAK: <strong class="qc-layak">${fmt(layak)}</strong></span><span>TIDAK LAYAK: <strong class="qc-tidak">${fmt(tidak)}</strong></span>`;
+  $('qcOperatorBody').innerHTML=qcRankRows(operators,5,(x,i)=>`<tr><td><span class="qc-rank ${i===0?'top':''}">${i+1}</span></td><td>${qcEscape(x.key)}</td><td class="num"><b>${fmt(x.total)}</b></td><td class="num qc-layak">${fmt(x.layak)}</td><td class="num qc-tidak">${fmt(x.tidak)}</td></tr>`);
+  $('qcGroupBody').innerHTML=qcRankRows(groups,4,(x,i)=>`<tr><td><span class="qc-rank ${i===0?'top':''}">${i+1}</span></td><td>${qcEscape(x.key)}</td><td class="num"><b>${fmt(x.total)}</b></td><td class="num">${fmt(x.operators.size)}</td></tr>`);
+  $('qcMachineBody').innerHTML=qcRankRows(machines,4,(x,i)=>`<tr><td><span class="qc-rank ${i===0?'top':''}">${i+1}</span></td><td>${qcEscape(x.key)}</td><td class="num"><b>${fmt(x.total)}</b></td><td class="num">${fmt(x.operators.size)}</td></tr>`);
+  $('qcGroupMachineBody').innerHTML=qcRankRows(combos,4,(x,i)=>{const p=x.key.split('||');return `<tr><td><span class="qc-rank ${i===0?'top':''}">${i+1}</span></td><td>${qcEscape(p[0])}</td><td>${qcEscape(p[1])}</td><td class="num"><b>${fmt(x.total)}</b></td></tr>`;});
+  $('qcDetailCount').textContent=fmt(rows.length)+' DATA';
+  const recent=rows.slice().sort((a,b)=>(b.date||0)-(a.date||0)).slice(0,1000);
+  $('qcDetailBody').innerHTML=recent.length?recent.map(r=>`<tr><td>${qcEscape(qcDateLabel(r.date))}</td><td>${qcEscape(r.roll)}</td><td>${qcEscape(r.motif)}</td><td>${qcEscape(r.warna)}</td><td>${qcEscape(r.grup)}</td><td>${qcEscape(r.mesin)}</td><td>${qcEscape(r.sampel)}</td><td><span class="${r.status==='layak'?'qc-layak':r.status==='tidak'?'qc-tidak':''}">${qcEscape(r.hasil||'-')}</span></td><td>${qcEscape(r.operator)}</td><td>${qcEscape(r.kebijakan)}</td></tr>`).join(''):'<tr><td colspan="10" class="empty">Tidak ada data pada filter ini.</td></tr>';
+}
+function resetQCFilters(){
+  $('qcStartDate').value='';$('qcEndDate').value='';
+  $('qcGroupFilter').value='';$('qcMachineFilter').value='';
+  renderQC();
+}
+
 /* =========================================================
    RENDER SEMUA HALAMAN
 ========================================================= */
@@ -1139,6 +1358,7 @@ function showPage(page){
     top:0,
     behavior:'smooth'
   });
+  if(page === 'qc') loadQCData();
 }
 
 document.querySelectorAll('.nav').forEach(btn=>{
@@ -1191,7 +1411,7 @@ $('applyFilter').addEventListener('click',loadData);
 $('rankFilterBtn').addEventListener('click',loadData);
 
 // Sinkronisasi
-$('refreshBtn').addEventListener('click',loadData);
+$('refreshBtn').addEventListener('click',()=>{ if(activePage==='qc') loadQCData(true); else loadData(); });
 
 // Pencarian motif
 $('searchMotif').addEventListener('click',()=>{
@@ -1211,6 +1431,9 @@ $('motifSearch').addEventListener('change',()=>{
   selectedMotif = $('motifSearch').value.trim();
 });
 
+// Filter dan refresh QC Washing
+$('qcApplyBtn').addEventListener('click',renderQC);
+$('qcResetBtn').addEventListener('click',resetQCFilters);
 // Cetak
 $('printBtn').addEventListener('click',()=>{
   window.print();
