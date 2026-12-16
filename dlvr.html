@@ -270,8 +270,6 @@ td.num,th.num{text-align:right}
 .page .filter-panel{display:none}
 .page.active .filter-panel{display:flex}
 body.filters-hidden .page .filter-panel{display:none!important}
-#toggleFiltersBtn{display:inline-flex;align-items:center;gap:3px}
-#toggleFiltersBtn img{border-radius:50%;background:#fff;padding:1px}
 #page-qc .grid-two{align-items:stretch}
 #page-qc .bar-list{gap:12px}
 #page-qc .qc-podium{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;border:1px solid #294766;border-radius:12px;background:linear-gradient(120deg,#173b5c,#10243c)}
@@ -280,6 +278,10 @@ body.filters-hidden .page .filter-panel{display:none!important}
 #page-qc .qc-podium .score{font-size:12px;color:var(--cyan);font-weight:900}
 #page-qc .qc-rank{box-shadow:0 3px 8px #0003}
 .table-wrap{max-width:100%}
+.filter-state{display:none;align-items:center;gap:5px;flex-wrap:wrap;color:var(--cyan);font-size:10px}
+.filter-state strong{color:var(--text);font-weight:800}
+body.filters-hidden .page.active .filter-state{display:inline-flex}
+.brand img#brandLogoToggle:focus-visible{outline:2px solid var(--cyan);outline-offset:4px;border-radius:50%}
 @media(max-width:900px){
   .layout{grid-template-columns:minmax(0,1fr)}
   .sidebar{position:relative;top:auto;display:flex;overflow-x:auto;gap:6px;padding:5px 1px 10px}
@@ -320,7 +322,7 @@ body.filters-hidden .page .filter-panel{display:none!important}
   .brand img{width:58px;height:58px}
   .brand h1{color:#123858;font-size:21px}
   .brand p,.eyebrow{color:#3d6487}
-  .actions,.sidebar,.status-line,.message,.filter-panel,#toggleFiltersBtn{display:none!important}
+  .actions,.sidebar,.status-line,.message,.filter-panel{display:none!important}
   .layout{display:block}
   .content{width:100%}
   .page.hidden{display:none!important}
@@ -349,6 +351,8 @@ body.filters-hidden .page .filter-panel{display:none!important}
 
 
 /* Override layout lama agar navigasi menjadi baris menu horizontal */
+.brand img#brandLogoToggle{cursor:pointer;transition:transform .18s ease,filter .18s ease}
+.brand img#brandLogoToggle:hover{transform:scale(1.05);filter:drop-shadow(0 0 7px #53d4e8)}
 .topbar{position:sticky;top:0;z-index:50;background:rgba(5,16,30,.97);backdrop-filter:blur(14px);margin-top:-12px;padding-top:12px;border-bottom:1px solid #294766;box-shadow:0 8px 22px #0005}
 .layout{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .sidebar{display:flex;align-items:center;gap:6px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:5px 2px 10px;margin:0 0 7px;position:relative;background:transparent;border:0;border-radius:0;scrollbar-width:thin}
@@ -364,8 +368,8 @@ body.filters-hidden .page .filter-panel{display:none!important}
 
 <header class="topbar">
   <div class="brand">
-    <img src="https://www.behaestex.co.id/bima-themes/www/newbehaestex/bima-assets/images/logoutama-small.webp"
-         alt="Logo PT BEHAESTEX">
+    <img id="brandLogoToggle" src="https://www.behaestex.co.id/bima-themes/www/newbehaestex/bima-assets/images/logoutama-small.webp"
+         alt="Logo PT BEHAESTEX · tekan untuk tampil/sembunyi filter" title="Tekan logo untuk tampil/sembunyi filter" role="button" tabindex="0" aria-label="Tampilkan atau sembunyikan filter">
     <div>
       <div class="eyebrow">PT BEHAESTEX · DEPARTEMEN PRINTING</div>
       <h1>PRODUCTION & DELIVERY</h1>
@@ -374,7 +378,6 @@ body.filters-hidden .page .filter-panel{display:none!important}
   </div>
 
   <div class="actions">
-    <button class="btn" id="toggleFiltersBtn" title="Tampilkan / sembunyikan filter"><img src="https://www.behaestex.co.id/bima-themes/www/newbehaestex/bima-assets/images/logoutama-small.webp" alt="" style="width:17px;height:17px;object-fit:contain;vertical-align:middle;margin-right:5px"> FILTER</button>
     <button class="btn" id="refreshBtn">↻ SINKRONISASI</button>
     <button class="btn" id="fullBtn">⛶ PRESENTASI</button>
     <button class="btn primary" id="printBtn">⇩ CETAK / PDF</button>
@@ -437,6 +440,7 @@ body.filters-hidden .page .filter-panel{display:none!important}
       </div>
 
       <div class="summary-line" id="motifSummary">
+        <span class="filter-state" id="motifSummaryFilterState">FILTER: <strong>—</strong></span>
         <span>PCS PRT: <strong>—</strong></span>
         <span>PCS DELIVERY: <strong>—</strong></span>
         <span>PENCAPAIAN: <strong>—</strong></span>
@@ -519,6 +523,7 @@ body.filters-hidden .page .filter-panel{display:none!important}
       </div>
 
       <div class="summary-line" id="warnaSummary">
+        <span class="filter-state" id="warnaSummaryFilterState">FILTER: <strong>—</strong></span>
         <span>MOTIF: <strong>—</strong></span>
         <span>PCS PRT: <strong>—</strong></span>
         <span>PCS DELIVERY: <strong>—</strong></span>
@@ -582,6 +587,7 @@ body.filters-hidden .page .filter-panel{display:none!important}
       </div>
 
       <div class="summary-line" id="petugasSummary">
+        <span class="filter-state" id="petugasSummaryFilterState">FILTER: <strong>—</strong></span>
         <span>TOTAL DELIVERY: <strong>—</strong></span>
         <span>JUMLAH PETUGAS: <strong>—</strong></span>
       </div>
@@ -651,6 +657,7 @@ body.filters-hidden .page .filter-panel{display:none!important}
       </div>
 
       <div class="summary-line" id="qcSummary">
+        <span class="filter-state" id="qcSummaryFilterState">FILTER: <strong>—</strong></span>
         <span>TOTAL SAMPLE: <strong>—</strong></span>
         <span>OPERATOR: <strong>—</strong></span>
         <span>LAYAK: <strong>—</strong></span>
@@ -1403,6 +1410,7 @@ function qcRankRows(items,cols,render){
   return items.map((x,i)=>render(x,i)).join('');
 }
 function renderQC(){
+  updateFilterState();
   const start=$('qcStartDate').value, end=$('qcEndDate').value;
   const group=$('qcGroupFilter').value, machine=$('qcMachineFilter').value;
   if(start&&end&&start>end){
@@ -1455,6 +1463,7 @@ function resetQCFilters(){
 
 function renderAll(){
   renderSummary();
+  updateFilterState();
   fillMotifOptions();
   renderMotif();
   renderWarna();
@@ -1494,15 +1503,55 @@ document.querySelectorAll('.nav').forEach(btn=>{
 });
 
 /* =========================================================
-   FILTER GLOBAL MELALUI TOMBOL LOGO BHS
+   FILTER GLOBAL MELALUI LOGO BHS DI HEADER
 ========================================================= */
 let filtersVisible = true;
-$('toggleFiltersBtn').addEventListener('click',()=>{
+
+function filterLabel(value){
+  return value ? String(value) : 'Semua';
+}
+function updateFilterState(){
+  const descriptions = {
+    motif: [
+      'Tanggal: '+filterLabel($('startDate').value || $('endDate').value
+        ? (($('startDate').value||'Awal')+' s.d. '+($('endDate').value||'Akhir')) : '')
+    ],
+    warna: ['Motif: '+filterLabel(selectedMotif)],
+    petugas: [
+      'Tanggal: '+filterLabel($('rankStartDate').value || $('rankEndDate').value
+        ? (($('rankStartDate').value||'Awal')+' s.d. '+($('rankEndDate').value||'Akhir')) : '')
+    ],
+    qc: [
+      'Tanggal: '+filterLabel($('qcStartDate').value || $('qcEndDate').value
+        ? (($('qcStartDate').value||'Awal')+' s.d. '+($('qcEndDate').value||'Akhir')) : ''),
+      'Grup: '+filterLabel($('qcGroupFilter').value),
+      'Mesin: '+filterLabel($('qcMachineFilter').value)
+    ]
+  };
+  Object.entries(descriptions).forEach(([page,items])=>{
+    const summary=$(page+'Summary');
+    if(!summary) return;
+    let el=$(page+'SummaryFilterState');
+    if(!el){
+      el=document.createElement('span');
+      el.className='filter-state';
+      el.id=page+'SummaryFilterState';
+      summary.appendChild(el);
+    }
+    el.innerHTML='FILTER: <strong>'+items.map(esc).join(' · ')+'</strong>';
+  });
+}
+function toggleGlobalFilters(){
   filtersVisible = !filtersVisible;
   document.body.classList.toggle('filters-hidden',!filtersVisible);
-  $('toggleFiltersBtn').innerHTML =
-    '<img src="https://www.behaestex.co.id/bima-themes/www/newbehaestex/bima-assets/images/logoutama-small.webp" alt="" style="width:17px;height:17px;object-fit:contain;vertical-align:middle;margin-right:5px"> '+
-    (filtersVisible?'SEMBUNYIKAN FILTER':'TAMPILKAN FILTER');
+  updateFilterState();
+}
+$('brandLogoToggle').addEventListener('click',toggleGlobalFilters);
+$('brandLogoToggle').addEventListener('keydown',event=>{
+  if(event.key==='Enter'||event.key===' '){
+    event.preventDefault();
+    toggleGlobalFilters();
+  }
 });
 
 /* =========================================================
@@ -1511,6 +1560,7 @@ $('toggleFiltersBtn').addEventListener('click',()=>{
 
 // Filter PRT vs Delivery
 $('applyFilter').addEventListener('click',loadData);
+['startDate','endDate','rankStartDate','rankEndDate','motifSearch','qcStartDate','qcEndDate','qcGroupFilter','qcMachineFilter'].forEach(id=>$(id)?.addEventListener('change',updateFilterState));
 
 // Filter ranking petugas secara terpisah
 $('rankFilterBtn').addEventListener('click',loadData);
