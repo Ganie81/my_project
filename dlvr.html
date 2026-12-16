@@ -573,7 +573,7 @@ body, button, input, select { font-weight: 750; }
 
 <div class="status-line">
   <span class="dot" id="statusDot"></span>
-  <span id="statusText">Menghubungkan ke database SERIAN...</span>
+  <span id="statusText">Menghubungkan ke Supabase...</span>
   <span id="updateTime"></span>
 </div>
 
@@ -602,8 +602,8 @@ body, button, input, select { font-weight: 750; }
 
     <div class="side-foot">
       PRODUCTION & DELIVERY CONTROL<br>
-      Database: SERIAN<br>
-      Source: Google Spreadsheet
+      Database: SUPABASE<br>
+      Source: RESP 2024 + PRODUKSI
     </div>
   </aside>
 
@@ -909,7 +909,7 @@ body, button, input, select { font-weight: 750; }
 
     <footer class="footer">
       <span>PT BEHAESTEX · DEPARTEMEN PRINTING</span>
-      <span id="footerInfo">DATABASE SERIAN</span>
+      <span id="footerInfo">DATABASE SUPABASE</span>
     </footer>
 
   </main>
@@ -923,9 +923,13 @@ body, button, input, select { font-weight: 750; }
    KONFIGURASI API
 ========================================================= */
 
-const API_URL =
-'https://script.google.com/macros/s/AKfycbxKeRZhT9bjgFRgo-A0xtsWXirMFymhkQ9IdEKxGzXj-E3JpwNFQhdHHjWK3fcFOMVclw/exec';
-
+const SUPABASE_URL = "https://gdsjfhrysequkzgsadzy.supabase.co";
+const SUPABASE_KEY = "sb_publishable_QrF_t-ZlES4Rq-FvJqIVeg_n9_I-Sue";
+const TABLE_FLAT = 'resp_flat';
+const TABLE_DLVR = 'produksi_dlvr';
+const TABLE_HANDPRINT = 'produksi_handprint';
+let productionSourceCache = null;
+let productionSourcePromise = null;
 let dashboardData = null;
 let activePage = 'motif';
 let selectedMotif = '';
@@ -1083,91 +1087,183 @@ function getTransactions(row){
 }
 
 /* =========================================================
-   API REQUEST
+   SUPABASE DATA - FLAT / DLVR / HANDPRINT
 ========================================================= */
-
-async function loadData(){
-  const thisRequest = ++requestNumber;
-
-  hideMessage();
-  setStatus('', 'Mengambil data dari SERIAN...');
-
-  const start = $('startDate').value;
-  const end = $('endDate').value;
-
-  const rankStart = $('rankStartDate').value;
-  const rankEnd = $('rankEndDate').value;
-
-  if(start && end && start > end){
-    showMessage('Tanggal awal PRT vs Delivery tidak boleh lebih besar dari tanggal akhir.');
-    setStatus('error','Filter tanggal tidak valid');
-    return;
+function firstValue(row, keys){
+  for(const key of keys){
+    const value=row?.[key];
+    if(value!==undefined && value!==null && String(value).trim()!=='') return value;
   }
-
-  if(rankStart && rankEnd && rankStart > rankEnd){
-    showMessage('Tanggal awal ranking tidak boleh lebih besar dari tanggal akhir.');
-    setStatus('error','Filter ranking tidak valid');
-    return;
+  return '';
+}
+function pcsValue(value){
+  if(value===null || value===undefined || value==='') return 0;
+  if(typeof value==='number') return Number.isFinite(value)?value:0;
+  const cleaned=String(value).trim().replace(/[^0-9-]/g,'');
+  const n=Number(cleaned);
+  return Number.isFinite(n)?n:0;
+}
+function normKey(value){ return String(value??'').trim().replace(/\s+/g,' ').toLocaleLowerCase('id-ID'); }
+function sourceDate(row){
+  const raw=firstValue(row,['tanggal','tgl','date','tanggal_produksi','timestamp','created_at']);
+  return qcDateOnly(raw);
+}
+function dateKey(ts){
+  if(ts===null || ts===undefined) return '';
+  const d=new Date(ts);
+  return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+}
+function inDateRange(row,start,end){
+  const ts=sourceDate(row);
+  if(!start && !end) return true;
+  if(ts===null) return false;
+  const key=dateKey(ts);
+  return (!start || key>=start) && (!end || key<=end);
+}
+function rowMotif(row){
+  return String(firstValue(row,['motif','MOTIF','nama_motif','motif_print','motif_kain'])||'').trim();
+}
+function rowWarnaFlat(row){
+  return String(firstValue(row,['warna_ground_blok','warna_ground','warna_blok','warna','color'])||'').trim();
+}
+function rowWarnaDelivery(row){
+  return String(firstValue(row,['warna','WARNA','warna_blok','color'])||'').trim();
+}
+function rowQty(row){
+  return pcsValue(firstValue(row,['qty_pcs','qtyPcs','pcs','jumlah_pcs','jumlah','qty']));
+}
+function rowOfficer(row){
+  return String(firstValue(row,['petugas','nama_petugas','operator','nama_operator','operator_print','penanggung_jawab','nama','karyawan'])||'').trim();
+}
+async function fetchSupabaseTable(table){
+  let offset=0;
+  const size=1000;
+  const rows=[];
+  while(true){
+    const url=SUPABASE_URL+'/rest/v1/'+table+'?select=*&order=id.asc';
+    const res=await fetch(url,{method:'GET',cache:'no-store',headers:{
+      apikey:SUPABASE_KEY,
+      Authorization:'Bearer '+SUPABASE_KEY,
+      'Range':offset+'-'+(offset+size-1),
+      'Range-Unit':'items'
+    }});
+    if(!res.ok) throw new Error(table+' · HTTP '+res.status+': '+(await res.text()).slice(0,350));
+    const page=await res.json();
+    if(!Array.isArray(page)) throw new Error('Format data tabel '+table+' tidak valid.');
+    rows.push(...page);
+    if(page.length<size) break;
+    offset+=size;
   }
-
-  const params = new URLSearchParams({
-    action:'getData',
-    start:start,
-    end:end,
-    rankStart:rankStart,
-    rankEnd:rankEnd,
-    motif:selectedMotif || ''
+  return rows;
+}
+async function getProductionSources(force=false){
+  if(productionSourceCache && !force) return productionSourceCache;
+  if(productionSourcePromise && !force) return productionSourcePromise;
+  productionSourcePromise=Promise.all([
+    fetchSupabaseTable(TABLE_FLAT),
+    fetchSupabaseTable(TABLE_DLVR),
+    fetchSupabaseTable(TABLE_HANDPRINT)
+  ]).then(([flat,dlvr,handprint])=>{
+    productionSourceCache={flat,dlvr,handprint,loadedAt:new Date()};
+    return productionSourceCache;
+  }).finally(()=>{productionSourcePromise=null;});
+  return productionSourcePromise;
+}
+function aggregateBy(rows,keyFn,qtyFn){
+  const map=new Map();
+  rows.forEach(row=>{
+    const label=String(keyFn(row)||'').trim();
+    const key=normKey(label);
+    if(!key || key==='-') return;
+    if(!map.has(key)) map.set(key,{label,qty:0,count:0});
+    const item=map.get(key);
+    item.qty+=qtyFn(row);
+    item.count++;
   });
+  return map;
+}
+function makeDashboardData(src,start,end,rankStart,rankEnd,motifFilter){
+  const flatRows=src.flat.filter(r=>inDateRange(r,start,end));
+  const dlvrRows=src.dlvr.filter(r=>inDateRange(r,start,end));
+  const handRows=src.handprint.filter(r=>inDateRange(r,start,end));
+  const motifKey=normKey(motifFilter);
+  const selected=(rows)=>motifKey?rows.filter(r=>normKey(rowMotif(r))===motifKey):rows;
+  const flat=selected(flatRows), dlvr=selected(dlvrRows), hand=selected(handRows);
+  const delivery=dlvr.concat(hand);
 
-  const url = API_URL+'?'+params.toString()+'&_='+Date.now();
+  const flatMotif=aggregateBy(flat,rowMotif,rowQty);
+  const deliveryMotif=aggregateBy(delivery,rowMotif,rowQty);
+  const motifKeys=new Set([...flatMotif.keys(),...deliveryMotif.keys()]);
+  const motifComparison=[...motifKeys].map(key=>({
+    motif:flatMotif.get(key)?.label || deliveryMotif.get(key)?.label || key,
+    prt:flatMotif.get(key)?.qty || 0,
+    kirim:deliveryMotif.get(key)?.qty || 0
+  }));
 
+  // Rincian warna membandingkan FLAT dengan DLVR saja.
+  const flatColor=aggregateBy(flat,rowWarnaFlat,rowQty);
+  const dlvrColor=aggregateBy(dlvr,rowWarnaDelivery,rowQty);
+  const colorKeys=new Set([...flatColor.keys(),...dlvrColor.keys()]);
+  const colorComparison=[...colorKeys].map(key=>({
+    warna:flatColor.get(key)?.label || dlvrColor.get(key)?.label || key,
+    prt:flatColor.get(key)?.qty || 0,
+    kirim:dlvrColor.get(key)?.qty || 0
+  }));
+
+  const rankFlat=src.dlvr.filter(r=>inDateRange(r,rankStart,rankEnd));
+  const rankHand=src.handprint.filter(r=>inDateRange(r,rankStart,rankEnd));
+  const rankDelivery=selected(rankFlat.concat(rankHand));
+  const officers=new Map();
+  rankDelivery.forEach(row=>{
+    const label=rowOfficer(row), key=normKey(label);
+    if(!key || key==='-') return;
+    if(!officers.has(key)) officers.set(key,{petugas:label,qty:0,transaksi:0});
+    const item=officers.get(key);
+    item.qty+=rowQty(row);
+    item.transaksi++;
+    // Simpan penulisan nama yang lebih rapi jika variasi kapitalisasi ditemukan.
+    if(label.length>item.petugas.length) item.petugas=label;
+  });
+  const ranking=[...officers.values()].sort((a,b)=>b.qty-a.qty);
+  const totalPrt=flat.reduce((n,r)=>n+rowQty(r),0);
+  const totalKirim=delivery.reduce((n,r)=>n+rowQty(r),0);
+  const totalRankingKirim=ranking.reduce((n,r)=>n+r.qty,0);
+  const motifOptions=[...new Map(src.flat.map(r=>rowMotif(r)).filter(Boolean).map(v=>[normKey(v),v])).values()]
+    .sort((a,b)=>a.localeCompare(b,'id'));
+  return {
+    summary:{totalPrt,totalKirim,percent:totalPrt?totalKirim/totalPrt*100:0,totalRankingKirim,totalPetugas:ranking.length},
+    motifComparison,colorComparison,ranking,options:{motifs:motifOptions},
+    generatedAt:new Date().toLocaleString('id-ID')
+  };
+}
+
+async function loadData(force=false){
+  const thisRequest=++requestNumber;
+  hideMessage();
+  setStatus('', 'Mengambil data FLAT dan DELIVERY dari Supabase...');
+  const start=$('startDate').value, end=$('endDate').value;
+  const rankStart=$('rankStartDate').value, rankEnd=$('rankEndDate').value;
+  if(start && end && start>end){
+    showMessage('Tanggal awal PRT vs Delivery tidak boleh lebih besar dari tanggal akhir.');
+    setStatus('error','Filter tanggal tidak valid'); return;
+  }
+  if(rankStart && rankEnd && rankStart>rankEnd){
+    showMessage('Tanggal awal ranking tidak boleh lebih besar dari tanggal akhir.');
+    setStatus('error','Filter ranking tidak valid'); return;
+  }
   try{
-    const response = await fetch(url,{
-      method:'GET',
-      cache:'no-store',
-      redirect:'follow'
-    });
-
-    if(!response.ok){
-      throw new Error('HTTP '+response.status);
-    }
-
-    const json = await response.json();
-
-    if(thisRequest !== requestNumber) return;
-
-    if(json.success === false || json.status === 'error'){
-      throw new Error(json.message || 'API mengembalikan pesan error.');
-    }
-
-    const data = unwrapResponse(json);
-
-    if(!data){
-      throw new Error('Format jawaban API tidak sesuai. Periksa Code.gs.');
-    }
-
-    dashboardData = data;
-
+    const src=await getProductionSources(force);
+    if(thisRequest!==requestNumber) return;
+    dashboardData=makeDashboardData(src,start,end,rankStart,rankEnd,selectedMotif);
     renderAll();
-
-    setStatus('online','TERHUBUNG · DATA BERHASIL DIPERBARUI');
-
-    $('updateTime').textContent =
-      '· '+(data.generatedAt || new Date().toLocaleString('id-ID'));
-
-    $('footerInfo').textContent =
-      'SERIAN · UPDATE '+new Date().toLocaleString('id-ID');
-
+    setStatus('online','TERHUBUNG · FLAT + DLVR + HANDPRINT · SUPABASE');
+    $('updateTime').textContent='· '+new Date().toLocaleString('id-ID');
+    $('footerInfo').textContent='SUPABASE · RESP 2024 + PRODUKSI · UPDATE '+new Date().toLocaleString('id-ID');
   }catch(error){
-    if(thisRequest !== requestNumber) return;
-
+    if(thisRequest!==requestNumber) return;
     console.error(error);
-    setStatus('error','GAGAL MENGAMBIL DATA');
-
-    showMessage(
-      'Sinkronisasi gagal: '+error.message+
-      '. Periksa koneksi Apps Script dan deployment.'
-    );
+    setStatus('error','GAGAL MENGAMBIL DATA SUPABASE');
+    showMessage('Sinkronisasi gagal: '+error.message+'. Pastikan tabel resp_flat, produksi_dlvr, produksi_handprint dapat dibaca (izin SELECT/RLS).');
   }
 }
 
@@ -1753,7 +1849,7 @@ $('applyFilter').addEventListener('click',loadData);
 $('rankFilterBtn').addEventListener('click',loadData);
 
 // Sinkronisasi
-$('refreshBtn').addEventListener('click',()=>{ if(activePage==='qc') loadQCData(true); else loadData(); });
+$('refreshBtn').addEventListener('click',()=>{ if(activePage==='qc') loadQCData(true); else loadData(true); });
 
 // Pencarian motif
 $('searchMotif').addEventListener('click',()=>{
