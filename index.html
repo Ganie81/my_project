@@ -2155,7 +2155,7 @@ function normalizeSourceDate(value){
 function normalizeRows(rows){
  return (rows||[]).map(r=>{
   const tanggal=normalizeSourceDate(r.tanggal);
-  return {...r,mesin:normalizeMachineName(r.mesin),jumlah:Number(r.jumlah)||0,tanggal,bulan:String(r.bulan||tanggal.slice(0,7))};
+  return {...r,mesin:normalizeMachineName(r.mesin),grup:String(r.grup??'').trim().toUpperCase(),jumlah:Number(r.jumlah)||0,tanggal,bulan:String(r.bulan||tanggal.slice(0,7))};
  }).filter(r=>r.tanggal&&r.bulan);
 }
 function mapSupabaseQualityRows(rows){
@@ -2171,7 +2171,7 @@ function mapSupabaseQualityRows(rows){
    motif:r.motif??'',
    blok_plus_isian:r.blok_plus_isian??'',
    jumlah:Number(r.jumlah_pcs)||0,
-   grup:r.grup??'',
+   grup:String(r.grup??'').trim().toUpperCase(),
    operator:r.operator??''
   };
  }).filter(r=>r.tanggal&&r.bulan);
@@ -2228,7 +2228,8 @@ function groupSum(rows,key){
   const raw=String(r[key]??'').trim();
   const k=raw.toUpperCase();
   if(!raw||k==='#N/A'||k==='N/A'||k==='#VALUE!'||k==='#REF!'||k==='#ERROR!'||k==='TIDAK DIISI')return;
-  map[raw]=(map[raw]||0)+r.jumlah;
+  const mapKey=key==='grup'?k:raw;
+  map[mapKey]=(map[mapKey]||0)+r.jumlah;
  });
  return Object.entries(map).sort((a,b)=>b[1]-a[1]);
 }
