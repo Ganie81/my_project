@@ -974,6 +974,2957 @@ html.presentation-active .layout{
 html.presentation-active .sidebar.pres-sidebar-peek{
  display:block !important;
  position:fixed !important;
+ left:max(14px,env(safe-area-inset-left)) !important;
+ top:calc(max(14px,env(safe-area-inset-top)) + 54px) !important;
+ z-index:1200 !important;
+ width:min(280px,84vw) !important;
+ max-height:calc(100vh - 84px) !important;
+ overflow-y:auto !important;
+ background:linear-gradient(180deg,rgba(12,31,51,.98),rgba(8,23,39,.98)) !important;
+ box-shadow:0 18px 45px rgba(0,0,0,.65) !important;
+}
+.pres-exit-btn{
+ border:1px solid rgba(255,113,136,.55) !important;
+ background:linear-gradient(135deg,#c93b52,#8f1f33) !important;
+ color:#fff !important;
+ font-weight:950 !important;
+}
+.pres-exit-btn:hover{
+ border-color:#ff8fa1 !important;
+ filter:brightness(1.15);
+}
+html:fullscreen .topbar{
+ position:sticky !important;
+ top:8px !important;
+ z-index:1000 !important;
+ background:linear-gradient(120deg,rgba(13,35,58,.97),rgba(7,21,37,.96)) !important;
+ box-shadow:0 14px 36px rgba(0,0,0,.55) !important;
+}
+
+.pres-zoom-bar{
+ position:fixed;
+ left:max(14px,env(safe-area-inset-left));
+ top:max(14px,env(safe-area-inset-top));
+ right:auto;
+ bottom:auto;
+ z-index:1250;
+ display:none;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:6px;
+ max-width:calc(100vw - 28px);
+ padding:7px 10px;
+ border-radius:16px;
+ background:rgba(8,23,41,.92);
+ border:1px solid rgba(97,217,232,.42);
+ box-shadow:0 12px 30px rgba(0,0,0,.45);
+ backdrop-filter:blur(10px);
+}
+html.presentation-active .pres-zoom-bar{
+ display:flex;
+}
+.pres-zoom-btn{
+ border:1px solid rgba(141,187,224,.28);
+ background:#122b49;
+ color:#eef7ff;
+ border-radius:999px;
+ min-width:30px;
+ height:30px;
+ padding:0 9px;
+ font-size:11px;
+ font-weight:900;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+}
+.pres-zoom-btn:hover{
+ border-color:#61d9e8;
+ filter:brightness(1.15);
+}
+.pres-zoom-label{
+ min-width:46px;
+ text-align:center;
+ font-size:11px;
+ font-weight:950;
+ color:#79ddec;
+ user-select:none;
+}
+/* ZOOM SIMETRIS & PROPORSIONAL SAAT PRESENTASI (TERMASUK HALAMAN GAMBAR) */
+html.presentation-active,
+html.presentation-active body{
+ overflow:auto !important;
+}
+html.presentation-active .app{
+ overflow:visible !important;
+ max-width:none !important;
+}
+html.presentation-active .layout{
+ overflow:visible !important;
+}
+html.presentation-active .page{
+ overflow:visible !important;
+}
+html.presentation-active .photo-paper{
+ overflow:visible !important;
+}
+#presentationContent{
+ transform-origin:top left;
+ transition:transform .12s ease-out;
+ will-change:transform;
+}
+
+/* DEFECT BREAKDOWN: TAMPILKAN SATU MESIN DALAM SATU WAKTU */
+#page-defect .machine-defect-tabs{
+ display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;
+}
+#page-defect .machine-defect-tab{
+ padding:9px 13px;font-size:11px;white-space:nowrap;
+}
+#page-defect .machine-defect-tab.active{
+ background:linear-gradient(120deg,#39a5ff,#54d6df);
+ border-color:transparent;color:#06182a;
+ box-shadow:0 5px 15px rgba(54,162,255,.2);
+}
+#page-defect .machine-defect-block{margin:0}
+@media(max-width:560px){
+ #page-defect .machine-defect-tabs{gap:6px}
+ #page-defect .machine-defect-tab{padding:8px 10px;font-size:10px}
+}
+
+.app{
+ padding-top:5px !important;
+}
+@media(max-width:560px){
+ .app{
+  padding-top:3px !important;
+ }
+}
+
+/* MENU TERSEMBUNYI PENGATURAN MENU PRESENTASI */
+#qualityReportMenuTrigger{
+ cursor:pointer;
+ user-select:none;
+ transition:color .2s ease, text-shadow .2s ease;
+}
+#qualityReportMenuTrigger:hover{
+ color:#79ddec;
+ text-shadow:0 0 16px rgba(97,217,232,.45);
+}
+.qr-hidden-panel{
+ background:linear-gradient(145deg,rgba(14,37,60,.98),rgba(8,22,38,.98));
+ border:1px solid rgba(97,217,232,.35);
+ border-radius:18px;
+ padding:16px 18px;
+ margin:0 0 16px;
+ box-shadow:0 16px 38px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);
+}
+.qr-hidden-header{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ flex-wrap:wrap;
+ padding-bottom:12px;
+ margin-bottom:13px;
+ border-bottom:1px solid rgba(133,177,216,.2);
+}
+.qr-hidden-title{
+ font-size:13px;
+ font-weight:950;
+ letter-spacing:.04em;
+ color:#79ddec;
+}
+.qr-hidden-actions{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+}
+.qr-hidden-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+ gap:8px;
+}
+.qr-menu-item{
+ display:flex;
+ align-items:center;
+ gap:9px;
+ padding:9px 11px;
+ border-radius:11px;
+ background:rgba(18,45,73,.65);
+ border:1px solid rgba(133,177,216,.18);
+ color:#e4f1ff;
+ font-size:11px;
+ font-weight:800;
+ cursor:pointer;
+ transition:background .15s ease, border-color .15s ease;
+}
+.qr-menu-item:hover{
+ background:rgba(34,79,122,.75);
+ border-color:rgba(97,217,232,.45);
+}
+.qr-menu-item.locked{
+ opacity:.65;
+ cursor:not-allowed;
+}
+.qr-menu-item input[type="checkbox"]{
+ width:15px;
+ height:15px;
+ accent-color:#42a5ff;
+ cursor:pointer;
+ margin:0;
+}
+.qr-menu-item.locked input[type="checkbox"]{
+ cursor:not-allowed;
+}
+.btn.qr-lock-active{
+ background:linear-gradient(135deg,#f7c65b,#e09f24);
+ border:0;
+ color:#1a1100;
+ font-weight:950;
+}
+
+/* KECILKAN JUDUL GAMBAR */
+#page-photoqa .photo-title,
+#page-photoqa2 .photo-title,
+#page-photo1 .photo-title,
+#page-photo2 .photo-title,
+#page-photo3 .photo-title,
+#page-photo4 .photo-title{
+ font-size:clamp(16px,2.2vw,22px);
+ line-height:1.25;
+ margin-bottom:12px;
+}
+
+#page-photoqa .photo-title-editor,
+#page-photoqa2 .photo-title-editor,
+#page-photo1 .photo-title-editor,
+#page-photo2 .photo-title-editor,
+#page-photo3 .photo-title-editor,
+#page-photo4 .photo-title-editor,
+#page-photoqa .photo-title,
+#page-photoqa2 .photo-title,
+#page-photo1 .photo-title,
+#page-photo2 .photo-title,
+#page-photo3 .photo-title,
+#page-photo4 .photo-title{
+ display:none !important;
+}
+
+.layout{align-items:start}
+#page-photoqa,
+#page-photoqa2,
+#page-photo1,
+#page-photo2,
+#page-photo3,
+#page-photo4{
+ margin:0 !important;
+ padding:0 !important;
+}
+#page-photoqa .photo-paper,
+#page-photoqa2 .photo-paper,
+#page-photo1 .photo-paper,
+#page-photo2 .photo-paper,
+#page-photo3 .photo-paper,
+#page-photo4 .photo-paper{
+ width:100%;
+ min-height:0;
+ margin:0;
+ padding:0;
+ border:0;
+ border-radius:0;
+ background:transparent;
+ box-shadow:none;
+}
+#page-photoqa .photo-paper img,
+#page-photoqa2 .photo-paper img,
+#page-photo1 .photo-paper img,
+#page-photo2 .photo-paper img,
+#page-photo3 .photo-paper img,
+#page-photo4 .photo-paper img{
+ display:block;
+ width:100%;
+ max-width:100%;
+ height:auto;
+ margin:0;
+ object-fit:contain;
+}
+
+.topbar{position:relative}
+.top-actions{
+ position:absolute;top:2px;right:2px;z-index:20;
+ align-items:flex-start;
+}
+.export-wrap{position:relative}
+#exportBtn{background:linear-gradient(180deg,#173653,#102740);color:#eaf5ff}
+.export-menu{
+ position:absolute;top:calc(100% + 6px);right:0;min-width:125px;
+ padding:5px;border:1px solid rgba(141,187,224,.28);border-radius:10px;
+ background:#102740;box-shadow:0 10px 25px rgba(0,0,0,.35);z-index:100;
+}
+.export-option{
+ display:block;width:100%;padding:9px 10px;text-align:left;border:0;
+ border-radius:7px;background:transparent;color:#eaf5ff;
+ font-size:11px;font-weight:850;cursor:pointer;
+}
+.export-option:hover{background:rgba(65,150,205,.22)}
+@media(max-width:900px){
+ .top-actions{width:auto;max-width:calc(100% - 4px);justify-content:flex-end;flex-wrap:wrap}
+}
+@media(max-width:560px){
+ .top-actions{display:flex;grid-template-columns:none;width:auto;gap:5px}
+ .top-actions .btn{width:auto;padding:8px 9px;font-size:10px}
+}
+
+#page-photoqa3 .photo-title-editor,#page-photoqa4 .photo-title-editor,#page-photoqa5 .photo-title-editor,
+#page-photo5 .photo-title-editor,#page-photo6 .photo-title-editor,#page-photo7 .photo-title-editor,#page-photo8 .photo-title-editor,
+#page-photo9 .photo-title-editor,#page-photo10 .photo-title-editor,#page-photo11 .photo-title-editor,#page-photo12 .photo-title-editor,
+#page-photo13 .photo-title-editor,#page-photo14 .photo-title-editor,#page-photo15 .photo-title-editor,
+#page-photoqa3 .photo-title,#page-photoqa4 .photo-title,#page-photoqa5 .photo-title,
+#page-photo5 .photo-title,#page-photo6 .photo-title,#page-photo7 .photo-title,#page-photo8 .photo-title,
+#page-photo9 .photo-title,#page-photo10 .photo-title,#page-photo11 .photo-title,#page-photo12 .photo-title,
+#page-photo13 .photo-title,#page-photo14 .photo-title,#page-photo15 .photo-title{display:none!important}
+#page-photoqa3,#page-photoqa4,#page-photoqa5,#page-photo5,#page-photo6,#page-photo7,#page-photo8,
+#page-photo9,#page-photo10,#page-photo11,#page-photo12,#page-photo13,#page-photo14,#page-photo15{margin:0!important;padding:0!important}
+#page-photoqa3 .photo-paper,#page-photoqa4 .photo-paper,#page-photoqa5 .photo-paper,
+#page-photo5 .photo-paper,#page-photo6 .photo-paper,#page-photo7 .photo-paper,#page-photo8 .photo-paper,
+#page-photo9 .photo-paper,#page-photo10 .photo-paper,#page-photo11 .photo-paper,#page-photo12 .photo-paper,
+#page-photo13 .photo-paper,#page-photo14 .photo-paper,#page-photo15 .photo-paper{
+ width:100%;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none
+}
+#page-photoqa3 .photo-paper img,#page-photoqa4 .photo-paper img,#page-photoqa5 .photo-paper img,
+#page-photo5 .photo-paper img,#page-photo6 .photo-paper img,#page-photo7 .photo-paper img,#page-photo8 .photo-paper img,
+#page-photo9 .photo-paper img,#page-photo10 .photo-paper img,#page-photo11 .photo-paper img,#page-photo12 .photo-paper img,
+#page-photo13 .photo-paper img,#page-photo14 .photo-paper img,#page-photo15 .photo-paper img{
+ display:block;width:100%;max-width:100%;height:auto;margin:0;object-fit:contain
+}
+
+.app{isolation:isolate}
+.topbar:after{content:"";position:absolute;left:20px;right:20px;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(97,217,232,.42),rgba(66,165,255,.28),transparent);pointer-events:none}
+.sidebar{backdrop-filter:blur(12px)}
+.nav{min-height:42px}
+.nav.active{position:relative}
+.nav.active:after{content:"";position:absolute;right:10px;top:50%;width:5px;height:5px;border-radius:50%;background:#72e2eb;box-shadow:0 0 10px #72e2eb;transform:translateY(-50%)}
+.page-head h2{text-shadow:0 5px 24px rgba(66,165,255,.12)}
+.card,.report-paper,.photo-paper{transition:box-shadow .2s ease,border-color .2s ease}
+@media(max-width:900px){.sidebar{padding:7px}.nav-list{padding-bottom:9px;scroll-snap-type:x proximity}.nav{scroll-snap-align:start}.nav.active:after{right:6px}}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header class="topbar">
+ <div class="brand">
+  <button class="brand-mark brand-mark-toggle" id="toggleKpiBtn" type="button"
+   title="Tampilkan KPI" aria-label="Tampilkan atau sembunyikan KPI" aria-expanded="false">
+   <img src="https://www.behaestex.co.id/bima-themes/www/newbehaestex/bima-assets/images/logoutama-small.webp" alt="Logo PT BEHAESTEX">
+  </button>
+  <div>
+   <div class="eyebrow">PT BEHAESTEX · DEPARTEMEN PRINTING</div>
+   <h1 id="qualityReportMenuTrigger" title="Klik untuk membuka/menutup pengaturan menu presentasi">QUALITY REPORT</h1>
+   <p>Executive Quality Performance Dashboard</p>
+  </div>
+ </div>
+ <div class="top-actions">
+  <button class="btn" id="refreshBtn">↻ Muat Data</button>
+  <button class="btn" id="migrationBtn" type="button">⇄ Migrasi</button>
+  <button class="btn" id="fullBtn">⛶ Presentasi</button>
+  <div class="export-wrap">
+   <button class="btn" id="exportBtn" aria-haspopup="true" aria-expanded="false">⇩ EXPORT</button>
+   <div class="export-menu hidden" id="exportMenu">
+    <button type="button" class="export-option" id="exportJpgOption">Export JPG</button>
+    <button type="button" class="export-option" id="exportPdfOption">Export PDF</button>
+   </div>
+  </div>
+ </div>
+</header>
+
+<!-- PANEL MENU TERSEMBUNYI PENGATURAN MENU PRESENTASI -->
+<section id="qrHiddenMenuPanel" class="qr-hidden-panel hidden no-print" aria-label="Pengaturan Menu Presentasi">
+ <div class="qr-hidden-header">
+  <div class="qr-hidden-title">⚙ PENGATURAN MENU PRESENTASI (PILIH HALAMAN DITAMPILKAN)</div>
+  <div class="qr-hidden-actions">
+   <button type="button" class="btn" id="qrSelectAllBtn">☑ Pilih Semua</button>
+   <button type="button" class="btn" id="qrLockMenuBtn">🔓 Kunci Pilihan</button>
+   <button type="button" class="btn" id="qrCloseMenuBtn">✕ Tutup</button>
+  </div>
+ </div>
+ <div class="qr-hidden-grid" id="qrMenuChecklist"></div>
+</section>
+
+<div class="status">
+ <div class="status-left">
+  <span class="dot offline" id="statusDot"></span>
+  <span id="statusText">Memuat data tersimpan...</span>
+  <span id="updateTime"></span>
+ </div>
+ <div class="status-marquee" aria-label="Pesan Kualitas dan Keselamatan Kerja">
+  <div class="status-marquee-track">
+   <span class="status-marquee-text">🥇   &nbsp;&nbsp;&nbsp;KUALITAS BERARTI MELAKUKANNYA DENGAN BENAR KETIKA TIDAK ADA YANG MELIHAT. &nbsp;&nbsp;&nbsp;&nbsp; 🕌   &nbsp;&nbsp;&nbsp;UTAMAKAN SHOLAT &amp; KESELAMATAN KERJA&nbsp;&nbsp;&nbsp;&nbsp; ⚙️   &nbsp;&nbsp;&nbsp;KUALITAS ADALAH KEBANGGAAN KITA. KERJAKAN DENGAN TELITI, HASILKAN YANG TERBAIK. &nbsp;&nbsp;&nbsp;  ⚙️&nbsp;&nbsp;&nbsp;SETIAP PROSES YANG BAIK MENGHASILKAN PRODUK YANG MEMBANGGAKAN. &nbsp;&nbsp;</span>
+   <span class="status-marquee-text" aria-hidden="true">🥇   &nbsp;&nbsp;&nbsp;KUALITAS BERARTI MELAKUKANNYA DENGAN BENAR KETIKA TIDAK ADA YANG MELIHAT. &nbsp;&nbsp;&nbsp;&nbsp; 🕌   &nbsp;&nbsp;&nbsp;UTAMAKAN SHOLAT &amp; KESELAMATAN KERJA&nbsp;&nbsp;&nbsp;&nbsp; ⚙️  &nbsp;&nbsp;&nbsp; KUALITAS ADALAH KEBANGGAAN KITA. KERJAKAN DENGAN TELITI, HASILKAN YANG TERBAIK. &nbsp;&nbsp;&nbsp;  ⚙️&nbsp;&nbsp;&nbsp;SETIAP PROSES YANG BAIK MENGHASILKAN PRODUK YANG MEMBANGGAKAN. &nbsp;&nbsp;</span>
+  </div>
+ </div>
+</div>
+<div id="apiNotice" class="notice hidden"></div>
+<div id="migrationNotice" class="notice hidden" role="status" aria-live="polite"></div>
+
+<div class="layout">
+<aside class="sidebar" id="presentationSidebar">
+ <div class="side-label">PRESENTATION MENU</div>
+
+ <div class="nav-list">
+  <button class="nav active" data-page="intro"><span class="num">01</span> ✦ OPENING PRESENTATION</button>
+  <button class="nav" data-page="introqm"><span class="num">02</span> ✦ OPENING PRESENTATION QM</button>
+  <button class="nav" data-page="photoqa"><span class="num">03</span> ▧ GAMBARQA.jpg</button>
+  <button class="nav" data-page="photoqa2"><span class="num">04</span> ▧ GAMBARQA2.jpg</button>
+  <button class="nav" data-page="photoqa3"><span class="num">05</span> ▧ GAMBARQA3.jpg</button>
+  <button class="nav" data-page="photoqa4"><span class="num">06</span> ▧ GAMBARQA4.jpg</button>
+  <button class="nav" data-page="photoqa5"><span class="num">07</span> ▧ GAMBARQA5.jpg</button>
+  <button class="nav" data-page="overview"><span class="num">08</span> ◫ QUALITY OVERVIEW</button>
+  <button class="nav" data-page="trend"><span class="num">09</span> ↗ DEFECT TREND</button>
+  <button class="nav" data-page="machine"><span class="num">10</span> ⚙ MACHINE ANALYSIS</button>
+  <button class="nav" data-page="product"><span class="num">11</span> ◈ PRODUCT ANALYSIS</button>
+  <button class="nav" data-page="defect"><span class="num">12</span> ◉ DEFECT BREAKDOWN</button>
+  <button class="nav" data-page="data"><span class="num">13</span> ▤ DATA SUMMARY</button>
+  <button class="nav" data-page="operator"><span class="num">14</span> ★ TOP 10 OPERATOR</button>
+  <button class="nav" data-page="handling"><span class="num">15</span> ◈ DEFECT HANDLING</button>
+  <button class="nav" data-page="photo1"><span class="num">16</span> ▧ GAMBAR1.jpg</button>
+  <button class="nav" data-page="photo2"><span class="num">17</span> ▧ GAMBAR2.jpg</button>
+  <button class="nav" data-page="photo3"><span class="num">18</span> ▧ GAMBAR3.jpg</button>
+  <button class="nav" data-page="photo4"><span class="num">19</span> ▧ GAMBAR4.jpg</button>
+  <button class="nav" data-page="photo5"><span class="num">20</span> ▧ GAMBAR5.jpg</button>
+  <button class="nav" data-page="photo6"><span class="num">21</span> ▧ GAMBAR6.jpg</button>
+  <button class="nav" data-page="photo7"><span class="num">22</span> ▧ GAMBAR7.jpg</button>
+  <button class="nav" data-page="photo8"><span class="num">23</span> ▧ GAMBAR8.jpg</button>
+  <button class="nav" data-page="photo9"><span class="num">24</span> ▧ GAMBAR9.jpg</button>
+  <button class="nav" data-page="photo10"><span class="num">25</span> ▧ GAMBAR10.jpg</button>
+  <button class="nav" data-page="photo11"><span class="num">26</span> ▧ GAMBAR11.jpg</button>
+  <button class="nav" data-page="photo12"><span class="num">27</span> ▧ GAMBAR12.jpg</button>
+  <button class="nav" data-page="photo13"><span class="num">28</span> ▧ GAMBAR13.jpg</button>
+  <button class="nav" data-page="photo14"><span class="num">29</span> ▧ GAMBAR14.jpg</button>
+  <button class="nav" data-page="photo15"><span class="num">30</span> ▧ GAMBAR15.jpg</button>
+  <button class="nav" data-page="closing"><span class="num">31</span> ✦ CLOSING PRESENTATION</button>
+ </div>
+
+ <div class="side-foot">QUALITY MANAGEMENT<br>Data source: Google Spreadsheet · QM / QLTY</div>
+</aside>
+
+<main class="content" id="presentationContent">
+<div id="printTitle" class="hidden">
+ <h1>QUALITY REPORT — PT BEHAESTEX</h1>
+ <p id="printSubtitle"></p>
+</div>
+
+<!-- HALAMAN 01: OPENING -->
+<section class="page" id="page-intro">
+ <div class="cover-page">
+  <div class="cover-grid"></div>
+  <div class="cover-content">
+   <div class="cover-kicker">PT BEHAESTEX · DEPARTMENT PRINTING</div>
+   <h1 class="cover-title">DEFECT<br>MANAGEMENT</h1>
+   <div class="cover-line"></div>
+   <h2 class="cover-subtitle">DEPARTMENT PRINTING</h2>
+   <div class="cover-meeting">MEETING QUALITY - <span id="coverDate"></span></div>
+   <div class="cover-bottom">QUALITY PERFORMANCE · CONTINUOUS IMPROVEMENT</div>
+  </div>
+ </div>
+</section>
+
+<!-- HALAMAN 02: OPENING PRESENTATION QM -->
+<section class="page hidden" id="page-introqm">
+ <div class="cover-page qm-cover">
+  <div class="cover-grid"></div>
+  <div class="cover-content">
+   <div class="cover-kicker">PT BEHAESTEX · DEPARTMENT PRINTING</div>
+   <h1 class="cover-title">DEFECT<br>MANAGEMENT</h1>
+   <div class="cover-line"></div>
+   <div class="cover-meeting">QUALITY MAINTENANCE - <span id="coverDateQM"></span></div>
+   <div class="cover-bottom">QUALITY PERFORMANCE · CONTINUOUS IMPROVEMENT</div>
+  </div>
+ </div>
+</section>
+
+<!-- HALAMAN 03: GAMBAR QA -->
+<section class="page hidden" id="page-photoqa">
+ <div class="photo-title-editor no-print">
+  <label>JUDUL GAMBAR QA
+   <input id="photoqa-title-input" value="DOKUMENTASI QUALITY ASSURANCE" placeholder="Masukkan judul gambar">
+  </label>
+ </div>
+ <div class="photo-paper">
+  <h2 class="photo-title" id="photoqa-title">DOKUMENTASI QUALITY ASSURANCE</h2>
+  <img src="./GAMBARQA.jpg" alt="Dokumentasi Quality Assurance"
+   onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+  <div class="photo-empty" style="display:none">GAMBARQA.jpg TIDAK DITEMUKAN. Periksa nama file di GitHub.</div>
+ </div>
+</section>
+
+<!-- HALAMAN 04: GAMBAR QA 2 -->
+<section class="page hidden" id="page-photoqa2">
+ <div class="photo-title-editor no-print">
+  <label>JUDUL GAMBAR QA 2
+   <input id="photoqa2-title-input" value="DOKUMENTASI QUALITY ASSURANCE 2" placeholder="Masukkan judul gambar">
+  </label>
+ </div>
+ <div class="photo-paper">
+  <h2 class="photo-title" id="photoqa2-title">DOKUMENTASI QUALITY ASSURANCE 2</h2>
+  <img src="./GAMBARQA2.jpg" alt="Dokumentasi Quality Assurance 2"
+   onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+  <div class="photo-empty" style="display:none">GAMBARQA2.jpg TIDAK DITEMUKAN. Periksa nama file di GitHub.</div>
+ </div>
+</section>
+
+<!-- HALAMAN GAMBAR QA 3 -->
+<section class="page hidden" id="page-photoqa3">
+ <div class="photo-title-editor no-print" style="display:none!important">
+  <label>JUDUL GAMBAR QA 3
+   <input id="photoqa3-title-input" value="DOKUMENTASI QUALITY ASSURANCE 3" placeholder="Masukkan judul gambar">
+  </label>
+ </div>
+ <div class="photo-paper">
+  <h2 class="photo-title" id="photoqa3-title" style="display:none!important">DOKUMENTASI QUALITY ASSURANCE 3</h2>
+  <img src="./GAMBARQA3.jpg" alt="Dokumentasi Quality Assurance 3"
+   onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+  <div class="photo-empty" style="display:none">GAMBARQA3.jpg TIDAK DITEMUKAN. Periksa nama file di GitHub.</div>
+ </div>
+</section>
+
+<!-- HALAMAN GAMBAR QA 4 -->
+<section class="page hidden" id="page-photoqa4">
+ <div class="photo-title-editor no-print">
+  <label>JUDUL GAMBAR QA 4
+   <input id="photoqa4-title-input" value="DOKUMENTASI QUALITY ASSURANCE 4" placeholder="Masukkan judul gambar">
+  </label>
+ </div>
+ <div class="photo-paper">
+  <h2 class="photo-title" id="photoqa4-title">DOKUMENTASI QUALITY ASSURANCE 4</h2>
+  <img src="./GAMBARQA4.jpg" alt="Dokumentasi Quality Assurance 4"
+   onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+  <div class="photo-empty" style="display:none">GAMBARQA4.jpg TIDAK DITEMUKAN. Periksa nama file di GitHub.</div>
+ </div>
+</section>
+
+<!-- HALAMAN GAMBAR QA 5 -->
+<section class="page hidden" id="page-photoqa5">
+ <div class="photo-title-editor no-print">
+  <label>JUDUL GAMBAR QA 5
+   <input id="photoqa5-title-input" value="DOKUMENTASI QUALITY ASSURANCE 5" placeholder="Masukkan judul gambar">
+  </label>
+ </div>
+ <div class="photo-paper">
+  <h2 class="photo-title" id="photoqa5-title">DOKUMENTASI QUALITY ASSURANCE 5</h2>
+  <img src="./GAMBARQA5.jpg" alt="Dokumentasi Quality Assurance 5"
+   onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+  <div class="photo-empty" style="display:none">GAMBARQA5.jpg TIDAK DITEMUKAN. Periksa nama file di GitHub.</div>
+ </div>
+</section>
+
+<!-- HALAMAN 08: QUALITY OVERVIEW -->
+<section class="page hidden" id="page-overview">
+ <div class="page-head">
+  <div><h2>Quality Overview</h2><p>Ringkasan performa kualitas berdasarkan data defect.</p></div>
+  <div class="filter-wrap"><label>PERIODE</label><select id="month-overview" data-filter="overview"></select></div>
+ </div>
+ <div class="grid kpis hidden" id="kpi-overview"></div>
+ <div class="grid two">
+  <div class="card">
+   <div class="card-title"><h3>Komposisi Jenis Defect</h3><span>Top 5 · Persentase</span></div>
+   <div class="chart-box"><canvas id="chart-overview"></canvas></div>
+   <div class="legend" id="legend-overview"></div>
+   <div id="overview-defect-note" class="notice" style="margin-top:13px;margin-bottom:0"></div>
+  </div>
+  <div class="card">
+   <div class="card-title"><h3>Defect Berdasarkan Mesin</h3><span>PCS · Kontribusi</span></div>
+   <div class="bar-list" id="machine-bars"></div>
+  </div>
+ </div>
+</section>
+
+<!-- HALAMAN 09: DEFECT TREND -->
+<section class="page hidden" id="page-trend">
+ <div class="page-head">
+  <div>
+   <h2>Defect Trend</h2>
+   <p>Perbandingan tren harian 3 jenis defect terbesar.</p>
+  </div>
+  <div class="filter-wrap">
+   <label>PERIODE</label>
+   <select id="month-trend" data-filter="trend"></select>
+  </div>
+ </div>
+
+ <div class="grid kpis hidden" id="kpi-trend"></div>
+
+ <div class="card trend-chart-card">
+  <div class="card-title">
+   <h3>TOP 3 DEFECT TREND</h3>
+   <span>PCS · Harian · 3 Jenis Defect Terbesar</span>
+  </div>
+  <div class="trend-chart-box">
+   <canvas id="chart-trend"></canvas>
+  </div>
+  <div class="trend-legend" id="trend-legend"></div>
+ </div>
+</section>
+
+<!-- HALAMAN 10: MACHINE ANALYSIS -->
+<section class="page hidden" id="page-machine">
+ <div class="page-head">
+  <div><h2>Machine Analysis</h2><p>Kontribusi defect berdasarkan mesin produksi.</p></div>
+  <div class="filter-wrap"><label>PERIODE</label><select id="month-machine" data-filter="machine"></select></div>
+ </div>
+ <div class="grid kpis hidden" id="kpi-machine"></div>
+ <div class="grid two">
+  <div class="card">
+   <div class="card-title"><h3>Ranking Defect Mesin</h3><span>PCS · Persentase</span></div>
+   <div class="bar-list" id="machine-ranking"></div>
+  </div>
+  <div class="card">
+   <div class="card-title"><h3>Distribusi Mesin</h3><span>Persentase kontribusi</span></div>
+   <div class="chart-box"><canvas id="chart-machine"></canvas></div>
+   <div class="legend" id="legend-machine"></div>
+  </div>
+ </div>
+</section>
+
+<!-- HALAMAN 11: PRODUCT ANALYSIS -->
+<section class="page hidden" id="page-product">
+ <div class="page-head">
+  <div><h2>Product Analysis</h2><p>Produk dengan jumlah defect tertinggi.</p></div>
+  <div class="filter-wrap"><label>PERIODE</label><select id="month-product" data-filter="product"></select></div>
+ </div>
+ <div class="grid kpis hidden" id="kpi-product"></div>
+ <div class="card">
+  <div class="card-title"><h3>Top 10 Kode Produk</h3><span>PCS · Persentase total defect</span></div>
+  <div class="bar-list" id="product-ranking"></div>
+ </div>
+</section>
+
+<!-- HALAMAN 12: DEFECT BREAKDOWN -->
+<section class="page hidden" id="page-defect">
+ <div class="page-head">
+  <div><h2>Defect Breakdown</h2><p>Analisis jenis defect, kontribusi grup, dan mesin.</p></div>
+  <div class="filter-wrap"><label>PERIODE</label><select id="month-defect" data-filter="defect"></select></div>
+ </div>
+ <div class="grid kpis hidden" id="kpi-defect"></div>
+ <div class="grid two">
+  <div class="card">
+   <div class="card-title"><h3>Jenis Defect</h3><span>Top 5 · PCS · Persentase</span></div>
+   <div class="bar-list" id="defect-ranking"></div>
+  </div>
+  <div class="card">
+   <div class="card-title"><h3>Kontribusi Grup</h3><span>PCS · Persentase</span></div>
+   <div class="bar-list" id="group-ranking"></div>
+  </div>
+ </div>
+ <div class="card" style="margin-top:13px">
+  <div class="card-title"><h3>Komposisi 5 Besar Jenis Defect Berdasarkan Mesin</h3><span>Persentase dari defect masing-masing mesin</span></div>
+  <div id="machine-defect-breakdown"></div>
+ </div>
+</section>
+
+<!-- HALAMAN 13: DATA SUMMARY -->
+<section class="page hidden" id="page-data">
+ <div class="page-head">
+  <div><h2>Data Summary</h2><p>Rincian record QLTY sesuai periode terpilih.</p></div>
+  <div class="filter-wrap"><label>PERIODE</label><select id="month-data" data-filter="data"></select></div>
+ </div>
+ <div class="grid kpis hidden" id="kpi-data"></div>
+ <div class="card">
+  <div class="card-title"><h3>Detail Data Defect</h3><span id="row-count">0 record</span></div>
+  <div class="table-wrap">
+   <table>
+    <thead><tr>
+     <th>TANGGAL</th><th>ROLL ID</th><th>KODE PRODUK</th>
+     <th>DEFECT</th><th>MESIN</th><th>JUMLAH PCS</th>
+     <th>GRUP</th><th>OPERATOR</th>
+    </tr></thead>
+    <tbody id="data-table"></tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<!-- HALAMAN 14: TOP 10 OPERATOR -->
+<section class="page hidden operator-ranking-page" id="page-operator">
+ <div class="page-head">
+  <div><h2>Top 10 Operator Defect</h2><p>Ranking operator berdasarkan jumlah defect dan kontribusi persentase.</p></div>
+  <div class="filter-wrap"><label>PERIODE</label><select id="month-operator" data-filter="operator"></select></div>
+ </div>
+ <div class="grid kpis hidden" id="kpi-operator"></div>
+ <div class="card">
+  <div class="card-title"><h3>Ranking 10 Operator Penghasil Defect</h3><span>PCS · Kontribusi %</span></div>
+  <div class="bar-list" id="operator-ranking"></div>
+ </div>
+ <div class="card">
+  <div class="card-title"><h3>Detail Ranking Operator</h3><span>Urutan tertinggi</span></div>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>RANK</th><th>OPERATOR</th><th>JUMLAH DEFECT</th><th>KONTRIBUSI</th></tr></thead>
+    <tbody id="operator-table"></tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<!-- HALAMAN 15: DEFECT HANDLING -->
+<section class="page hidden" id="page-handling">
+<div class="page-head">
+ <div><button type="button" class="handling-toggle-title" id="handling-editor-toggle" aria-expanded="true" aria-controls="handling-report-editor"><h2>Defect Handling Analysis</h2><span class="handling-toggle-icon" aria-hidden="true">⌄</span></button><p>Analisis penanganan berdasarkan jenis defect yang dipilih.</p></div>
+ <div class="filter-wrap"><label>PERIODE</label><select id="month-handling" data-filter="handling"></select></div>
+</div>
+<div class="report-editor no-print" id="handling-report-editor">
+ <label>JUDUL LAPORAN<input id="handling-title-input" value="ANALISA PENANGANAN DEFECT"></label>
+ <label>SUBTITLE / JENIS DEFECT<select id="handling-defect-select"></select></label>
+</div>
+<div class="report-paper" id="handling-paper">
+ <h1 id="handling-title">ANALISA PENANGANAN DEFECT</h1>
+ <div class="report-line"></div>
+ <div class="report-subtitle" id="handling-subtitle">PILIH JENIS DEFECT</div>
+ <div class="report-date" id="handling-date"></div>
+ <div class="analysis-list" id="handling-analysis"><div class="empty">Menunggu data defect...</div></div>
+</div>
+</section>
+
+<!-- HALAMAN 16: GAMBAR1 -->
+<section class="page hidden" id="page-photo1">
+ <div class="photo-title-editor no-print">
+  <label>JUDUL GAMBAR 1<input id="photo1-title-input" value="DOKUMENTASI FOTO 1" placeholder="Masukkan judul gambar"></label>
+ </div>
+ <div class="photo-paper">
+  <h2 class="photo-title" id="photo1-title">DOKUMENTASI FOTO 1</h2>
+  <img src="./GAMBAR1.jpg" alt="Dokumentasi Foto 1"
+   onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+  <div class="photo-empty" style="display:none">GAMBAR1.jpg TIDAK DITEMUKAN. Periksa nama file di GitHub.</div>
+ </div>
+</section>
+
+<!-- HALAMAN 17: GAMBAR2 -->
+<section class="page hidden" id="page-photo2">
+ <div class="photo-title-editor no-print">
+  <label>JUDUL GAMBAR 2<input id="photo2-title-input" value="DOKUMENTASI FOTO 2" placeholder="Masukkan judul gambar"></label>
+ </div>
+ <div class="photo-paper">
+  <h2 class="photo-title" id="photo2-title">DOKUMENTASI FOTO 2</h2>
+  <img src="./GAMBAR2.jpg" alt="Dokumentasi Foto 2"
+   onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+  <div class="photo-empty" style="display:none">GAMBAR2.jpg TIDAK DITEMUKAN. Periksa nama file di GitHub.</div>
+ </div>
+</section>
+
+<!-- HALAMAN 18: GAMBAR3 -->
+<section class="page hidden" id="page-photo3">
+ <div class="photo-title-editor no-print">
+  <label>JUDUL GAMBAR 3<input id="photo3-title-input" value="DOKUMENTASI FOTO 3" placeholder="Masukkan judul gambar"></label>
+ </div>
+ <div class="photo-paper">
+  <h2 class="photo-title" id="photo3-title">DOKUMENTASI FOTO 3</h2>
+  <img src="./GAMBAR3.jpg" alt="Dokumentasi Foto 3"
+   onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+  <div class="photo-empty" style="display:none">GAMBAR3.jpg TIDAK DITEMUKAN. Periksa nama file di GitHub.</div>
+ </div>
+</section>
+
+<!-- HALAMAN 19: GAMBAR4 -->
+<section class="page hidden" id="page-photo4">
+ <div class="photo-title-editor no-print">
+  <label>JUDUL GAMBAR 4<input id="photo4-title-input" value="DOKUMENTASI FOTO 4" placeholder="Masukkan judul gambar"></label>
+ </div>
+ <div class="photo-paper">
+  <h2 class="photo-title" id="photo4-title">DOKUMENTASI FOTO 4</h2>
+  <img src="./GAMBAR4.jpg" alt="Dokumentasi Foto 4"
+   onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+  <div class="photo-empty" style="display:none">GAMBAR4.jpg TIDAK DITEMUKAN. Periksa nama file di GitHub.</div>
+ </div>
+</section>
+
+<!-- HALAMAN GAMBAR 5 -->
+<section class="page hidden" id="page-photo5">
+ <div class="photo-title-editor no-print">
+  <label>JUDUL GAMBAR 5<input id="photo5-title-input" value="DOKUMENTASI FOTO 5" placeholder="Masukkan judul gambar"></label>
+ </div>
+ <div class="photo-paper">
+  <h2 class="photo-title" id="photo5-title">DOKUMENTASI FOTO 5</h2>
+  <img src="./GAMBAR5.jpg" alt="Dokumentasi Foto 5"
+   onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+  <div class="photo-empty" style="display:none">GAMBAR5.jpg TIDAK DITEMUKAN. Periksa nama file di GitHub.</div>
+ </div>
+</section>
+
+<!-- HALAMAN GAMBAR 6 -->
+<section class="page hidden" id="page-photo6">
+ <div class="photo-title-editor no-print">
+  <label>JUDUL GAMBAR 6<input id="photo6-title-input" value="DOKUMENTASI FOTO 6" placeholder="Masukkan judul gambar"></label>
+ </div>
+ <div class="photo-paper">
+  <h2 class="photo-title" id="photo6-title">DOKUMENTASI FOTO 6</h2>
+  <img src="./GAMBAR6.jpg" alt="Dokumentasi Foto 6"
+   onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+  <div class="photo-empty" style="display:none">GAMBAR6.jpg TIDAK DITEMUKAN. Periksa nama file di GitHub.</div>
+ </div>
+</section>
+
+<!-- HALAMAN GAMBAR 7 -->
+<section class="page hidden" id="page-photo7">
+ <div class="photo-title-editor no-print">
+  <label>JUDUL GAMBAR 7<input id="photo7-title-input" value="DOKUMENTASI FOTO 7" placeholder="Masukkan judul gambar"></label>
+ </div>
+ <div class="photo-paper">
+  <h2 class="photo-title" id="photo7-title">DOKUMENTASI FOTO 7</h2>
+  <img src="./GAMBAR7.jpg" alt="Dokumentasi Foto 7"
+   onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+  <div class="photo-empty" style="display:none">GAMBAR7.jpg TIDAK DITEMUKAN. Periksa nama file di GitHub.</div>
+ </div>
+</section>
+
+<!-- HALAMAN GAMBAR 8 -->
+<section class="page hidden" id="page-photo8">
+ <div class="photo-title-editor no-print">
+  <label>JUDUL GAMBAR 8<input id="photo8-title-input" value="DOKUMENTASI FOTO 8" placeholder="Masukkan judul gambar"></label>
+ </div>
+ <div class="photo-paper">
+  <h2 class="photo-title" id="photo8-title">DOKUMENTASI FOTO 8</h2>
+  <img src="./GAMBAR8.jpg" alt="Dokumentasi Foto 8"
+   onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+  <div class="photo-empty" style="display:none">GAMBAR8.jpg TIDAK DITEMUKAN. Periksa nama file di GitHub.</div>
+ </div>
+</section>
+
+<!-- HALAMAN GAMBAR 9 -->
+<section class="page hidden" id="page-photo9">
+ <div class="photo-title-editor no-print">
+  <label>JUDUL GAMBAR 9<input id="photo9-title-input" value="DOKUMENTASI FOTO 9" placeholder="Masukkan judul gambar"></label>
+ </div>
+ <div class="photo-paper">
+  <h2 class="photo-title" id="photo9-title">DOKUMENTASI FOTO 9</h2>
+  <img src="./GAMBAR9.jpg" alt="Dokumentasi Foto 9"
+   onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+  <div class="photo-empty" style="display:none">GAMBAR9.jpg TIDAK DITEMUKAN. Periksa nama file di GitHub.</div>
+ </div>
+</section>
+
+<!-- HALAMAN GAMBAR 10 -->
+<section class="page hidden" id="page-photo10">
+ <div class="photo-title-editor no-print">
+  <label>JUDUL GAMBAR 10<input id="photo10-title-input" value="DOKUMENTASI FOTO 10" placeholder="Masukkan judul gambar"></label>
+ </div>
+ <div class="photo-paper">
+  <h2 class="photo-title" id="photo10-title">DOKUMENTASI FOTO 10</h2>
+  <img src="./GAMBAR10.jpg" alt="Dokumentasi Foto 10"
+   onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+  <div class="photo-empty" style="display:none">GAMBAR10.jpg TIDAK DITEMUKAN. Periksa nama file di GitHub.</div>
+ </div>
+</section>
+
+<!-- HALAMAN GAMBAR 11 -->
+<section class="page hidden" id="page-photo11">
+ <div class="photo-title-editor no-print">
+  <label>JUDUL GAMBAR 11<input id="photo11-title-input" value="DOKUMENTASI FOTO 11" placeholder="Masukkan judul gambar"></label>
+ </div>
+ <div class="photo-paper">
+  <h2 class="photo-title" id="photo11-title">DOKUMENTASI FOTO 11</h2>
+  <img src="./GAMBAR11.jpg" alt="Dokumentasi Foto 11"
+   onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+  <div class="photo-empty" style="display:none">GAMBAR11.jpg TIDAK DITEMUKAN. Periksa nama file di GitHub.</div>
+ </div>
+</section>
+
+<!-- HALAMAN GAMBAR 12 -->
+<section class="page hidden" id="page-photo12">
+ <div class="photo-title-editor no-print">
+  <label>JUDUL GAMBAR 12<input id="photo12-title-input" value="DOKUMENTASI FOTO 12" placeholder="Masukkan judul gambar"></label>
+ </div>
+ <div class="photo-paper">
+  <h2 class="photo-title" id="photo12-title">DOKUMENTASI FOTO 12</h2>
+  <img src="./GAMBAR12.jpg" alt="Dokumentasi Foto 12"
+   onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+  <div class="photo-empty" style="display:none">GAMBAR12.jpg TIDAK DITEMUKAN. Periksa nama file di GitHub.</div>
+ </div>
+</section>
+
+<!-- HALAMAN GAMBAR 13 -->
+<section class="page hidden" id="page-photo13">
+ <div class="photo-title-editor no-print">
+  <label>JUDUL GAMBAR 13<input id="photo13-title-input" value="DOKUMENTASI FOTO 13" placeholder="Masukkan judul gambar"></label>
+ </div>
+ <div class="photo-paper">
+  <h2 class="photo-title" id="photo13-title">DOKUMENTASI FOTO 13</h2>
+  <img src="./GAMBAR13.jpg" alt="Dokumentasi Foto 13"
+   onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+  <div class="photo-empty" style="display:none">GAMBAR13.jpg TIDAK DITEMUKAN. Periksa nama file di GitHub.</div>
+ </div>
+</section>
+
+<!-- HALAMAN GAMBAR 14 -->
+<section class="page hidden" id="page-photo14">
+ <div class="photo-title-editor no-print">
+  <label>JUDUL GAMBAR 14<input id="photo14-title-input" value="DOKUMENTASI FOTO 14" placeholder="Masukkan judul gambar"></label>
+ </div>
+ <div class="photo-paper">
+  <h2 class="photo-title" id="photo14-title">DOKUMENTASI FOTO 14</h2>
+  <img src="./GAMBAR14.jpg" alt="Dokumentasi Foto 14"
+   onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+  <div class="photo-empty" style="display:none">GAMBAR14.jpg TIDAK DITEMUKAN. Periksa nama file di GitHub.</div>
+ </div>
+</section>
+
+<!-- HALAMAN GAMBAR 15 -->
+<section class="page hidden" id="page-photo15">
+ <div class="photo-title-editor no-print">
+  <label>JUDUL GAMBAR 15<input id="photo15-title-input" value="DOKUMENTASI FOTO 15" placeholder="Masukkan judul gambar"></label>
+ </div>
+ <div class="photo-paper">
+  <h2 class="photo-title" id="photo15-title">DOKUMENTASI FOTO 15</h2>
+  <img src="./GAMBAR15.jpg" alt="Dokumentasi Foto 15"
+   onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+  <div class="photo-empty" style="display:none">GAMBAR15.jpg TIDAK DITEMUKAN. Periksa nama file di GitHub.</div>
+ </div>
+</section>
+
+<!-- HALAMAN 31: CLOSING -->
+<section class="page hidden" id="page-closing">
+ <div class="closing-page">
+  <div class="closing-content">
+   <div class="closing-symbol">✓</div>
+   <h1 class="closing-title">TERIMA KASIH</h1>
+   <div class="closing-line"></div>
+   <p class="closing-message">SALAM QUALITY</p>
+   <div class="closing-caption">QUALITY IS EVERYONE'S RESPONSIBILITY</div>
+  </div>
+ </div>
+</section>
+
+<div class="footer">
+ <span>PT BEHAESTEX · DEPARTEMEN PRINTING</span>
+ <span id="footerInfo">Sumber: QM / QLTY</span>
+</div>
+</main>
+</div>
+</div>
+
+<!-- KONTROL ZOOM, MENU & KELUAR SAAT MODE PRESENTASI (KIRI SUDUT ATAS) -->
+<div class="pres-zoom-bar no-print" id="presZoomBar" aria-label="Kontrol Presentasi">
+ <button type="button" class="pres-zoom-btn" id="presMenuPeekBtn" title="Buka/Tutup Menu">☰ Menu</button>
+ <button type="button" class="pres-zoom-btn" id="presZoomOutBtn" title="Perkecil (Zoom Out)">−</button>
+ <span class="pres-zoom-label" id="presZoomLabel">100%</span>
+ <button type="button" class="pres-zoom-btn" id="presZoomInBtn" title="Perbesar (Zoom In)">+</button>
+ <button type="button" class="pres-zoom-btn" id="presZoomResetBtn" title="Reset Zoom">100%</button>
+ <button type="button" class="pres-zoom-btn pres-exit-btn" id="presExitBtn" title="Keluar dari Mode Presentasi">✕ KELUAR</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+'use strict';
+
+const API_URL='https://script.google.com/macros/s/AKfycbzaSdxh2gzhzSgkm4_p9RInl_Cij3HZzLFg3IAA485Meb6e5kkPZmMXJ-rrf1IwOD26/exec';
+const SUPABASE_URL='https://gdsjfhrysequkzgsadzy.supabase.co';
+const SUPABASE_KEY='sb_publishable_QrF_t-ZlES4Rq-FvJqIVeg_n9_I-Sue';
+const SUPABASE_TABLE='data_defect_fp_current';
+const SUPABASE_PAGE_SIZE=1000;
+const SUPABASE_CONCURRENCY=10;
+
+const DB_NAME='QLTY_EXECUTIVE_DATABASE';
+const DB_STORE='REPORT_DATA';
+const DB_VERSION=1;
+const MONTH_STORAGE_KEY='QLTY_GLOBAL_MONTH_V2';
+const PHOTO_TITLES_KEY='QLTY_PHOTO_TITLES_V2';
+
+function openQLTYDB(){
+ return new Promise((resolve,reject)=>{
+  if(!('indexedDB' in window)){reject(new Error('Browser tidak mendukung IndexedDB.'));return;}
+  const request=indexedDB.open(DB_NAME,DB_VERSION);
+  request.onupgradeneeded=()=>{
+   const db=request.result;
+   if(!db.objectStoreNames.contains(DB_STORE))db.createObjectStore(DB_STORE);
+  };
+  request.onsuccess=()=>resolve(request.result);
+  request.onerror=()=>reject(request.error||new Error('Gagal membuka database.'));
+  request.onblocked=()=>reject(new Error('Database sedang digunakan tab lain.'));
+ });
+}
+
+async function saveQLTYCache(payload){
+ const db=await openQLTYDB();
+ return new Promise((resolve,reject)=>{
+  let settled=false;
+  const finish=(fn,value)=>{if(settled)return;settled=true;db.close();fn(value);};
+  let tx;
+  try{tx=db.transaction(DB_STORE,'readwrite');tx.objectStore(DB_STORE).put(payload,'latest');}
+  catch(err){finish(reject,err);return;}
+  tx.oncomplete=()=>finish(resolve,true);
+  tx.onerror=()=>finish(reject,tx.error||new Error('Gagal menyimpan cache.'));
+  tx.onabort=()=>finish(reject,tx.error||new Error('Penyimpanan cache dibatalkan.'));
+ });
+}
+
+async function loadQLTYCache(){
+ const db=await openQLTYDB();
+ return new Promise((resolve,reject)=>{
+  let settled=false;
+  const finish=(fn,value)=>{if(settled)return;settled=true;db.close();fn(value);};
+  let tx,request;
+  try{tx=db.transaction(DB_STORE,'readonly');request=tx.objectStore(DB_STORE).get('latest');}
+  catch(err){finish(reject,err);return;}
+  request.onsuccess=()=>finish(resolve,request.result||null);
+  request.onerror=()=>finish(reject,request.error||new Error('Gagal membaca cache.'));
+  tx.onabort=()=>finish(reject,tx.error||new Error('Pembacaan cache dibatalkan.'));
+ });
+}
+
+let allData=[];
+let meta={};
+let activePage='intro';
+let currentMonth=localStorage.getItem(MONTH_STORAGE_KEY)||'';
+
+let kpiVisible=false;
+const KPI_IDS=['kpi-overview','kpi-trend','kpi-machine','kpi-product','kpi-defect','kpi-data','kpi-operator'];
+const KPI_ALLOWED_PAGES=['overview','trend','machine','product','defect','data','operator'];
+
+function toggleKpi(){
+ if(!KPI_ALLOWED_PAGES.includes(activePage))return;
+ kpiVisible=!kpiVisible;
+ KPI_IDS.forEach(id=>{
+  const element=document.getElementById(id);
+  if(element)element.classList.toggle('hidden',!kpiVisible);
+ });
+ const logoButton=document.getElementById('toggleKpiBtn');
+ if(logoButton){
+  logoButton.setAttribute('aria-expanded',String(kpiVisible));
+  logoButton.title=kpiVisible?'Sembunyikan KPI':'Tampilkan KPI';
+ }
+}
+document.getElementById('toggleKpiBtn').addEventListener('click',toggleKpi);
+
+const PAGE_NAMES={
+ intro:'Opening Presentation',
+ introqm:'Opening Presentation QM',
+ photoqa:'GAMBAR QA',
+ photoqa2:'GAMBAR QA 2',
+ photoqa3:'GAMBAR QA 3',
+ photoqa4:'GAMBAR QA 4',
+ photoqa5:'GAMBAR QA 5',
+ overview:'Quality Overview',
+ trend:'Defect Trend',
+ machine:'Machine Analysis',
+ product:'Product Analysis',
+ defect:'Defect Breakdown',
+ data:'Data Summary',
+ operator:'Top 10 Operator Defect',
+ handling:'Defect Handling Analysis',
+ photo1:'Dokumentasi Gambar 1',
+ photo2:'Dokumentasi Gambar 2',
+ photo3:'Dokumentasi Gambar 3',
+ photo4:'Dokumentasi Gambar 4',
+ photo5:'Dokumentasi Gambar 5',
+ photo6:'Dokumentasi Gambar 6',
+ photo7:'Dokumentasi Gambar 7',
+ photo8:'Dokumentasi Gambar 8',
+ photo9:'Dokumentasi Gambar 9',
+ photo10:'Dokumentasi Gambar 10',
+ photo11:'Dokumentasi Gambar 11',
+ photo12:'Dokumentasi Gambar 12',
+ photo13:'Dokumentasi Gambar 13',
+ photo14:'Dokumentasi Gambar 14',
+ photo15:'Dokumentasi Gambar 15',
+ closing:'Closing Presentation'
+};
+
+const fmt=n=>Number(n||0).toLocaleString('id-ID');
+const pct=(value,total)=>total>0?(value/total*100):0;
+const pctText=(value,total)=>pct(value,total).toLocaleString('id-ID',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+
+function safe(s){return String(s??'').trim()||'TIDAK DIISI';}
+function escapeHtml(s){
+ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function monthLabel(m){
+ if(!m)return 'Semua Periode';
+ const [y,mo]=m.split('-').map(Number);
+ return new Date(y,mo-1,1).toLocaleDateString('id-ID',{month:'long',year:'numeric'});
+}
+function setStatus(mode,msg){
+ document.getElementById('statusDot').className='dot '+mode;
+ document.getElementById('statusText').textContent=msg;
+}
+function normalizeMachineName(value){
+ let name=String(value??'').trim().replace(/\s+/g,' ').toUpperCase();
+ name=name.replace(/^MESIN\s+/,'');
+ name=name.replace(/^FLAT\s+PRINT\s+(\d+)$/,'FLAT $1');
+ return name;
+}
+function normalizeSourceDate(value){
+ let raw=String(value??'').trim();
+ if(!raw)return '';
+ let m=raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+ if(m)return `${m[1]}-${String(m[2]).padStart(2,'0')}-${String(m[3]).padStart(2,'0')}`;
+ m=raw.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);
+ if(m)return `${m[3]}-${String(m[2]).padStart(2,'0')}-${String(m[1]).padStart(2,'0')}`;
+ const monthNames={jan:'Jan',januari:'January',feb:'Feb',februari:'February',mar:'Mar',maret:'March',apr:'Apr',april:'April',mei:'May',may:'May',jun:'Jun',juni:'June',jul:'Jul',juli:'July',agu:'Aug',agustus:'August',aug:'Aug',sep:'Sep',september:'September',okt:'Oct',oktober:'October',oct:'Oct',nov:'Nov',november:'November',des:'Dec',desember:'December',dec:'Dec'};
+ const normalized=raw.replace(/[A-Za-zÀ-ÿ]+/g,word=>monthNames[word.toLowerCase()]||word);
+ const parsed=new Date(normalized);
+ if(!Number.isNaN(parsed.getTime()))return `${parsed.getFullYear()}-${String(parsed.getMonth()+1).padStart(2,'0')}-${String(parsed.getDate()).padStart(2,'0')}`;
+ return '';
+}
+function normalizeRows(rows){
+ return (rows||[]).map(r=>{
+  const tanggal=normalizeSourceDate(r.tanggal);
+  return {...r,mesin:normalizeMachineName(r.mesin),jumlah:Number(r.jumlah)||0,tanggal,bulan:String(r.bulan||tanggal.slice(0,7))};
+ }).filter(r=>r.tanggal&&r.bulan);
+}
+function mapSupabaseQualityRows(rows){
+ return (rows||[]).map(r=>{
+  const tanggal=normalizeSourceDate(r.tgl_p1);
+  return {
+   tanggal,
+   bulan:tanggal.slice(0,7),
+   roll:r.roll_id??'',
+   produk:r.kode_prod??'',
+   defect:r.jenis_defect??'',
+   mesin:r.mesin??'',
+   jumlah:Number(r.jumlah_pcs)||0,
+   grup:r.grup??'',
+   operator:r.operator??''
+  };
+ }).filter(r=>r.tanggal&&r.bulan);
+}
+async function supabaseRequest(path,options={}){
+ const response=await fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}${path}`,{
+  ...options,
+  headers:{apikey:SUPABASE_KEY,Authorization:`Bearer ${SUPABASE_KEY}`,...(options.headers||{})},
+  cache:'no-store'
+ });
+ if(!response.ok){
+  let detail='';try{const body=await response.json();detail=body.message||body.details||body.hint||'';}catch(e){}
+  throw new Error(`Supabase HTTP ${response.status}${detail?': '+detail:''}`);
+ }
+ return response.json();
+}
+async function loadLatestSupabaseSnapshot(){
+ const rows=[];
+ let start=0,done=false;
+ while(!done){
+  const starts=Array.from({length:SUPABASE_CONCURRENCY},(_,i)=>start+i*SUPABASE_PAGE_SIZE);
+  const pages=await Promise.all(starts.map(async from=>{
+   const params=`?select=current_id,tgl_p1,roll_id,kode_prod,jumlah_pcs,jenis_defect,mesin,motif,blok_plus_isian,grup,operator,snapshot_id,snapshot_at&order=current_id.asc&limit=${SUPABASE_PAGE_SIZE}&offset=${from}`;
+   return supabaseRequest(params);
+  }));
+  for(let i=0;i<pages.length;i++){
+   const page=pages[i];
+   rows.push(...page);
+   if(page.length<SUPABASE_PAGE_SIZE){done=true;break;}
+  }
+  start+=SUPABASE_CONCURRENCY*SUPABASE_PAGE_SIZE;
+ }
+ const timestamps=rows.map(r=>r.snapshot_at).filter(Boolean).sort();
+ const snapshotAt=timestamps.length?timestamps[timestamps.length-1]:null;
+ return {snapshotId:'ALL_CURRENT',snapshotAt,rows};
+}
+function getMonths(){return [...new Set(allData.map(x=>x.bulan))].sort();}
+function filtered(){return allData.filter(r=>!currentMonth||r.bulan===currentMonth);}
+
+function fillFilters(){
+ const months=getMonths();
+ if(currentMonth&&!months.includes(currentMonth))currentMonth='';
+ if(!currentMonth)currentMonth=months[months.length-1]||'';
+ try{localStorage.setItem(MONTH_STORAGE_KEY,currentMonth);}catch(e){}
+ document.querySelectorAll('[data-filter]').forEach(el=>{
+  el.innerHTML='<option value="">Semua Periode</option>'+months.map(m=>`<option value="${m}">${monthLabel(m)}</option>`).join('');
+  el.value=currentMonth;
+ });
+}
+function sum(rows){return rows.reduce((a,r)=>a+r.jumlah,0);}
+function groupSum(rows,key){
+ const map={};
+ rows.forEach(r=>{
+  const raw=String(r[key]??'').trim();
+  const k=raw.toUpperCase();
+  if(!raw||k==='#N/A'||k==='N/A'||k==='#VALUE!'||k==='#REF!'||k==='#ERROR!'||k==='TIDAK DIISI')return;
+  map[raw]=(map[raw]||0)+r.jumlah;
+ });
+ return Object.entries(map).sort((a,b)=>b[1]-a[1]);
+}
+function formatGroupKashift(group){
+ const key=String(group??'').trim().toUpperCase();
+ const leaders={
+  'A':'A - (RIDWAN)',
+  'B':'B - (ULIS)',
+  'C':'C - (SAICHU)'
+ };
+ return leaders[key]||group;
+}
+function uniqueCount(rows,key){
+ return new Set(rows.map(r=>safe(r[key])).filter(x=>x!=='TIDAK DIISI')).size;
+}
+function kpi(label,value,note,icon){
+ return `<div class="card"><div class="kpi-top"><span>${label}</span><span class="kpi-icon">${icon}</span></div><div class="kpi-value">${value}</div><div class="kpi-note">${note}</div></div>`;
+}
+function renderKpis(id,rows){
+ const total=sum(rows.filter(r=>{
+  const v=String(r.operator??'').trim().toUpperCase();
+  return v!==''&&v!=='#N/A'&&v!=='N/A'&&v!=='TIDAK DIISI';
+ }));
+ const rolls=uniqueCount(rows,'roll');
+ const machines=uniqueCount(rows,'mesin');
+ const types=uniqueCount(rows,'defect');
+ document.getElementById(id).innerHTML=[
+  kpi('TOTAL DEFECT',fmt(total),'Akumulasi jumlah defect PCS','!'),
+  kpi('TOTAL ROLL',fmt(rolls),'Roll ID tercatat','▤'),
+  kpi('MESIN TERDAMPAK',fmt(machines),'Mesin dengan data defect','⚙'),
+  kpi('JENIS DEFECT',fmt(types),'Kategori defect teridentifikasi','◈')
+ ].join('');
+}
+function drawBars(id,items,totalBase){
+ const el=document.getElementById(id);
+ if(!el)return;
+ if(!items.length){el.innerHTML='<div class="empty">Belum ada data untuk periode ini.</div>';return;}
+ const max=Math.max(1,...items.map(x=>x[1]));
+ const denominator=totalBase===undefined?items.reduce((a,x)=>a+x[1],0):totalBase;
+ el.innerHTML=items.map(([name,val])=>`
+  <div class="bar-row">
+   <div class="bar-label" title="${escapeHtml(name)}">${escapeHtml(name)}</div>
+   <div class="bar-track"><div class="bar-fill" style="width:${Math.max(1,val/max*100)}%"></div></div>
+   <div class="bar-value">${fmt(val)} PCS<small>${pctText(val,denominator)}</small></div>
+  </div>`).join('');
+}
+function drawDonut(id,items,legendId){
+ const canvas=document.getElementById(id);
+ if(!canvas)return;
+ const rect=canvas.getBoundingClientRect();
+ if(!rect.width||!rect.height)return;
+ const dpr=window.devicePixelRatio||1;
+ canvas.width=Math.max(1,rect.width*dpr);canvas.height=Math.max(1,rect.height*dpr);
+ const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
+ const w=rect.width,h=rect.height;ctx.clearRect(0,0,w,h);
+ const total=items.reduce((a,x)=>a+x[1],0);
+ if(!total){ctx.fillStyle='#a9bfd8';ctx.font='bold 13px sans-serif';ctx.textAlign='center';ctx.fillText('Tidak ada data',w/2,h/2);return;}
+ const shown=items.slice(0,7);
+ const middleColors=['#4FA8D8','#A78BDA','#D58AAE','#58B8B0','#D59A68'];
+ const colors=shown.map((item,i)=>{
+  if(i===0)return '#C96F78';
+  if(i===1)return '#E5B85F';
+  if(i===shown.length-1 && shown.length>2)return '#27845F';
+  return middleColors[(i-2+middleColors.length)%middleColors.length];
+ });
+ const cx=w/2,cy=h/2;const radius=Math.min(w,h)*.25;const inner=radius*.60;let start=-Math.PI/2;
+ const sliceGap=0.5/Math.max(1,radius);
+ shown.forEach((item,i)=>{
+  const angle=item[1]/total*Math.PI*2;const end=start+angle;
+  const gap=Math.min(sliceGap,angle*.22);
+  const sliceStart=start+gap/2;
+  const sliceEnd=end-gap/2;
+  ctx.beginPath();
+  ctx.arc(cx,cy,radius,sliceStart,sliceEnd);
+  ctx.arc(cx,cy,inner,sliceEnd,sliceStart,true);
+  ctx.closePath();
+  ctx.fillStyle=colors[i];
+  ctx.fill();
+  const mid=start+angle/2;const x1=cx+Math.cos(mid)*(radius+2);const y1=cy+Math.sin(mid)*(radius+2);
+  const x2=cx+Math.cos(mid)*(radius+12);const y2=cy+Math.sin(mid)*(radius+12);
+  const right=Math.cos(mid)>=0;
+  const callout=String(item[0]||'')+' '+pctText(item[1],total);
+  ctx.font='bold 8px sans-serif';
+  const textWidth=ctx.measureText(callout).width;
+  let textX=right?x2+3:x2-3;
+  let align=right?'left':'right';
+  const safePad=5;
+  if(align==='left' && textX+textWidth>w-safePad){textX=w-safePad;align='right';}
+  if(align==='right' && textX-textWidth<safePad){textX=safePad;align='left';}
+  const x3=right?Math.min(w-safePad,Math.max(safePad,textX-3)):Math.max(safePad,Math.min(w-safePad,textX+3));
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.lineTo(x3,y2);ctx.strokeStyle=colors[i];ctx.lineWidth=1.2;ctx.stroke();
+  ctx.fillStyle='#edf5ff';ctx.textAlign=align;
+  ctx.fillText(callout,textX,y2-3);
+  start=end;
+ });
+ ctx.textAlign='center';ctx.fillStyle='#edf5ff';ctx.font='bold 20px sans-serif';ctx.fillText(fmt(total),cx,cy+1);
+ ctx.fillStyle='#a9bfd8';ctx.font='bold 10px sans-serif';ctx.fillText('TOTAL PCS',cx,cy+18);
+ if(legendId){
+  const legend=document.getElementById(legendId);
+  if(legend)legend.innerHTML=shown.map((x,i)=>`<span><i style="background:${colors[i]}"></i>${escapeHtml(x[0])} · ${pctText(x[1],total)}</span>`).join('');
+ }
+}
+
+function drawTop3Trend(rows){
+ const canvas=document.getElementById('chart-trend');
+ const legend=document.getElementById('trend-legend');
+ if(!canvas)return;
+
+ const rect=canvas.getBoundingClientRect();
+ if(!rect.width||!rect.height)return;
+
+ const dpr=window.devicePixelRatio||1;
+ const w=rect.width;
+ const h=rect.height;
+
+ canvas.width=Math.round(w*dpr);
+ canvas.height=Math.round(h*dpr);
+
+ const ctx=canvas.getContext('2d');
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ ctx.clearRect(0,0,w,h);
+
+ const colors=['#39FF14','#FF2BD6','#00E5FF'];
+ const top3=groupSum(rows,'defect').slice(0,3);
+
+ if(!top3.length){
+  ctx.fillStyle='#a9bfd8';
+  ctx.font='bold 14px sans-serif';
+  ctx.textAlign='center';
+  ctx.fillText('Tidak ada data defect',w/2,h/2);
+  if(legend)legend.innerHTML='';
+  return;
+ }
+
+ const dates=[...new Set(rows.map(r=>r.tanggal))].filter(Boolean).sort();
+ if(!dates.length){if(legend)legend.innerHTML='';return;}
+
+ const daily={};
+ top3.forEach(([name])=>{
+  daily[name]={};
+  dates.forEach(date=>daily[name][date]=0);
+ });
+ rows.forEach(r=>{
+  const name=String(r.defect??'').trim();
+  if(daily[name]&&daily[name][r.tanggal]!==undefined){
+   daily[name][r.tanggal]+=Number(r.jumlah)||0;
+  }
+ });
+
+ let maxValue=0;
+ top3.forEach(([name])=>{
+  dates.forEach(date=>{maxValue=Math.max(maxValue,daily[name][date]||0);});
+ });
+
+ const maxY=Math.max(4,Math.ceil(maxValue/4)*4);
+ const pad={l:57,r:20,t:25,b:43};
+ const cw=w-pad.l-pad.r;
+ const ch=h-pad.t-pad.b;
+
+ const xPos=i=>pad.l+(dates.length===1?cw/2:i*cw/(dates.length-1));
+ const yPos=value=>pad.t+ch-(value/maxY)*ch;
+
+ ctx.fillStyle='rgba(4,15,28,.22)';
+ ctx.fillRect(pad.l,pad.t,cw,ch);
+
+ ctx.font='bold 10px sans-serif';
+ ctx.textAlign='right';
+
+ for(let i=0;i<=4;i++){
+  const value=maxY-(maxY*i/4);
+  const y=pad.t+(ch*i/4);
+  ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);
+  ctx.strokeStyle='rgba(150,190,220,.24)';ctx.lineWidth=1;ctx.stroke();
+  ctx.fillStyle='#b7cce0';ctx.fillText(fmt(Math.round(value)),pad.l-9,y+4);
+ }
+
+ dates.forEach((date,i)=>{
+  const x=xPos(i);
+  ctx.beginPath();ctx.moveTo(x,pad.t);ctx.lineTo(x,pad.t+ch);
+  ctx.strokeStyle='rgba(150,190,220,.13)';ctx.lineWidth=1;ctx.stroke();
+ });
+
+ top3.forEach(([name,total],seriesIndex)=>{
+  const color=colors[seriesIndex];
+  const points=dates.map((date,i)=>({
+   x:xPos(i),y:yPos(daily[name][date]||0),value:daily[name][date]||0,date
+  }));
+
+  ctx.save();
+  ctx.beginPath();
+  points.forEach((p,i)=>{if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);});
+  ctx.strokeStyle=color;ctx.lineWidth=3;ctx.lineJoin='round';ctx.lineCap='round';
+  ctx.shadowColor=color;ctx.shadowBlur=12;ctx.stroke();
+  ctx.restore();
+
+  points.forEach((p)=>{
+   ctx.beginPath();ctx.arc(p.x,p.y,4,0,Math.PI*2);
+   ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=10;ctx.fill();
+   ctx.shadowBlur=0;ctx.strokeStyle='#ffffff';ctx.lineWidth=1;ctx.stroke();
+
+   const label=fmt(p.value);
+   const labelY=p.y+(seriesIndex===2?6:-6);
+   ctx.save();
+   ctx.font='500 8px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+   ctx.lineWidth=2.5;ctx.strokeStyle='rgba(4,15,28,.95)';ctx.strokeText(label,p.x,labelY);
+   ctx.fillStyle='#ffffff';ctx.fillText(label,p.x,labelY);
+   ctx.restore();
+  });
+ });
+
+ const labelStep=Math.max(1,Math.ceil(dates.length/12));
+ ctx.textAlign='center';ctx.font='bold 10px sans-serif';ctx.fillStyle='#c5d9ec';
+ dates.forEach((date,i)=>{
+  if(i%labelStep===0||i===dates.length-1){
+   ctx.fillText(date.slice(8,10),xPos(i),h-15);
+  }
+ });
+
+ ctx.save();
+ ctx.translate(13,pad.t+ch/2);ctx.rotate(-Math.PI/2);ctx.textAlign='center';
+ ctx.fillStyle='#a9bfd8';ctx.font='bold 10px sans-serif';ctx.fillText('JUMLAH DEFECT (PCS)',0,0);
+ ctx.restore();
+
+ if(legend){
+  legend.innerHTML=top3.map(([name,total],i)=>`
+   <div class="trend-legend-item">
+    <span class="trend-legend-line" style="background:${colors[i]};color:${colors[i]}"></span>
+    <span>${escapeHtml(name)} · ${fmt(total)} PCS</span>
+   </div>
+  `).join('');
+ }
+}
+
+function renderOverview(){
+ const r=filtered();renderKpis('kpi-overview',r);
+ const defects=groupSum(r,'defect');const topDefects=defects.slice(0,5);
+ drawDonut('chart-overview',topDefects,'legend-overview');
+ const total=sum(r);
+ document.getElementById('overview-defect-note').innerHTML='<b>5 jenis defect terbesar:</b> '+topDefects.map(x=>escapeHtml(x[0])+' ('+pctText(x[1],total)+')').join(' · ');
+ drawBars('machine-bars',groupSum(r,'mesin').slice(0,7),total);
+}
+function renderTrend(){
+ const r=filtered();
+ renderKpis('kpi-trend',r);
+ drawTop3Trend(r);
+}
+function renderMachine(){
+ const r=filtered();renderKpis('kpi-machine',r);
+ const machines=groupSum(r,'mesin');const total=sum(r);
+ drawBars('machine-ranking',machines,total);drawDonut('chart-machine',machines.slice(0,8),'legend-machine');
+}
+function renderProduct(){const r=filtered();renderKpis('kpi-product',r);drawBars('product-ranking',groupSum(r,'produk').slice(0,10),sum(r));}
+function renderDefect(){
+ const r=filtered();
+ renderKpis('kpi-defect',r);
+ const total=sum(r);
+ const defects=groupSum(r,'defect');
+ const groups=groupSum(r,'grup').map(([name,value])=>[formatGroupKashift(name),value]);
+ drawBars('defect-ranking',defects.slice(0,5),total);
+ drawBars('group-ranking',groups,total);
+ renderMachineDefectBreakdown(r);
+}
+let selectedDefectMachineIndex=0;
+
+function renderMachineDefectBreakdown(rows){
+ const container=document.getElementById('machine-defect-breakdown');
+ const machines=groupSum(rows,'mesin');
+ if(!machines.length){
+  selectedDefectMachineIndex=0;
+  container.innerHTML='<div class="empty">Belum ada data mesin.</div>';
+  return;
+ }
+ if(selectedDefectMachineIndex>=machines.length)selectedDefectMachineIndex=0;
+ const selectedMachine=machines[selectedDefectMachineIndex][0];
+ const machineRows=rows.filter(r=>safe(r.mesin)===selectedMachine);
+ const defects=groupSum(machineRows,'defect').slice(0,5);
+ const machineTotal=sum(machineRows);
+ const maxValue=defects.length?defects[0][1]:0;
+
+ container.innerHTML=`
+  <div class="machine-defect-tabs no-print" role="group" aria-label="Pilih mesin">
+   ${machines.map(([machine],index)=>`
+    <button type="button" class="btn machine-defect-tab ${index===selectedDefectMachineIndex?'active':''}"
+     data-machine-index="${index}" aria-pressed="${index===selectedDefectMachineIndex}">
+     ${escapeHtml(machine)}
+    </button>
+   `).join('')}
+  </div>
+  <div class="machine-defect-block">
+   <h4>${escapeHtml(selectedMachine)}</h4>
+   <div class="subnote">Total defect mesin: ${fmt(machineTotal)} PCS</div>
+   ${defects.length?`<div class="bar-list">
+    ${defects.map(([name,value])=>`
+     <div class="bar-row">
+      <div class="bar-label" title="${escapeHtml(name)}">${escapeHtml(name)}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.max(1,value/Math.max(1,maxValue)*100)}%"></div></div>
+      <div class="bar-value">${fmt(value)} PCS<small>${pctText(value,machineTotal)}</small></div>
+     </div>
+    `).join('')}
+   </div>`:'<div class="empty">Belum ada data defect untuk mesin ini.</div>'}
+  </div>
+ `;
+
+ container.querySelectorAll('[data-machine-index]').forEach(button=>{
+  button.addEventListener('click',()=>{
+   selectedDefectMachineIndex=Number(button.dataset.machineIndex)||0;
+   renderMachineDefectBreakdown(rows);
+  });
+ });
+}
+function renderData(){
+ const r=filtered().slice().sort((a,b)=>b.tanggal.localeCompare(a.tanggal));renderKpis('kpi-data',r);
+ document.getElementById('row-count').textContent=fmt(r.length)+' record';
+ document.getElementById('data-table').innerHTML=r.length?r.slice(0,1000).map(x=>`
+  <tr><td>${escapeHtml(x.tanggal)}</td><td>${escapeHtml(safe(x.roll))}</td><td>${escapeHtml(safe(x.produk))}</td><td><span class="pill">${escapeHtml(safe(x.defect))}</span></td><td>${escapeHtml(safe(x.mesin))}</td><td>${fmt(x.jumlah)}</td><td>${escapeHtml(safe(x.grup))}</td><td>${escapeHtml(safe(x.operator))}</td></tr>
+ `).join(''):'<tr><td colspan="8" class="empty">Tidak ada data.</td></tr>';
+}
+function renderOperator(){
+ const rows=filtered();const total=sum(rows);renderKpis('kpi-operator',rows);
+ const ranking=groupSum(rows,'operator').filter(x=>x[0]!=='TIDAK DIISI').slice(0,10);
+ drawBars('operator-ranking',ranking,total);
+ document.getElementById('operator-table').innerHTML=ranking.length?ranking.map(([name,value],i)=>`
+  <tr><td>${i+1}</td><td>${escapeHtml(name)}</td><td>${fmt(value)} PCS</td><td><span class="pill">${pctText(value,total)}</span></td></tr>
+ `).join(''):'<tr><td colspan="4" class="empty">Belum ada data operator.</td></tr>';
+}
+
+function fillHandlingDefects(){
+ const select=document.getElementById('handling-defect-select');const defects=groupSum(filtered(),'defect');const previous=select.value;
+ select.innerHTML=defects.map(([name])=>`<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join('');
+ if(defects.some(x=>x[0]===previous))select.value=previous;
+ renderHandling();
+}
+function renderHandling(){
+ const rows=filtered();
+ const selected=document.getElementById('handling-defect-select').value;
+ const title=document.getElementById('handling-title-input').value.trim()||'ANALISA PENANGANAN DEFECT';
+ document.getElementById('handling-title').textContent=title;
+ document.getElementById('handling-subtitle').textContent=selected||'BELUM ADA DATA';
+ const now=new Date();
+ document.getElementById('handling-date').textContent=
+  now.toLocaleDateString('id-ID',{weekday:'long',day:'2-digit',month:'long',year:'numeric'}).toUpperCase();
+
+ const selectedRows=rows.filter(r=>safe(r.defect)===selected);
+ const total=sum(selectedRows);
+
+ const analysis=[
+  {title:'1. JUMLAH DEFECT',value:fmt(total)+' PCS',detail:'Total akumulasi defect jenis '+selected},
+  {title:'2. MESIN PENYUMBANG DEFECT TERBANYAK',data:groupSum(selectedRows,'mesin')},
+  {title:'3. KODE PRODUK TERDAMPAK TERBANYAK',data:groupSum(selectedRows,'produk')},
+  {title:'4. GRUP PENYUMBANG DEFECT TERBANYAK',data:groupSum(selectedRows,'grup'),isGroup:true},
+  {title:'5. OPERATOR DENGAN DEFECT TERBANYAK',data:groupSum(selectedRows,'operator')}
+ ];
+
+ document.getElementById('handling-analysis').innerHTML=analysis.map(item=>{
+  if(item.value!==undefined){
+   return `<div class="analysis-item">
+    <h3>${item.title}</h3>
+    <div class="analysis-value">${item.value}</div>
+    <div class="analysis-detail">${escapeHtml(item.detail)}</div>
+   </div>`;
+  }
+  const first=item.data[0];
+  const displayName=first?(item.isGroup?formatGroupKashift(first[0]):first[0]):'BELUM ADA DATA';
+  return `<div class="analysis-item">
+   <h3>${item.title}</h3>
+   ${first
+    ?`<div class="analysis-value"><b>${escapeHtml(displayName)}</b></div>
+      <div class="analysis-detail">Jumlah defect: <b>${fmt(first[1])} PCS</b> · Kontribusi: ${pctText(first[1],total)}</div>`
+    :`<div class="analysis-value">BELUM ADA DATA</div>`}
+  </div>`;
+ }).join('');
+}
+
+const PHOTO_CONFIG=[
+ {number:'qa',input:'photoqa-title-input',title:'photoqa-title',defaultTitle:'DOKUMENTASI QUALITY ASSURANCE'},
+ {number:'qa2',input:'photoqa2-title-input',title:'photoqa2-title',defaultTitle:'DOKUMENTASI QUALITY ASSURANCE 2'},
+ {number:'qa3',input:'photoqa3-title-input',title:'photoqa3-title',defaultTitle:'DOKUMENTASI QUALITY ASSURANCE 3'},
+ {number:'qa4',input:'photoqa4-title-input',title:'photoqa4-title',defaultTitle:'DOKUMENTASI QUALITY ASSURANCE 4'},
+ {number:'qa5',input:'photoqa5-title-input',title:'photoqa5-title',defaultTitle:'DOKUMENTASI QUALITY ASSURANCE 5'},
+ {number:1,input:'photo1-title-input',title:'photo1-title',defaultTitle:'DOKUMENTASI FOTO 1'},
+ {number:2,input:'photo2-title-input',title:'photo2-title',defaultTitle:'DOKUMENTASI FOTO 2'},
+ {number:3,input:'photo3-title-input',title:'photo3-title',defaultTitle:'DOKUMENTASI FOTO 3'},
+ {number:4,input:'photo4-title-input',title:'photo4-title',defaultTitle:'DOKUMENTASI FOTO 4'},
+ {number:5,input:'photo5-title-input',title:'photo5-title',defaultTitle:'DOKUMENTASI FOTO 5'},
+ {number:6,input:'photo6-title-input',title:'photo6-title',defaultTitle:'DOKUMENTASI FOTO 6'},
+ {number:7,input:'photo7-title-input',title:'photo7-title',defaultTitle:'DOKUMENTASI FOTO 7'},
+ {number:8,input:'photo8-title-input',title:'photo8-title',defaultTitle:'DOKUMENTASI FOTO 8'},
+ {number:9,input:'photo9-title-input',title:'photo9-title',defaultTitle:'DOKUMENTASI FOTO 9'},
+ {number:10,input:'photo10-title-input',title:'photo10-title',defaultTitle:'DOKUMENTASI FOTO 10'},
+ {number:11,input:'photo11-title-input',title:'photo11-title',defaultTitle:'DOKUMENTASI FOTO 11'},
+ {number:12,input:'photo12-title-input',title:'photo12-title',defaultTitle:'DOKUMENTASI FOTO 12'},
+ {number:13,input:'photo13-title-input',title:'photo13-title',defaultTitle:'DOKUMENTASI FOTO 13'},
+ {number:14,input:'photo14-title-input',title:'photo14-title',defaultTitle:'DOKUMENTASI FOTO 14'},
+ {number:15,input:'photo15-title-input',title:'photo15-title',defaultTitle:'DOKUMENTASI FOTO 15'}
+];
+
+function loadPhotoTitles(){
+ let saved={};
+ try{saved=JSON.parse(localStorage.getItem(PHOTO_TITLES_KEY)||'{}')||{};}catch(e){}
+ PHOTO_CONFIG.forEach(item=>{
+  const input=document.getElementById(item.input);
+  const heading=document.getElementById(item.title);
+  const title=String(saved[item.number]||item.defaultTitle).toUpperCase();
+  input.value=title;
+  heading.textContent=title;
+ });
+}
+function savePhotoTitle(number){
+ const item=PHOTO_CONFIG.find(x=>String(x.number)===String(number));
+ if(!item)return;
+ const input=document.getElementById(item.input);
+ const heading=document.getElementById(item.title);
+ const title=input.value.trim().toUpperCase()||item.defaultTitle;
+ input.value=title;
+ heading.textContent=title;
+ let saved={};
+ try{saved=JSON.parse(localStorage.getItem(PHOTO_TITLES_KEY)||'{}')||{};}catch(e){}
+ saved[number]=title;
+ try{localStorage.setItem(PHOTO_TITLES_KEY,JSON.stringify(saved));}catch(e){}
+}
+PHOTO_CONFIG.forEach(item=>{
+ document.getElementById(item.input).addEventListener('input',()=>{
+  document.getElementById(item.title).textContent=
+   document.getElementById(item.input).value.toUpperCase()||item.defaultTitle;
+ });
+ document.getElementById(item.input).addEventListener('change',()=>savePhotoTitle(item.number));
+ document.getElementById(item.input).addEventListener('blur',()=>savePhotoTitle(item.number));
+});
+loadPhotoTitles();
+
+function updateCoverDate(){
+ const now=new Date();
+ document.getElementById('coverDate').textContent=
+  now.toLocaleDateString('id-ID',{weekday:'long',day:'2-digit',month:'long',year:'numeric'}).toUpperCase();
+}
+updateCoverDate();
+const coverDateQM=document.getElementById('coverDateQM');
+if(coverDateQM){
+ const now=new Date();
+ coverDateQM.textContent=now.toLocaleDateString('id-ID',{weekday:'long',day:'2-digit',month:'long',year:'numeric'}).toUpperCase();
+}
+
+function renderAll(){
+ renderOverview();renderTrend();renderMachine();renderProduct();renderDefect();renderData();renderOperator();fillHandlingDefects();
+ document.getElementById('footerInfo').textContent=`${fmt(allData.length)} record · Update: ${meta.waktuUpdate||'belum tersedia'}`;
+ updatePrintSubtitle();
+}
+function updatePrintSubtitle(){
+ const p=filtered();
+ document.getElementById('printSubtitle').textContent=PAGE_NAMES[activePage]+' · '+monthLabel(currentMonth)+' · '+fmt(p.length)+' record';
+}
+
+/* =========================================================
+   MODE PRESENTASI (FULLSCREEN + MENU KIRI TERSEMBUNYI) & ZOOM
+========================================================= */
+let presZoom=1;
+const PRES_ZOOM_MIN=0.6;
+const PRES_ZOOM_MAX=3.0;
+const PRES_ZOOM_STEP=0.15;
+
+function applyPresentationZoom(val){
+ presZoom=Math.min(PRES_ZOOM_MAX,Math.max(PRES_ZOOM_MIN,Number(val)||1));
+ const content=document.getElementById('presentationContent');
+ const label=document.getElementById('presZoomLabel');
+ if(content){
+  content.style.zoom='';
+  content.style.transform='';
+  content.style.transformOrigin='';
+  content.style.width='';
+  content.style.marginRight='';
+  content.style.marginBottom='';
+  if(Math.abs(presZoom-1)>=0.001){
+   const baseW=Math.max(content.offsetWidth,content.scrollWidth);
+   const baseH=Math.max(content.offsetHeight,content.scrollHeight);
+   content.style.width=baseW+'px';
+   content.style.transformOrigin='top left';
+   content.style.transform=`scale(${presZoom})`;
+   content.style.marginRight=`${Math.round(baseW*(presZoom-1))}px`;
+   content.style.marginBottom=`${Math.round(baseH*(presZoom-1))}px`;
+  }
+ }
+ if(label)label.textContent=Math.round(presZoom*100)+'%';
+}
+
+function setPresentationMode(active){
+ document.documentElement.classList.toggle('presentation-active',!!active);
+ if(!active){
+  const sidebar=document.getElementById('presentationSidebar');
+  if(sidebar)sidebar.classList.remove('pres-sidebar-peek');
+  applyPresentationZoom(1);
+ }
+}
+
+document.getElementById('fullBtn').addEventListener('click',async()=>{
+ if(!document.fullscreenElement){
+  setPresentationMode(true);
+  try{
+   await document.documentElement.requestFullscreen?.();
+  }catch(e){
+  }
+ }else{
+  try{
+   await document.exitFullscreen?.();
+  }finally{
+   setPresentationMode(false);
+  }
+ }
+});
+
+document.addEventListener('fullscreenchange',()=>{
+ if(!document.fullscreenElement){
+  setPresentationMode(false);
+ }else{
+  setPresentationMode(true);
+ }
+});
+
+document.getElementById('presMenuPeekBtn').addEventListener('click',()=>{
+ const sidebar=document.getElementById('presentationSidebar');
+ if(sidebar)sidebar.classList.toggle('pres-sidebar-peek');
+});
+document.getElementById('presZoomInBtn').addEventListener('click',()=>applyPresentationZoom(presZoom+PRES_ZOOM_STEP));
+document.getElementById('presZoomOutBtn').addEventListener('click',()=>applyPresentationZoom(presZoom-PRES_ZOOM_STEP));
+document.getElementById('presZoomResetBtn').addEventListener('click',()=>applyPresentationZoom(1));
+document.getElementById('presExitBtn').addEventListener('click',async()=>{
+ try{
+  if(document.fullscreenElement){
+   await document.exitFullscreen?.();
+  }
+ }finally{
+  setPresentationMode(false);
+ }
+});
+
+document.getElementById('presentationContent').addEventListener('wheel',e=>{
+ if(!document.documentElement.classList.contains('presentation-active'))return;
+ if(e.ctrlKey||e.metaKey){
+  e.preventDefault();
+  applyPresentationZoom(presZoom+(e.deltaY<0?PRES_ZOOM_STEP:-PRES_ZOOM_STEP));
+ }
+},{passive:false});
+
+let pinchStartDist=0;
+let pinchStartZoom=1;
+document.getElementById('presentationContent').addEventListener('touchstart',e=>{
+ if(!document.documentElement.classList.contains('presentation-active'))return;
+ if(e.touches.length===2){
+  const dx=e.touches[0].clientX-e.touches[1].clientX;
+  const dy=e.touches[0].clientY-e.touches[1].clientY;
+  pinchStartDist=Math.hypot(dx,dy);
+  pinchStartZoom=presZoom;
+ }
+},{passive:true});
+
+document.getElementById('presentationContent').addEventListener('touchmove',e=>{
+ if(!document.documentElement.classList.contains('presentation-active'))return;
+ if(e.touches.length===2&&pinchStartDist>0){
+  const dx=e.touches[0].clientX-e.touches[1].clientX;
+  const dy=e.touches[0].clientY-e.touches[1].clientY;
+  const dist=Math.hypot(dx,dy);
+  applyPresentationZoom(pinchStartZoom*(dist/pinchStartDist));
+ }
+},{passive:true});
+
+/* =========================================================
+   MENU PRESENTASI - KUNCI GLOBAL SERVER + PIN ADMIN
+========================================================= */
+const QR_PAGE_KEYS=['intro','introqm','photoqa','photoqa2','photoqa3','photoqa4','photoqa5','overview','trend','machine','product','defect','data','operator','handling','photo1','photo2','photo3','photo4','photo5','photo6','photo7','photo8','photo9','photo10','photo11','photo12','photo13','photo14','photo15','closing'];
+let qrMenuState={};
+let qrMenuLocked=false;
+let qrShareToken='';
+let qrIsRestrictedLink=false;
+
+function getAllNavButtons(){return Array.from(document.querySelectorAll('.nav-list .nav'));}
+function getVisiblePresentationOrder(){return getAllNavButtons().filter(btn=>!btn.classList.contains('hidden')).map(btn=>btn.dataset.page);}
+function qrPost(payload){
+ return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),redirect:'follow'}).then(r=>r.json());
+}
+async function loadQrServerConfig(){
+ try{
+  const token=new URLSearchParams(location.search).get('qltyToken')||'';
+  const url=API_URL+'?action=getPageLock&token='+encodeURIComponent(token)+'&t='+Date.now();
+  const r=await fetch(url,{cache:'no-store',redirect:'follow'});const j=await r.json();
+  if(j.status!=='success')throw new Error(j.message||'Gagal membaca pengaturan halaman.');
+  qrMenuLocked=!!j.locked;qrShareToken=token;qrIsRestrictedLink=!!token;
+  const selected=Array.isArray(j.pages)&&j.pages.length?j.pages:QR_PAGE_KEYS;
+  qrMenuState={};QR_PAGE_KEYS.forEach(k=>qrMenuState[k]=selected.includes(k));
+  if(token&&!j.tokenValid){
+   qrMenuState={};QR_PAGE_KEYS.forEach(k=>qrMenuState[k]=false);
+   document.getElementById('apiNotice').textContent='Tautan khusus tidak valid atau sudah diganti oleh Admin.';
+   document.getElementById('apiNotice').classList.remove('hidden');
+  }
+  applyQrMenuVisibility();buildQrHiddenMenuChecklist();updateQrLockUI();
+  return true;
+ }catch(e){
+  console.warn('Pengaturan halaman global:',e);
+  QR_PAGE_KEYS.forEach(k=>qrMenuState[k]=true);
+  applyQrMenuVisibility();buildQrHiddenMenuChecklist();
+  return false;
+ }
+}
+function applyQrMenuVisibility(){
+ const navButtons=getAllNavButtons();
+ navButtons.forEach(btn=>{
+  const key=btn.dataset.page;
+  const visible=qrMenuState[key]!==false;
+  btn.classList.toggle('hidden',!visible);
+  const page=document.getElementById('page-'+key);
+  if(page&&!visible)page.classList.add('hidden');
+ });
+ const visible=getVisiblePresentationOrder();
+ if(visible.length){if(!visible.includes(activePage))showPage(visible[0]);}
+ else document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));
+}
+function updateQrLockUI(){
+ const lockBtn=document.getElementById('qrLockMenuBtn');
+ const selectAllBtn=document.getElementById('qrSelectAllBtn');
+ const items=document.querySelectorAll('#qrMenuChecklist .qr-menu-item');
+ if(lockBtn){lockBtn.textContent=qrMenuLocked?'🔒 Kunci Global Aktif · Ubah Pilihan':'🔐 Simpan & Kunci Global';lockBtn.classList.toggle('qr-lock-active',qrMenuLocked);}
+ if(selectAllBtn){selectAllBtn.disabled=qrIsRestrictedLink;selectAllBtn.style.opacity=qrIsRestrictedLink?'0.5':'1';}
+ items.forEach(label=>{label.classList.toggle('locked',qrIsRestrictedLink);const cb=label.querySelector('input[type="checkbox"]');if(cb)cb.disabled=qrIsRestrictedLink;});
+}
+function buildQrHiddenMenuChecklist(){
+ const container=document.getElementById('qrMenuChecklist');if(!container)return;
+ container.innerHTML='';
+ getAllNavButtons().forEach(btn=>{
+  const key=btn.dataset.page;if(qrMenuState[key]===undefined)qrMenuState[key]=true;
+  const label=document.createElement('label');label.className='qr-menu-item';
+  const cb=document.createElement('input');cb.type='checkbox';cb.checked=qrMenuState[key]!==false;cb.dataset.targetPage=key;
+  cb.addEventListener('change',()=>{if(qrIsRestrictedLink){cb.checked=qrMenuState[key]!==false;return;}qrMenuState[key]=cb.checked;applyQrMenuVisibility();});
+  const span=document.createElement('span');span.textContent=btn.textContent.trim();label.append(cb,span);container.appendChild(label);
+ });
+ updateQrLockUI();
+}
+document.getElementById('qualityReportMenuTrigger').addEventListener('click',()=>{
+ if(qrIsRestrictedLink){alert('Tautan khusus hanya untuk melihat halaman yang dipilih Admin.');return;}
+ document.getElementById('qrHiddenMenuPanel').classList.toggle('hidden');
+});
+document.getElementById('qrCloseMenuBtn').addEventListener('click',()=>document.getElementById('qrHiddenMenuPanel').classList.add('hidden'));
+document.getElementById('qrSelectAllBtn').addEventListener('click',()=>{
+ if(qrIsRestrictedLink)return;
+ QR_PAGE_KEYS.forEach(k=>qrMenuState[k]=true);
+ document.querySelectorAll('#qrMenuChecklist input[type="checkbox"]').forEach(cb=>cb.checked=true);
+ applyQrMenuVisibility();
+});
+document.getElementById('qrLockMenuBtn').addEventListener('click',async()=>{
+ if(qrIsRestrictedLink)return;
+ const pin=prompt('Masukkan PIN ADMIN untuk menyimpan/mengubah kunci global:');
+ if(pin===null)return;
+ const pages=QR_PAGE_KEYS.filter(k=>qrMenuState[k]!==false);
+ if(!pages.length){alert('Pilih minimal satu halaman.');return;}
+ const btn=document.getElementById('qrLockMenuBtn');btn.disabled=true;btn.textContent='Menyimpan...';
+ try{
+  const result=await qrPost({action:'adminLockPages',pin:pin,pages:pages});
+  if(result.status!=='success')throw new Error(result.message||'Gagal menyimpan kunci.');
+  qrMenuLocked=true;qrShareToken=result.token||'';updateQrLockUI();
+  const shareUrl=new URL(location.href);shareUrl.search='';shareUrl.hash='';shareUrl.searchParams.set('qltyToken',qrShareToken);
+  try{await navigator.clipboard.writeText(shareUrl.toString());alert('Pilihan halaman berhasil dikunci secara global.\nTautan khusus sudah disalin:\n'+shareUrl.toString());}
+  catch(e){prompt('Kunci global berhasil. Salin tautan khusus ini:',shareUrl.toString());}
+ }catch(err){alert('Gagal: '+err.message);}
+ finally{btn.disabled=false;updateQrLockUI();}
+});
+
+/* NAVIGASI 31 HALAMAN */
+function showPage(page){
+ if(!PAGE_NAMES[page])return;
+ activePage=page;
+ applyPresentationZoom(1);
+ const sidebar=document.getElementById('presentationSidebar');
+ if(sidebar)sidebar.classList.remove('pres-sidebar-peek');
+
+ document.querySelectorAll('.page').forEach(x=>x.classList.toggle('hidden',x.id!=='page-'+page));
+ document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===page));
+
+ const activeButton=document.querySelector(`.nav[data-page="${page}"]`);
+ if(activeButton){
+  activeButton.scrollIntoView({behavior:'smooth',block:'nearest',inline:'nearest'});
+ }
+
+ updatePrintSubtitle();
+ window.scrollTo({top:0,behavior:'smooth'});
+
+ setTimeout(()=>{
+  if(page==='overview')drawDonut('chart-overview',groupSum(filtered(),'defect').slice(0,5),'legend-overview');
+  if(page==='trend')drawTop3Trend(filtered());
+  if(page==='machine')drawDonut('chart-machine',groupSum(filtered(),'mesin').slice(0,7),'legend-machine');
+ },80);
+}
+
+/* SINKRONISASI LANGSUNG SUPABASE + CACHE OFFLINE */
+async function syncData(){
+ const notice=document.getElementById('apiNotice');notice.classList.add('hidden');
+ setStatus('offline','Menghubungkan langsung ke Supabase...');
+ try{
+  const snapshot=await loadLatestSupabaseSnapshot();
+  const newData=mapSupabaseQualityRows(snapshot.rows);
+  const waktuUpdate=snapshot.snapshotAt?new Date(snapshot.snapshotAt).toLocaleString('id-ID'):'belum tersedia';
+  const supabaseMeta={status:'success',waktuUpdate,snapshotId:snapshot.snapshotId,totalRows:snapshot.rows.length};
+  if(!newData.length)throw new Error('CURRENT terbaca, tetapi tidak ada baris dengan tanggal yang dapat dibaca.');
+  await saveQLTYCache({data:newData,meta:supabaseMeta,savedAt:new Date().toISOString()});
+  allData=newData;meta=supabaseMeta;
+  fillFilters();renderAll();showPage(activePage);
+  setStatus('online',`Supabase · Seluruh CURRENT · ${fmt(newData.length)} record`);
+  document.getElementById('updateTime').textContent='· '+waktuUpdate;
+ }catch(err){
+  console.error('Sinkronisasi Supabase:',err);
+  try{
+   const cache=await loadQLTYCache();
+   if(cache){
+    allData=normalizeRows(cache.data);meta=cache.meta||{};
+    fillFilters();renderAll();showPage(activePage);
+    setStatus('offline','Mode offline · Menggunakan data terakhir tersimpan');
+    document.getElementById('updateTime').textContent='· '+(cache.savedAt?new Date(cache.savedAt).toLocaleString('id-ID'):'');
+   }else{setStatus('offline','Belum ada data tersimpan');}
+  }catch(cacheError){console.error('IndexedDB:',cacheError);setStatus('offline','Database lokal tidak dapat dibaca');}
+  notice.textContent='Sinkronisasi Supabase gagal: '+err.message+'. Dashboard mencoba menggunakan data terakhir dari IndexedDB. Pastikan koneksi internet aktif untuk sinkronisasi pertama.';
+  notice.classList.remove('hidden');
+ }
+}
+
+
+/* =========================================================
+   MIGRASI MANUAL LOOKER -> SUPABASE CURRENT
+   - PIN hanya dikirim ke backend QLTY
+   - Shared secret tidak pernah berada di HTML
+   - Tidak berjalan saat halaman dibuka
+   - CURRENT tetap dikendalikan V5 dengan APPEND ONLY
+========================================================= */
+async function runManualLookerMigration(){
+ const button=document.getElementById('migrationBtn');
+ const notice=document.getElementById('migrationNotice');
+ const pin=prompt('Masukkan PIN ADMIN untuk migrasi manual LOOKER ke Supabase:');
+ if(pin===null)return;
+ if(!String(pin).trim()){
+  alert('PIN Admin wajib diisi.');
+  return;
+ }
+
+ const oldText=button.textContent;
+ button.disabled=true;
+ button.textContent='Memeriksa...';
+ notice.classList.remove('hidden');
+ notice.textContent='Memeriksa status migrasi V5...';
+
+ try{
+  const statusResult=await qrPost({
+   action:'manualMigration',
+   command:'status',
+   pin:String(pin)
+  });
+  if(!statusResult||statusResult.status==='error'){
+   throw new Error(statusResult?.message||'Gagal membaca status migrasi.');
+  }
+
+  const isRunning=['running','processing','active'].includes(
+   String(statusResult.status||'').toLowerCase()
+  );
+  const command=isRunning?'continue':'start';
+
+  if(command==='start'){
+   const confirmed=confirm(
+    'Tidak ada migrasi aktif. Mulai migrasi manual dari LOOKER sekarang?\n\n' +
+    'Data tujuan: data_defect_fp_current\n' +
+    'Mode: APPEND ONLY (INSERT data baru saja).'
+   );
+   if(!confirmed){
+    notice.textContent='Migrasi dibatalkan. Tidak ada perubahan data.';
+    return;
+   }
+  }else{
+   notice.textContent='Migrasi sedang berjalan. Melanjutkan batch berikutnya...';
+  }
+
+  button.textContent=command==='start'?'Memulai migrasi...':'Melanjutkan...';
+  const result=await qrPost({
+   action:'manualMigration',
+   command:command,
+   pin:String(pin)
+  });
+  if(!result||result.status==='error'){
+   throw new Error(result?.message||'Perintah migrasi gagal diproses.');
+  }
+
+  const status=String(result.status||'').toLowerCase();
+  const total=result.lastTotalRows??result.totalRows??result.total??null;
+  const added=result.lastNewRows??result.newRows??result.inserted??null;
+  const parts=['Hasil perintah migrasi: '+(result.status||'diterima')];
+  if(result.message)parts.push(result.message);
+  if(total!==null)parts.push('Total baris: '+Number(total).toLocaleString('id-ID'));
+  if(added!==null)parts.push('Baris baru: '+Number(added).toLocaleString('id-ID'));
+  if(result.snapshotId||result.lastSnapshot)parts.push('Snapshot: '+(result.snapshotId||result.lastSnapshot));
+  notice.textContent=parts.join(' · ');
+
+  const finished=['idle','complete','completed','success','done'].includes(status);
+  if(finished && (result.lastSnapshot||result.snapshotId||status!=='idle')){
+   notice.textContent+=' · Memuat ulang dashboard dari CURRENT...';
+   await syncData();
+   notice.textContent+=' Dashboard sudah diperbarui dari data CURRENT.';
+  }else if(['running','processing','active'].includes(status)){
+   notice.textContent+=' · Proses masih berjalan. Tekan Migrasi lagi untuk melanjutkan.';
+  }
+
+ }catch(err){
+  console.error('Migrasi manual LOOKER:',err);
+  notice.textContent='Migrasi gagal: '+(err.message||err);
+  alert('Migrasi manual gagal: '+(err.message||err));
+ }finally{
+  button.disabled=false;
+  button.textContent=oldText;
+ }
+}
+
+document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+
+document.querySelectorAll('[data-filter]').forEach(el=>{
+ el.addEventListener('change',()=>{
+  currentMonth=el.value;
+  try{localStorage.setItem(MONTH_STORAGE_KEY,currentMonth);}catch(e){}
+  document.querySelectorAll('[data-filter]').forEach(other=>other.value=currentMonth);
+  renderAll();showPage(activePage);
+ });
+});
+
+document.getElementById('handling-defect-select').addEventListener('change',renderHandling);
+document.getElementById('handling-title-input').addEventListener('input',renderHandling);
+
+async function exportCurrentPageJPG(){
+ const button=document.getElementById('exportBtn');
+ const page=document.getElementById('page-'+activePage);
+ if(!page)return;
+ if(typeof window.html2canvas!=='function'){
+  alert('Library export JPG belum termuat. Periksa koneksi internet lalu coba lagi.');
+  return;
+ }
+ const oldText=button.textContent;
+ button.disabled=true;
+ button.textContent='Menyiapkan...';
+ try{
+  const images=[...page.querySelectorAll('img')];
+  await Promise.all(images.map(img=>{
+   if(img.complete)return Promise.resolve();
+   return new Promise(resolve=>{
+    img.addEventListener('load',resolve,{once:true});
+    img.addEventListener('error',resolve,{once:true});
+   });
+  }));
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  const sourceCanvas=await html2canvas(page,{
+   backgroundColor:'#071426',scale:2,useCORS:true,allowTaint:false,
+   logging:false,imageTimeout:15000,scrollX:0,scrollY:0,
+   windowWidth:Math.max(document.documentElement.clientWidth,1),
+   onclone:(clonedDoc)=>{
+    const clonedPage=clonedDoc.getElementById('page-'+activePage);
+    if(clonedPage){
+     clonedPage.classList.remove('hidden');
+     clonedPage.querySelectorAll('.no-print').forEach(el=>el.style.display='none');
+     clonedPage.style.display='block';
+     clonedPage.style.overflow='visible';
+     clonedPage.style.height='auto';
+     clonedPage.style.maxHeight='none';
+    }
+   }
+  });
+  const output=document.createElement('canvas');
+  output.width=1920;output.height=1080;
+  const ctx=output.getContext('2d');
+  ctx.fillStyle='#071426';ctx.fillRect(0,0,1920,1080);
+  const scale=Math.min(1920/sourceCanvas.width,1080/sourceCanvas.height);
+  const drawWidth=Math.round(sourceCanvas.width*scale);
+  const drawHeight=Math.round(sourceCanvas.height*scale);
+  ctx.drawImage(sourceCanvas,Math.round((1920-drawWidth)/2),
+   Math.round((1080-drawHeight)/2),drawWidth,drawHeight);
+  const blob=await new Promise(resolve=>output.toBlob(resolve,'image/jpeg',0.96));
+  if(!blob)throw new Error('Gagal membuat file JPG.');
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement('a');
+  const safeName=(PAGE_NAMES[activePage]||activePage)
+   .normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
+   .replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').toUpperCase();
+  link.href=url;link.download='QUALITY-REPORT-'+safeName+'-FULL-HD.jpg';
+  document.body.appendChild(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+ }catch(err){
+  console.error('Export JPG:',err);
+  alert('Export JPG gagal: '+(err.message||err)+'. Coba ulangi setelah halaman selesai dimuat.');
+ }finally{
+  button.disabled=false;button.textContent=oldText;
+ }
+}
+
+const exportBtn=document.getElementById('exportBtn');
+const exportMenu=document.getElementById('exportMenu');
+exportBtn.addEventListener('click',()=>{
+ const isOpen=!exportMenu.classList.contains('hidden');
+ exportMenu.classList.toggle('hidden',isOpen);
+ exportBtn.setAttribute('aria-expanded',String(!isOpen));
+});
+document.getElementById('exportJpgOption').addEventListener('click',()=>{
+ exportMenu.classList.add('hidden');
+ exportBtn.setAttribute('aria-expanded','false');
+ exportCurrentPageJPG();
+});
+document.getElementById('exportPdfOption').addEventListener('click',()=>{
+ exportMenu.classList.add('hidden');
+ exportBtn.setAttribute('aria-expanded','false');
+ updatePrintSubtitle();window.print();
+});
+document.addEventListener('click',e=>{
+ if(!e.target.closest('.export-wrap')){
+  exportMenu.classList.add('hidden');
+  exportBtn.setAttribute('aria-expanded','false');
+ }
+});
+document.getElementById('refreshBtn').addEventListener('click',syncData);
+document.getElementById('migrationBtn').addEventListener('click',runManualLookerMigration);
+
+window.addEventListener('keydown',e=>{
+ const tag=(e.target&&e.target.tagName)?e.target.tagName.toUpperCase():'';
+ const isTyping=(tag==='INPUT'||tag==='TEXTAREA'||(e.target&&e.target.isContentEditable));
+ if(isTyping)return;
+
+ if(document.documentElement.classList.contains('presentation-active')){
+  if(e.key==='='||e.key==='+'){e.preventDefault();applyPresentationZoom(presZoom+PRES_ZOOM_STEP);return;}
+  if(e.key==='-'||e.key==='_'){e.preventDefault();applyPresentationZoom(presZoom-PRES_ZOOM_STEP);return;}
+  if(e.key==='0'){e.preventDefault();applyPresentationZoom(1);return;}
+ }
+ if(e.key==='ArrowRight'||e.key==='PageDown'){
+  if(e.ctrlKey||e.altKey||e.metaKey)return;
+  if(tag==='SELECT')e.target.blur();
+  e.preventDefault();
+  e.stopPropagation();
+  const order=getVisiblePresentationOrder();
+  if(!order.length)return;
+  const i=order.indexOf(activePage);
+  const nextIndex=i<0?0:Math.min(order.length-1,i+1);
+  showPage(order[nextIndex]);
+ }
+ if(e.key==='ArrowLeft'||e.key==='PageUp'){
+  if(e.ctrlKey||e.altKey||e.metaKey)return;
+  if(tag==='SELECT')e.target.blur();
+  e.preventDefault();
+  e.stopPropagation();
+  const order=getVisiblePresentationOrder();
+  if(!order.length)return;
+  const i=order.indexOf(activePage);
+  const prevIndex=i<0?0:Math.max(0,i-1);
+  showPage(order[prevIndex]);
+ }
+ if(e.key==='Escape'&&document.fullscreenElement)document.exitFullscreen?.();
+},true);
+
+
+/* NAVIGASI PRESENTASI DENGAN KETUKAN LAYAR HP */
+document.getElementById('presentationContent').addEventListener('click',e=>{
+ if(!document.documentElement.classList.contains('presentation-active'))return;
+
+ if(e.target.closest('button,a,input,select,textarea,label,[role="button"],.pres-zoom-bar'))return;
+
+ const order=getVisiblePresentationOrder();
+ if(!order.length)return;
+
+ const currentIndex=order.indexOf(activePage);
+ const splitPoint=window.innerWidth/2;
+
+ if(e.clientX>=splitPoint){
+  const nextIndex=currentIndex<0?0:Math.min(order.length-1,currentIndex+1);
+  if(nextIndex!==currentIndex)showPage(order[nextIndex]);
+ }else{
+  const previousIndex=currentIndex<0?0:Math.max(0,currentIndex-1);
+  if(previousIndex!==currentIndex)showPage(order[previousIndex]);
+ }
+},{passive:true});
+
+window.addEventListener('resize',()=>{
+ if(!allData.length)return;
+ setTimeout(()=>{
+  if(activePage==='overview')drawDonut('chart-overview',groupSum(filtered(),'defect').slice(0,5),'legend-overview');
+  if(activePage==='trend')drawTop3Trend(filtered());
+  if(activePage==='machine')drawDonut('chart-machine',groupSum(filtered(),'mesin').slice(0,8),'legend-machine');
+ },120);
+});
+
+document.getElementById('handling-editor-toggle').addEventListener('click',()=>{
+ const editor=document.getElementById('handling-report-editor');
+ const toggle=document.getElementById('handling-editor-toggle');
+ const isOpen=toggle.getAttribute('aria-expanded')==='true';
+ editor.classList.toggle('hidden',isOpen);
+ toggle.setAttribute('aria-expanded',String(!isOpen));
+});
+
+if(new URLSearchParams(location.search).has('qltyToken')){
+ document.querySelectorAll('.nav-list .nav,.page').forEach(el=>el.classList.add('hidden'));
+}
+loadQrServerConfig();
+
+(async function loadCacheFirst(){
+ try{
+  const cache=await loadQLTYCache();
+  if(cache){
+   allData=normalizeRows(cache.data);meta=cache.meta||{};
+   fillFilters();renderAll();
+   const visiblePages=getVisiblePresentationOrder();
+   if(visiblePages.length)showPage(visiblePages.includes(activePage)?activePage:visiblePages[0]);
+   setStatus('offline','Data terakhir tersedia · Memeriksa pembaruan...');
+   document.getElementById('updateTime').textContent='· '+(cache.savedAt?new Date(cache.savedAt).toLocaleString('id-ID'):'');
+  }
+ }catch(err){console.warn('Cache IndexedDB:',err);}
+ syncData();
+})();
+
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
+ window.addEventListener('load',()=>{
+  navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Service worker:',e));
+ });
+}
+</script>
+</body>
+</html>
+
+ background:linear-gradient(90deg,transparent,#36a2ff,#53d4e8,#36a2ff,transparent);
+ box-shadow:0 0 18px #36a2ff77;
+}
+.cover-subtitle{
+ color:#9bdff0;font-size:clamp(17px,3vw,25px);
+ font-weight:900;letter-spacing:clamp(2px,.7vw,5px);margin:0 0 38px;
+}
+.cover-meeting{
+ display:inline-block;color:#fff;font-size:10px;font-weight:800;
+ letter-spacing:1px;padding:0;margin-top:15px;
+ background:transparent;border:none;box-shadow:none;border-radius:0;white-space:nowrap;
+}
+.cover-date{color:inherit;font-size:inherit;font-weight:inherit;letter-spacing:inherit;margin:0}
+.cover-bottom{
+ display:flex;justify-content:center;align-items:center;gap:10px;
+ color:#789bb9;font-size:10px;letter-spacing:3px;margin-top:55px;
+}
+.cover-bottom:before,.cover-bottom:after{content:"";width:42px;height:1px;background:#3d6687}
+
+/* HALAMAN PENUTUP PRESENTASI */
+.closing-page{
+ height:100%;min-height:550px;
+ display:flex;align-items:center;justify-content:center;
+ position:relative;overflow:hidden;
+ border:1px solid #285477;border-radius:22px;
+ background:radial-gradient(ellipse at 50% 50%,#16476b 0%,#102b49 42%,#08182c 82%,#061222 100%);
+ box-shadow:0 18px 55px #0005;
+ padding:clamp(28px,6vw,75px);isolation:isolate;
+}
+.closing-page:before,.closing-page:after{
+ content:"";position:absolute;pointer-events:none;z-index:-1;border:1px solid #53d4e82b;border-radius:50%;
+}
+.closing-page:before{width:560px;height:560px;left:-230px;top:-310px}
+.closing-page:after{width:460px;height:460px;right:-210px;bottom:-260px}
+.closing-content{width:100%;max-width:780px;text-align:center}
+.closing-symbol{
+ width:76px;height:76px;margin:0 auto 30px;
+ display:grid;place-items:center;border-radius:50%;
+ border:1px solid #53d4e8;background:#103957;color:#73e2ef;font-size:32px;
+ box-shadow:0 0 35px #36a2ff55,inset 0 0 20px #36a2ff22;
+}
+.closing-title{
+ color:#fff;font-size:clamp(42px,7vw,76px);
+ line-height:1.1;font-weight:1000;letter-spacing:4px;
+ margin:0;text-shadow:0 0 30px #36a2ff55;
+}
+.closing-line{
+ width:min(300px,65%);height:3px;margin:27px auto;
+ background:linear-gradient(90deg,transparent,#36a2ff,#53d4e8,#36a2ff,transparent);
+ box-shadow:0 0 18px #36a2ff77;
+}
+.closing-message{color:#a8e8f1;font-size:clamp(17px,3vw,25px);font-weight:900;letter-spacing:1.5px;line-height:1.5;margin:0}
+.closing-caption{color:#8caac5;font-size:11px;letter-spacing:3px;margin-top:42px;font-weight:850}
+#page-intro{min-height:550px}
+#page-closing{min-height:550px}
+#page-intro .cover-page{height:490px;min-height:550px}
+#page-closing .closing-page{height:490px;min-height:550px}
+
+/* HALAMAN 9: LAPORAN ANALISA */
+.report-editor{
+ display:flex;flex-wrap:wrap;gap:10px;margin-bottom:13px;
+ background:#0d2038;border:1px solid var(--line);padding:13px;border-radius:12px
+}
+.report-editor label{display:grid;gap:6px;flex:1 1 180px;color:var(--muted);font-size:11px;font-weight:900}
+.report-editor input,.report-editor select{
+ width:100%;min-width:0;background:#142d49;color:white;
+ border:1px solid #315171;border-radius:8px;padding:11px;outline:none
+}
+.report-paper{
+ background:#fff;color:#172337;border-radius:12px;
+ padding:clamp(20px,4vw,48px);min-height:700px;box-shadow:0 10px 30px #0002
+}
+.report-paper h1{color:#102b49;font-size:clamp(23px,4vw,34px);font-weight:950;margin:0 0 12px;text-align:center}
+.report-line{height:4px;background:#123b61;margin:15px 0 25px}
+.report-subtitle{text-align:center;color:#1679bd;font-size:clamp(18px,3vw,25px);font-weight:950;margin:12px 0;text-transform:uppercase}
+.report-date{text-align:center;color:#536579;font-size:14px;margin:12px 0 30px}
+.analysis-list{display:grid;gap:20px}
+.analysis-item{border-bottom:1px solid #d5dfe9;padding:0 0 17px}
+.analysis-item h3{color:#143b60;font-size:17px;margin:0 0 9px}
+.analysis-item .analysis-value{color:#152e48;font-size:clamp(17px,2.5vw,23px);font-weight:950}
+.analysis-item .analysis-detail{color:#52677c;font-size:14px;margin-top:5px;line-height:1.6}
+
+/* HALAMAN FOTO DARI GITHUB */
+.photo-paper{
+ background:#fff;color:#172337;border-radius:12px;padding:20px;min-height:0;
+ display:flex;flex-direction:column;box-shadow:0 10px 30px #0002;
+ width:100%;overflow:hidden;
+}
+.photo-title{
+ color:#102b49;text-align:left;text-transform:uppercase;
+ font-size:clamp(20px,3vw,28px);font-weight:950;
+ line-height:1.3;margin:0 0 15px;padding:0;overflow-wrap:anywhere;
+}
+.photo-paper img{
+ display:block;width:100%;height:auto;max-width:100%;
+ max-height:none;min-height:0;flex:0 0 auto;object-fit:contain;background:#fff;
+}
+.photo-empty{
+ flex:0 0 auto;min-height:260px;display:grid;place-items:center;
+ background:#f0f2f5;color:#64748b;text-align:center;padding:20px;
+}
+.photo-title-editor{
+ display:flex;gap:10px;align-items:center;margin-bottom:13px;
+ background:#0d2038;border:1px solid var(--line);padding:13px;border-radius:12px
+}
+.photo-title-editor label{display:grid;gap:6px;flex:1;color:var(--muted);font-size:11px;font-weight:900}
+.photo-title-editor input{
+ width:100%;min-width:0;background:#142d49;color:white;
+ border:1px solid #315171;border-radius:8px;padding:11px;outline:none
+}
+
+@media(max-width:900px){
+ .layout{grid-template-columns:1fr}
+ .sidebar{position:static;display:block;overflow:visible;padding:8px}
+ .side-label,.side-foot{display:none}
+ .nav-list{display:flex;flex-direction:row;gap:4px;max-height:none;overflow-x:auto;overflow-y:hidden;padding:2px 2px 8px}
+ .nav{white-space:nowrap;width:auto;flex:0 0 auto;padding:11px}
+ .nav .num{display:none}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .two{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+ .operator-ranking-page #operator-ranking .bar-row{grid-template-columns:30% minmax(0,1fr) 76px}
+}
+@media(max-width:560px){
+ .app{padding:13px 11px 25px}
+ .topbar{align-items:flex-start}
+ .brand-mark{width:50px;height:50px;flex-basis:50px}
+ .eyebrow{font-size:10px;letter-spacing:1px}
+ .brand h1{font-size:20px}
+ .brand p{font-size:11px}
+ .top-actions .btn{padding:9px;font-size:10px}
+ .page-head{align-items:flex-start;flex-direction:column}
+ .filter-wrap{width:100%;justify-content:space-between}
+ .filter-wrap select{flex:1}
+ .three{grid-template-columns:1fr}
+ .card{padding:14px}
+ .card-title h3{font-size:14px}
+ .chart-box{height:245px}
+ .bar-row{grid-template-columns:minmax(75px,105px) 1fr minmax(70px,85px);gap:7px}
+ .bar-label{font-size:11px}
+ .bar-value{font-size:10px}
+ .footer{flex-direction:column}
+ .kpi-top{font-size:11px}
+ .kpi-value{font-size:26px}
+ .kpi-note{font-size:11px}
+ .photo-paper{padding:10px}
+ .photo-paper img{min-height:0}
+ .photo-empty{min-height:220px}
+ .photo-title{font-size:20px;margin:0 0 12px}
+ .photo-title-editor{padding:10px}
+ .cover-page,.closing-page{height:390px;min-height:390px;padding:25px 18px}
+ .cover-kicker{font-size:9px;letter-spacing:2px;padding:9px 12px}
+ .cover-bottom{margin-top:38px;font-size:9px}
+ .closing-caption{font-size:9px;letter-spacing:2px}
+}
+@media print{
+ @page{size:A4 portrait;margin:10mm}
+ body{background:#fff!important;color:#111!important}
+ .app{max-width:none;padding:0}
+ .topbar,.sidebar,.top-actions,.status,.filter-wrap,.footer,.no-print{display:none!important}
+ .layout{display:block}
+ .card,.machine-defect-block{background:#fff!important;border:1px solid #ddd!important;box-shadow:none!important;break-inside:avoid;color:#111}
+ .page-head p,.kpi-top,.kpi-note,.card-title span,.legend,td,.bar-label,.bar-value{color:#333!important}
+ th{background:#e9f1f8!important;color:#111!important}
+ .kpi-value,.card-title h3,.page-head h2,.machine-defect-block h4{color:#111!important}
+ .chart-box{height:230px}
+ #printTitle{display:block!important;color:#111!important;margin-bottom:15px}
+ .table-wrap{max-height:none;overflow:visible}
+ tr{break-inside:avoid}
+ .cover-page,.closing-page{
+  min-height:260mm;height:277mm;print-color-adjust:exact;-webkit-print-color-adjust:exact;
+  break-after:page;page-break-after:always;
+ }
+ .report-paper{box-shadow:none;border-radius:0;min-height:0;height:277mm;break-inside:avoid;page-break-inside:avoid}
+ .photo-paper{box-shadow:none;border-radius:0;min-height:0;height:auto;padding:5mm;break-inside:avoid;page-break-inside:avoid}
+ .photo-paper img{width:100%;height:auto;max-height:250mm;min-height:0;object-fit:contain}
+ .photo-empty{min-height:0}
+ .photo-title{font-size:24px;margin:0 0 8mm;text-align:left}
+ .analysis-item{break-inside:avoid}
+}
+
+/* PERBAIKAN PRESENTASI FULLSCREEN DI HP */
+@media(max-width:900px){
+ html,body{
+  width:100%;
+  max-width:100%;
+  overflow-x:hidden;
+ }
+
+ .app{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+ }
+
+ .layout,
+ .content,
+ .page{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+ }
+
+ .page{
+  overflow-x:hidden;
+ }
+
+ .cover-page,
+ .closing-page{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+ }
+
+ .cover-content,
+ .closing-content{
+  min-width:0;
+  max-width:100%;
+  overflow-wrap:anywhere;
+ }
+
+ .cover-title,
+ .closing-title{
+  overflow-wrap:anywhere;
+ }
+
+ .photo-paper,
+ .report-paper,
+ .card{
+  max-width:100%;
+  min-width:0;
+ }
+
+ .table-wrap{
+  max-width:100%;
+  overflow-x:auto;
+ }
+}
+/* FIX LEBAR LAYAR HP SAAT PRESENTASI */
+@media(max-width:900px){
+
+ html,body{
+  width:100%;
+  max-width:100%;
+  overflow-x:clip;
+ }
+
+ .app{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  overflow-x:clip;
+ }
+
+ .topbar{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  flex-wrap:wrap;
+ }
+
+ .brand{
+  min-width:0;
+  max-width:100%;
+  flex:1 1 100%;
+ }
+
+ .brand > div{
+  min-width:0;
+ }
+
+ .top-actions{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  justify-content:flex-start;
+  flex-wrap:wrap;
+ }
+
+ .layout{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  width:100%;
+  max-width:100%;
+  min-width:0;
+ }
+
+ .sidebar,.content,.page{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+ }
+
+ .cover-page,.closing-page{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+ }
+
+ .cover-content,.closing-content{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+ }
+}
+
+/* =========================================================
+   PREMIUM ENTERPRISE REDESIGN
+========================================================= */
+:root{
+ --bg:#06111f;
+ --panel:#0b1b2d;
+ --panel2:#102640;
+ --line:rgba(133,177,216,.20);
+ --blue:#42a5ff;
+ --cyan:#61d9e8;
+ --text:#f2f7ff;
+ --muted:#9db2ca;
+ --green:#42d6a0;
+ --yellow:#ffd166;
+ --red:#ff7188;
+ --radius:20px;
+}
+html{background:var(--bg)}
+body{
+ background:
+  radial-gradient(ellipse at 12% -8%,rgba(35,116,177,.23),transparent 34%),
+  radial-gradient(ellipse at 92% 8%,rgba(35,190,205,.12),transparent 28%),
+  linear-gradient(145deg,#071426 0%,#06111f 52%,#08182a 100%);
+ color:var(--text);
+ letter-spacing:.01em;
+}
+.app{max-width:1600px;padding:24px clamp(14px,2.4vw,36px) 40px}
+.topbar{
+ padding:17px 20px;
+ border:1px solid rgba(130,180,220,.18);
+ border-radius:22px;
+ background:linear-gradient(120deg,rgba(17,43,69,.92),rgba(9,26,44,.88));
+ box-shadow:0 14px 40px rgba(0,0,0,.20),inset 0 1px 0 rgba(255,255,255,.045);
+ backdrop-filter:blur(14px);
+}
+.brand{gap:16px}
+.brand-mark{width:58px;height:58px;flex-basis:58px}
+.brand-mark img{filter:drop-shadow(0 4px 12px rgba(0,0,0,.25))}
+.eyebrow{font-size:10px;letter-spacing:2.1px;color:#79ddec}
+.brand h1{font-size:clamp(21px,2.7vw,30px);letter-spacing:.035em}
+.brand p{font-size:12px;color:#9eb5ce}
+.top-actions{gap:9px}
+.btn{
+ border:1px solid rgba(141,187,224,.24);
+ border-radius:12px;
+ background:linear-gradient(180deg,#173653,#102740);
+ color:#eaf5ff;
+ padding:11px 15px;
+ box-shadow:0 5px 14px rgba(0,0,0,.13);
+ transition:transform .18s ease,border-color .18s ease,filter .18s ease;
+}
+.btn:hover{transform:translateY(-1px);border-color:rgba(97,217,232,.6);filter:brightness(1.12)}
+.btn.primary{
+ background:linear-gradient(120deg,#39a5ff,#54d6df);
+ color:#06182a;
+ font-weight:950;
+ box-shadow:0 7px 20px rgba(54,162,255,.2);
+}
+.status{
+ margin:0 0 17px;padding:9px 12px;
+ color:#a9bfd5;font-size:11px;
+ border:1px solid rgba(133,177,216,.12);border-radius:12px;background:rgba(8,24,41,.48);
+}
+.dot{width:8px;height:8px}
+.layout{grid-template-columns:248px minmax(0,1fr);gap:20px}
+.sidebar{
+ background:linear-gradient(180deg,rgba(12,31,51,.96),rgba(8,23,39,.96));
+ border:1px solid rgba(133,177,216,.19);
+ border-radius:20px;padding:12px;
+ box-shadow:0 14px 35px rgba(0,0,0,.18);
+}
+.side-label{color:#7fa0bd;font-size:10px;letter-spacing:1.9px;padding:12px}
+.nav-list{max-height:415px;scrollbar-color:#315d80 #0a1b30}
+.nav{
+ color:#b8cbe0;
+ border:1px solid transparent;
+ border-radius:12px;
+ padding:11px 11px;
+ font-size:11px;
+ letter-spacing:.025em;
+ transition:background .18s ease,border-color .18s ease,transform .18s ease;
+}
+.nav:hover{background:rgba(48,105,151,.16);border-color:rgba(102,170,218,.18);transform:translateX(2px)}
+.nav.active{
+ background:linear-gradient(105deg,rgba(33,126,190,.30),rgba(25,67,103,.38));
+ border-color:rgba(77,180,224,.35);
+ color:#fff;
+ box-shadow:inset 3px 0 0 #56d5e5,0 5px 14px rgba(0,0,0,.12);
+}
+.nav.active .num{color:#76e0ed}
+.side-foot{border-color:rgba(133,177,216,.16);color:#7f9bb6}
+.page-head{margin:5px 0 20px;align-items:center}
+.page-head h2{font-size:clamp(23px,3vw,31px);letter-spacing:-.035em}
+.page-head p{font-size:12px;color:#9eb4ca}
+.filter-wrap{
+ background:rgba(12,32,53,.9);
+ border:1px solid rgba(133,177,216,.23);
+ border-radius:13px;padding:8px 10px;
+ box-shadow:0 6px 18px rgba(0,0,0,.12);
+}
+.filter-wrap label{font-size:10px;letter-spacing:.09em;color:#91abc4}
+.filter-wrap select{
+ background:#112b45;border:1px solid #345875;border-radius:9px;
+ padding:9px 12px;color:#f2f8ff;
+}
+.grid{gap:15px}
+.kpis{margin-bottom:16px}
+.card{
+ position:relative;
+ background:linear-gradient(145deg,rgba(17,43,68,.97),rgba(9,25,42,.98));
+ border:1px solid rgba(133,177,216,.19);
+ border-radius:19px;
+ padding:19px;
+ box-shadow:0 12px 30px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.035);
+ transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.card:hover{
+ border-color:rgba(89,180,220,.32);
+ box-shadow:0 15px 34px rgba(0,0,0,.21),inset 0 1px 0 rgba(255,255,255,.04);
+}
+.kpi-top{font-size:11px;letter-spacing:.045em;color:#a9bfd5}
+.kpi-icon{
+ width:34px;height:34px;border-radius:11px;
+ background:linear-gradient(145deg,rgba(43,130,183,.28),rgba(33,81,120,.38));
+ border:1px solid rgba(91,183,220,.19);
+ color:#73deeb;
+}
+.kpi-value{
+ font-size:clamp(27px,3vw,38px);
+ letter-spacing:-1.5px;
+ margin:14px 0 5px;
+ background:linear-gradient(100deg,#fff,#b8eaff);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.kpi-note{font-size:11px;color:#8fa9c2}
+.kpi-note strong{color:#6edce8}
+.card-title{margin-bottom:17px}
+.card-title h3{font-size:14px;letter-spacing:.005em}
+.card-title span{font-size:10px;color:#8fa9c2}
+.chart-box{height:285px}
+.legend{font-size:10px;color:#b8cbe0;gap:13px}
+.table-wrap{border:1px solid rgba(133,177,216,.19);border-radius:13px}
+table{font-size:11px}
+th{
+ background:#173b5b;
+ color:#e6f4ff;
+ padding:13px 12px;
+ letter-spacing:.035em;
+ font-size:10px;
+}
+td{padding:12px;border-top:1px solid rgba(133,177,216,.12);color:#d9e8f6}
+tbody tr:nth-child(even) td{background:rgba(255,255,255,.018)}
+tr:hover td{background:rgba(51,135,190,.13)}
+.pill{
+ background:rgba(46,137,190,.20);
+ border:1px solid rgba(93,187,226,.20);
+ color:#91e4f0;padding:5px 10px;
+}
+.bar-list{gap:15px}
+.bar-row{gap:11px}
+.bar-label{font-size:11px;color:#dceafa}
+.bar-track{height:10px;background:#1a3854;border:1px solid rgba(141,187,224,.08)}
+.bar-fill{
+ background:linear-gradient(90deg,#278be0 0%,#43c4df 75%,#76e0e5 100%);
+ box-shadow:0 0 12px rgba(54,162,255,.22);
+}
+.bar-value{font-size:11px}
+.bar-value small{font-size:10px;color:#82d9e6}
+.notice{
+ border:1px solid rgba(247,198,91,.32);
+ background:rgba(89,65,22,.28);
+ color:#f5d991;
+ border-radius:13px;
+}
+.machine-defect-block{
+ background:linear-gradient(145deg,#102a44,#0b1d31);
+ border-color:rgba(133,177,216,.2);
+ border-radius:15px;
+}
+.machine-defect-block h4{color:#76dce9}
+.footer{color:#7894af;font-size:10px}
+.empty{color:#91a9c2}
+
+.cover-page,.closing-page{
+ border:1px solid rgba(102,197,226,.35);
+ border-radius:24px;
+ box-shadow:0 24px 65px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.08);
+}
+.cover-page{
+ background:
+  radial-gradient(ellipse at 50% 42%,rgba(30,103,145,.82) 0%,rgba(15,48,76,.94) 42%,#061426 100%);
+}
+.closing-page{
+ background:
+  radial-gradient(ellipse at 50% 50%,rgba(28,91,128,.8) 0%,rgba(13,39,65,.96) 48%,#061222 100%);
+}
+.cover-kicker{
+ background:rgba(6,27,46,.48);
+ border-color:rgba(103,220,235,.4);
+ box-shadow:0 7px 22px rgba(0,0,0,.12);
+}
+.cover-title,.closing-title{text-shadow:0 8px 35px rgba(54,162,255,.32)}
+.cover-subtitle{color:#a6eaf1}
+.cover-meeting{color:#e7f8ff}
+.cover-bottom{color:#8daec8}
+.closing-symbol{
+ background:linear-gradient(145deg,#174a69,#0d2b46);
+ border-color:rgba(105,221,234,.65);
+}
+.closing-caption{color:#9ab5cd}
+
+.qm-cover{
+ background:
+  radial-gradient(ellipse at 78% 22%,rgba(255,174,74,.22),transparent 34%),
+  radial-gradient(ellipse at 16% 82%,rgba(24,205,190,.20),transparent 38%),
+  linear-gradient(128deg,#07182b 0%,#103b55 48%,#09243b 100%);
+ border-color:rgba(255,183,91,.58);
+}
+.qm-cover:before{
+ width:72%;height:145%;right:-19%;top:-26%;
+ border:0;border-radius:0;transform:rotate(28deg);
+ background:linear-gradient(90deg,transparent 0 32%,rgba(30,203,190,.13) 32% 34%,rgba(255,183,91,.17) 34% 47%,transparent 47% 100%);
+}
+.qm-cover:after{
+ width:330px;height:330px;left:-115px;bottom:-145px;
+ border:2px solid rgba(255,190,104,.42);border-radius:28px;
+ transform:rotate(45deg);
+ box-shadow:0 0 0 22px rgba(255,190,104,.045),0 0 0 46px rgba(36,211,192,.045);
+}
+.qm-cover .cover-grid{
+ opacity:.19;
+ background-image:linear-gradient(135deg,transparent 0 47%,rgba(255,190,104,.8) 48%,transparent 49%),linear-gradient(rgba(90,224,211,.55) 1px,transparent 1px),linear-gradient(90deg,rgba(90,224,211,.55) 1px,transparent 1px);
+ background-size:100% 100%,34px 34px,34px 34px;
+ mask-image:linear-gradient(125deg,transparent 4%,black 52%,transparent 96%);
+}
+.qm-cover .cover-kicker{
+ color:#ffd49b;border-color:rgba(255,190,104,.7);
+ background:rgba(6,27,46,.62);
+}
+.qm-cover .cover-kicker:before,.qm-cover .cover-kicker:after{background:#ffbd70}
+.qm-cover .cover-title{text-shadow:0 8px 34px rgba(25,221,199,.28)}
+.qm-cover .cover-line{background:linear-gradient(90deg,transparent,#ffbd70,#28d3c0,transparent)}
+.qm-cover .cover-meeting{color:#ffe2bd}
+.qm-cover .cover-bottom{color:#8fe4d9}
+
+.report-editor,.photo-title-editor{
+ background:linear-gradient(145deg,#102a44,#0b1d31);
+ border:1px solid rgba(133,177,216,.2);
+ border-radius:14px;
+}
+.report-editor label,.photo-title-editor label{color:#a9bfd5}
+.report-editor input,.report-editor select,.photo-title-editor input{
+ background:#0b2036;
+ border:1px solid #345875;
+ border-radius:10px;
+ color:#f3f8ff;
+}
+.report-paper,.photo-paper{
+ border-radius:15px;
+ box-shadow:0 15px 35px rgba(0,0,0,.2);
+}
+.photo-paper{padding:clamp(14px,2vw,24px)}
+.photo-title{letter-spacing:-.025em}
+#page-intro .cover-page,#page-closing .closing-page{border-radius:24px}
+
+button:focus-visible,select:focus-visible,input:focus-visible{
+ outline:2px solid #65dce8;outline-offset:3px;
+}
+*{scrollbar-width:thin;scrollbar-color:#315b7d transparent}
+*::-webkit-scrollbar{width:7px;height:7px}
+*::-webkit-scrollbar-thumb{background:#315b7d;border-radius:10px}
+*::-webkit-scrollbar-track{background:transparent}
+
+@media(max-width:900px){
+ .app{padding:15px 13px 28px}
+ .topbar{padding:14px;border-radius:18px}
+ .layout{gap:13px}
+ .sidebar{border-radius:16px}
+ .nav-list{max-height:none}
+ .nav{border-radius:10px}
+ .page-head{margin-bottom:15px}
+ .card{border-radius:16px}
+ .chart-box{height:260px}
+}
+@media(max-width:560px){
+ .app{padding:10px 9px 22px}
+ .topbar{gap:12px}
+ .brand{gap:11px}
+ .brand-mark{width:46px;height:46px;flex-basis:46px}
+ .brand h1{font-size:19px}
+ .top-actions{gap:6px}
+ .top-actions .btn{padding:9px 10px;border-radius:10px}
+ .nav{padding:10px 11px;font-size:10px}
+ .status-marquee-text{font-size:10px}
+ .page-head h2{font-size:23px}
+ .filter-wrap{border-radius:11px}
+ .kpis{gap:9px}
+ .card{padding:13px}
+ .kpi-value{font-size:25px}
+ .chart-box{height:235px}
+ .cover-page,.closing-page{border-radius:18px}
+ .report-paper{padding:18px}
+ .photo-paper{padding:10px}
+}
+@media print{
+ body{background:#fff!important}
+ .topbar,.sidebar,.status,.top-actions,.no-print{display:none!important}
+ .card{box-shadow:none!important}
+ .cover-page,.closing-page{box-shadow:none!important}
+}
+
+/* HALAMAN MACHINE ANALYSIS: PROPORSI KOTAK DAN RANKING */
+#page-machine .grid.two{
+ grid-template-columns:minmax(0,42fr) minmax(0,58fr);
+ align-items:stretch;
+}
+#page-machine .grid.two > .card{min-width:0;}
+#page-machine #chart-machine{max-width:100%;}
+#page-machine #machine-ranking .bar-row{
+ grid-template-columns:minmax(58px,20%) minmax(0,1fr) minmax(58px,68px);
+ gap:6px;
+}
+#page-machine #machine-ranking .bar-track{
+ width:100%;min-width:0;
+}
+@media(max-width:900px){
+ #page-machine .grid.two{grid-template-columns:1fr;}
+ #page-machine #machine-ranking .bar-row{
+  grid-template-columns:minmax(75px,24%) minmax(0,1fr) minmax(62px,76px);
+ }
+}
+
+.handling-toggle-title{
+ display:inline-flex;align-items:center;gap:9px;padding:0;margin:0;border:0;
+ background:transparent;color:inherit;cursor:pointer;text-align:left;
+}
+.handling-toggle-title h2{margin:0!important}
+.handling-toggle-icon{font-size:20px;line-height:1;color:#65d9e8;transition:transform .2s ease}
+.handling-toggle-title[aria-expanded="false"] .handling-toggle-icon{transform:rotate(-90deg)}
+.handling-toggle-title:focus-visible{outline:2px solid #65d9e8;outline-offset:5px;border-radius:5px}
+
+/* HALAMAN 04 - GRAFIK GABUNGAN 3 DEFECT TERBESAR */
+#page-trend .trend-chart-card{
+ min-height:0;
+ height:450px;
+ padding:16px 20px;
+ box-sizing:border-box;
+}
+
+#page-trend .trend-chart-box{
+ height:290px;
+ width:100%;
+ position:relative;
+}
+
+#page-trend .trend-legend{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px 18px;
+ margin-top:8px;
+ padding:8px 12px;
+ border:1px solid rgba(133,177,216,.18);
+ border-radius:12px;
+ background:rgba(5,17,31,.45);
+}
+
+#page-trend .trend-legend-item{
+ display:flex;
+ align-items:center;
+ gap:8px;
+ color:#edf5ff;
+ font-size:11px;
+ font-weight:900;
+}
+
+#page-trend .trend-legend-line{
+ width:25px;
+ height:4px;
+ border-radius:5px;
+ box-shadow:0 0 9px currentColor;
+}
+
+@media(max-width:560px){
+ #page-trend .trend-chart-card{
+  height:400px;
+  padding:12px;
+ }
+ #page-trend .trend-chart-box{
+  height:235px;
+ }
+}
+
+@media print{
+ #page-trend .trend-chart-card{
+  height:340px;
+ }
+ #page-trend .trend-chart-box{
+  height:235px;
+ }
+}
+
+@media screen and (min-width:901px){
+ html:fullscreen #page-trend .trend-chart-card{
+  height:600px !important;
+  min-height:600px !important;
+ }
+ html:fullscreen #page-trend .trend-chart-box{
+  height:420px !important;
+ }
+}
+
+/* FIX TOMBOL PRESENTASI HP PORTRAIT */
+@media (max-width:560px) and (orientation:portrait){
+ .topbar{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  width:100%;
+ }
+ .brand{
+  width:100%;
+  flex:0 0 auto;
+ }
+ .top-actions{
+  display:grid;
+  grid-template-columns:1fr;
+  width:100%;
+  gap:8px;
+ }
+ .top-actions .btn{
+  width:100%;
+  min-width:0;
+  text-align:center;
+  padding:12px;
+  font-size:12px;
+ }
+}
+
+/* =========================================================
+   MODE PRESENTASI (FULLSCREEN):
+   SEMBUNYIKAN MENU SAMPING KIRI + ZOOM HALAMAN PRESENTASI
+========================================================= */
+html.presentation-active .topbar{
+ display:none !important;
+}
+html.presentation-active #qrHiddenMenuPanel{
+ display:none !important;
+}
+html.presentation-active .sidebar{
+ display:none !important;
+}
+html.presentation-active .layout{
+ grid-template-columns:minmax(0,1fr) !important;
+ display:grid !important;
+ width:100% !important;
+}
+html.presentation-active .sidebar.pres-sidebar-peek{
+ display:block !important;
+ position:fixed !important;
  left:14px !important;
  top:14px !important;
  z-index:1200 !important;
