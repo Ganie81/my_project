@@ -397,13 +397,11 @@ tr:hover td{background:#122b49}
   max-width:100%;
   overflow-x:hidden;
  }
-
  .app{
   width:100%;
   max-width:100%;
   min-width:0;
  }
-
  .layout,
  .content,
  .page{
@@ -411,37 +409,31 @@ tr:hover td{background:#122b49}
   max-width:100%;
   min-width:0;
  }
-
  .page{
   overflow-x:hidden;
  }
-
  .cover-page,
  .closing-page{
   width:100%;
   max-width:100%;
   min-width:0;
  }
-
  .cover-content,
  .closing-content{
   min-width:0;
   max-width:100%;
   overflow-wrap:anywhere;
  }
-
  .cover-title,
  .closing-title{
   overflow-wrap:anywhere;
  }
-
  .photo-paper,
  .report-paper,
  .card{
   max-width:100%;
   min-width:0;
  }
-
  .table-wrap{
   max-width:100%;
   overflow-x:auto;
@@ -449,37 +441,31 @@ tr:hover td{background:#122b49}
 }
 /* FIX LEBAR LAYAR HP SAAT PRESENTASI */
 @media(max-width:900px){
-
  html,body{
   width:100%;
   max-width:100%;
   overflow-x:clip;
  }
-
  .app{
   width:100%;
   max-width:100%;
   min-width:0;
   overflow-x:clip;
  }
-
  .topbar{
   width:100%;
   max-width:100%;
   min-width:0;
   flex-wrap:wrap;
  }
-
  .brand{
   min-width:0;
   max-width:100%;
   flex:1 1 100%;
  }
-
  .brand > div{
   min-width:0;
  }
-
  .top-actions{
   width:100%;
   max-width:100%;
@@ -487,7 +473,6 @@ tr:hover td{background:#122b49}
   justify-content:flex-start;
   flex-wrap:wrap;
  }
-
  .layout{
   display:grid;
   grid-template-columns:minmax(0,1fr);
@@ -495,19 +480,16 @@ tr:hover td{background:#122b49}
   max-width:100%;
   min-width:0;
  }
-
  .sidebar,.content,.page{
   width:100%;
   max-width:100%;
   min-width:0;
  }
-
  .cover-page,.closing-page{
   width:100%;
   max-width:100%;
   min-width:0;
  }
-
  .cover-content,.closing-content{
   width:100%;
   max-width:100%;
@@ -863,13 +845,11 @@ button:focus-visible,select:focus-visible,input:focus-visible{
  padding:16px 20px;
  box-sizing:border-box;
 }
-
 #page-trend .trend-chart-box{
  height:290px;
  width:100%;
  position:relative;
 }
-
 #page-trend .trend-legend{
  display:flex;
  flex-wrap:wrap;
@@ -880,7 +860,6 @@ button:focus-visible,select:focus-visible,input:focus-visible{
  border-radius:12px;
  background:rgba(5,17,31,.45);
 }
-
 #page-trend .trend-legend-item{
  display:flex;
  align-items:center;
@@ -889,14 +868,12 @@ button:focus-visible,select:focus-visible,input:focus-visible{
  font-size:11px;
  font-weight:900;
 }
-
 #page-trend .trend-legend-line{
  width:25px;
  height:4px;
  border-radius:5px;
  box-shadow:0 0 9px currentColor;
 }
-
 @media(max-width:560px){
  #page-trend .trend-chart-card{
   height:400px;
@@ -906,7 +883,6 @@ button:focus-visible,select:focus-visible,input:focus-visible{
   height:235px;
  }
 }
-
 @media print{
  #page-trend .trend-chart-card{
   height:340px;
@@ -915,7 +891,6 @@ button:focus-visible,select:focus-visible,input:focus-visible{
   height:235px;
  }
 }
-
 @media screen and (min-width:901px){
  html:fullscreen #page-trend .trend-chart-card{
   height:600px !important;
@@ -925,6 +900,67 @@ button:focus-visible,select:focus-visible,input:focus-visible{
   height:420px !important;
  }
 }
+
+/* POP-UP DETAIL TITIK KOORDINAT DEFECT TREND */
+#page-trend .trend-chart-box canvas{
+ cursor:pointer;
+}
+.trend-popup-overlay{
+ position:fixed;inset:0;z-index:2000;
+ background:rgba(4,12,24,.72);
+ backdrop-filter:blur(6px);
+ display:flex;align-items:center;justify-content:center;
+ padding:16px;
+}
+.trend-popup-card{
+ width:min(520px,100%);
+ max-height:90vh;overflow-y:auto;
+ background:linear-gradient(145deg,#102641,#09192a);
+ border:1px solid rgba(97,217,232,.45);
+ border-radius:18px;
+ padding:18px 20px;
+ box-shadow:0 24px 60px rgba(0,0,0,.55);
+ color:var(--text);
+}
+.trend-popup-head{
+ display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+ border-bottom:1px solid rgba(133,177,216,.2);
+ padding-bottom:12px;margin-bottom:14px;
+}
+.trend-popup-title{
+ margin:0;font-size:15px;font-weight:950;color:#fff;
+}
+.trend-popup-sub{
+ margin:4px 0 0;font-size:11px;color:var(--cyan);font-weight:800;
+}
+.trend-popup-close{
+ border:1px solid rgba(133,177,216,.3);
+ background:#122b49;color:#fff;border-radius:10px;
+ width:32px;height:32px;font-size:14px;font-weight:900;
+ flex:0 0 32px;display:grid;place-items:center;
+}
+.trend-popup-close:hover{
+ border-color:#ff7188;background:#3a1d28;
+}
+.trend-popup-list{display:grid;gap:10px}
+.trend-popup-item{
+ background:rgba(18,45,73,.65);
+ border:1px solid rgba(133,177,216,.22);
+ border-radius:13px;padding:12px 14px;
+}
+.trend-popup-rank{
+ display:inline-block;margin-bottom:7px;
+ padding:3px 9px;border-radius:20px;
+ background:linear-gradient(120deg,#39a5ff,#54d6df);
+ color:#041426;font-size:11px;font-weight:950;
+}
+.trend-popup-row{
+ display:grid;grid-template-columns:110px 1fr;gap:6px;
+ font-size:12px;padding:2px 0;
+}
+.trend-popup-row span:first-child{color:var(--muted);font-weight:800}
+.trend-popup-row span:last-child{color:#f2f7ff;font-weight:850;word-break:break-word}
+.trend-popup-qty span:last-child{color:var(--yellow);font-size:13px}
 
 /* FIX TOMBOL PRESENTASI HP PORTRAIT */
 @media (max-width:560px) and (orientation:portrait){
@@ -1545,7 +1581,7 @@ html.presentation-active .photo-paper{
  <div class="page-head">
   <div>
    <h2>Defect Trend</h2>
-   <p>Perbandingan tren harian 3 jenis defect terbesar.</p>
+   <p>Perbandingan tren harian 3 jenis defect terbesar. Klik titik koordinat untuk melihat detail.</p>
   </div>
   <div class="filter-wrap">
    <label>PERIODE</label>
@@ -1912,6 +1948,20 @@ html.presentation-active .photo-paper{
  <button type="button" class="pres-zoom-btn pres-exit-btn" id="presExitBtn" title="Keluar dari Mode Presentasi">✕ KELUAR</button>
 </div>
 
+<!-- POP-UP DETAIL TITIK KOORDINAT DEFECT TREND -->
+<div id="trendPointPopup" class="trend-popup-overlay hidden no-print" role="dialog" aria-modal="true" aria-labelledby="trendPopupTitle">
+ <div class="trend-popup-card">
+  <div class="trend-popup-head">
+   <div>
+    <h3 class="trend-popup-title" id="trendPopupTitle">Detail Titik Defect</h3>
+    <div class="trend-popup-sub" id="trendPopupSub"></div>
+   </div>
+   <button type="button" class="trend-popup-close" id="trendPopupCloseBtn" title="Tutup">✕</button>
+  </div>
+  <div class="trend-popup-list" id="trendPopupList"></div>
+ </div>
+</div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
 'use strict';
@@ -2081,6 +2131,8 @@ function mapSupabaseQualityRows(rows){
    produk:r.kode_prod??'',
    defect:r.jenis_defect??'',
    mesin:r.mesin??'',
+   motif:r.motif??'',
+   blok_plus_isian:r.blok_plus_isian??'',
    jumlah:Number(r.jumlah_pcs)||0,
    grup:r.grup??'',
    operator:r.operator??''
@@ -2243,6 +2295,65 @@ function drawDonut(id,items,legendId){
  }
 }
 
+let trendPointsCache=[];
+
+function formatTrendDateId(isoDate){
+ if(!isoDate)return '-';
+ const [y,m,d]=isoDate.split('-').map(Number);
+ return new Date(y,m-1,d).toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'});
+}
+
+function openTrendPointPopup(point){
+ const popup=document.getElementById('trendPointPopup');
+ const title=document.getElementById('trendPopupTitle');
+ const sub=document.getElementById('trendPopupSub');
+ const list=document.getElementById('trendPopupList');
+ if(!popup||!list)return;
+
+ const matched=filtered().filter(r=>
+  r.tanggal===point.date &&
+  String(r.defect??'').trim()===point.defect
+ );
+
+ // Gabungkan berdasarkan kesamaan Kode Produk + Mesin + Motif + Blok + Isian (abaikan roll_id)
+ const grouped={};
+ matched.forEach(r=>{
+  const produk=safe(r.produk);
+  const mesin=safe(r.mesin);
+  const motif=safe(r.motif);
+  const blok=safe(r.blok_plus_isian);
+  const key=[produk,mesin,motif,blok].join('||');
+  if(!grouped[key]){
+   grouped[key]={produk,mesin,motif,blok,qty:0};
+  }
+  grouped[key].qty+=(Number(r.jumlah)||0);
+ });
+
+ const top3Groups=Object.values(grouped)
+  .sort((a,b)=>b.qty-a.qty)
+  .slice(0,3);
+
+ title.textContent=point.defect;
+ sub.textContent=`Tanggal: ${formatTrendDateId(point.date)} · Total: ${fmt(point.value)} PCS`;
+
+ if(!top3Groups.length){
+  list.innerHTML='<div class="empty">Tidak ada detail data pada titik ini.</div>';
+ }else{
+  list.innerHTML=top3Groups.map((g,idx)=>`
+   <div class="trend-popup-item">
+    <div class="trend-popup-rank">${idx+1}</div>
+    <div class="trend-popup-row"><span>Kode produk</span><span>${escapeHtml(g.produk)}</span></div>
+    <div class="trend-popup-row"><span>Mesin</span><span>${escapeHtml(g.mesin)}</span></div>
+    <div class="trend-popup-row"><span>Motif</span><span>${escapeHtml(g.motif)}</span></div>
+    <div class="trend-popup-row"><span>Blok + isian</span><span>${escapeHtml(g.blok)}</span></div>
+    <div class="trend-popup-row trend-popup-qty"><span>Jumlah Qty</span><span>${fmt(g.qty)} PCS</span></div>
+   </div>
+  `).join('');
+ }
+
+ popup.classList.remove('hidden');
+}
+
 function drawTop3Trend(rows){
  const canvas=document.getElementById('chart-trend');
  const legend=document.getElementById('trend-legend');
@@ -2261,6 +2372,7 @@ function drawTop3Trend(rows){
  const ctx=canvas.getContext('2d');
  ctx.setTransform(dpr,0,0,dpr,0,0);
  ctx.clearRect(0,0,w,h);
+ trendPointsCache=[];
 
  const colors=['#39FF14','#FF2BD6','#00E5FF'];
  const top3=groupSum(rows,'defect').slice(0,3);
@@ -2336,6 +2448,7 @@ function drawTop3Trend(rows){
   ctx.restore();
 
   points.forEach((p)=>{
+   trendPointsCache.push({x:p.x,y:p.y,value:p.value,date:p.date,defect:name});
    ctx.beginPath();ctx.arc(p.x,p.y,4,0,Math.PI*2);
    ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=10;ctx.fill();
    ctx.shadowBlur=0;ctx.strokeStyle='#ffffff';ctx.lineWidth=1;ctx.stroke();
@@ -2966,6 +3079,35 @@ document.querySelectorAll('[data-filter]').forEach(el=>{
 document.getElementById('handling-defect-select').addEventListener('change',renderHandling);
 document.getElementById('handling-title-input').addEventListener('input',renderHandling);
 
+document.getElementById('chart-trend').addEventListener('click',e=>{
+ if(!trendPointsCache.length)return;
+ const rect=e.currentTarget.getBoundingClientRect();
+ const clickX=e.clientX-rect.left;
+ const clickY=e.clientY-rect.top;
+ let nearest=null;
+ let minDist=18;
+ trendPointsCache.forEach(p=>{
+  const d=Math.hypot(p.x-clickX,p.y-clickY);
+  if(d<=minDist){
+   minDist=d;
+   nearest=p;
+  }
+ });
+ if(nearest){
+  e.stopPropagation();
+  openTrendPointPopup(nearest);
+ }
+});
+
+document.getElementById('trendPopupCloseBtn').addEventListener('click',()=>{
+ document.getElementById('trendPointPopup').classList.add('hidden');
+});
+document.getElementById('trendPointPopup').addEventListener('click',e=>{
+ if(e.target.id==='trendPointPopup'){
+  e.currentTarget.classList.add('hidden');
+ }
+});
+
 async function exportCurrentPageJPG(){
  const button=document.getElementById('exportBtn');
  const page=document.getElementById('page-'+activePage);
@@ -3061,6 +3203,14 @@ window.addEventListener('keydown',e=>{
  const isTyping=(tag==='INPUT'||tag==='TEXTAREA'||(e.target&&e.target.isContentEditable));
  if(isTyping)return;
 
+ if(e.key==='Escape'){
+  const popup=document.getElementById('trendPointPopup');
+  if(popup&&!popup.classList.contains('hidden')){
+   popup.classList.add('hidden');
+   return;
+  }
+ }
+
  if(document.documentElement.classList.contains('presentation-active')){
   if(e.key==='='||e.key==='+'){e.preventDefault();applyPresentationZoom(presZoom+PRES_ZOOM_STEP);return;}
   if(e.key==='-'||e.key==='_'){e.preventDefault();applyPresentationZoom(presZoom-PRES_ZOOM_STEP);return;}
@@ -3096,7 +3246,7 @@ window.addEventListener('keydown',e=>{
 document.getElementById('presentationContent').addEventListener('click',e=>{
  if(!document.documentElement.classList.contains('presentation-active'))return;
 
- if(e.target.closest('button,a,input,select,textarea,label,[role="button"],.pres-zoom-bar'))return;
+ if(e.target.closest('button,a,input,select,textarea,label,[role="button"],.pres-zoom-bar,.trend-popup-overlay'))return;
 
  const order=getVisiblePresentationOrder();
  if(!order.length)return;
