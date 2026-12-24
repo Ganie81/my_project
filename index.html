@@ -1039,8 +1039,8 @@ html:fullscreen .topbar{
 
 .pres-zoom-bar{
  position:fixed;
- left:max(14px,env(safe-area-inset-left));
- top:max(14px,env(safe-area-inset-top));
+ left:max(8px,env(safe-area-inset-left));
+ top:max(8px,env(safe-area-inset-top));
  right:auto;
  bottom:auto;
  z-index:1250;
@@ -1048,16 +1048,52 @@ html:fullscreen .topbar{
  align-items:center;
  flex-wrap:wrap;
  gap:6px;
- max-width:calc(100vw - 28px);
- padding:7px 10px;
+ max-width:calc(100vw - 16px);
+ padding:6px 8px;
  border-radius:16px;
- background:rgba(8,23,41,.92);
- border:1px solid rgba(97,217,232,.42);
- box-shadow:0 12px 30px rgba(0,0,0,.45);
+ background:rgba(8,23,41,.94);
+ border:1px solid rgba(97,217,232,.45);
+ box-shadow:0 12px 30px rgba(0,0,0,.48);
  backdrop-filter:blur(10px);
+ transition:opacity .22s ease, transform .22s ease, padding .22s ease, border-radius .22s ease, background .22s ease;
 }
 html.presentation-active .pres-zoom-bar{
  display:flex;
+}
+.pres-zoom-bar.collapsed{
+ padding:4px;
+ gap:0;
+ border-radius:999px;
+ opacity:.38;
+ transform:translate(-6px,-6px);
+ background:rgba(8,23,41,.68);
+ border-color:rgba(97,217,232,.35);
+ box-shadow:0 6px 16px rgba(0,0,0,.32);
+}
+.pres-zoom-bar.collapsed:hover{
+ opacity:.88;
+ transform:translate(0,0);
+}
+.pres-zoom-bar.collapsed .pres-zoom-btn:not(#presDockToggleBtn),
+.pres-zoom-bar.collapsed .pres-zoom-label{
+ display:none !important;
+}
+#presDockToggleBtn{
+ min-width:30px;
+ height:30px;
+ padding:0 8px;
+ border-radius:999px;
+ background:rgba(18,43,73,.92);
+ border:1px solid rgba(97,217,232,.5);
+ color:#79ddec;
+ font-size:13px;
+ font-weight:950;
+}
+.pres-zoom-bar.collapsed #presDockToggleBtn{
+ min-width:28px;
+ height:28px;
+ padding:0;
+ font-size:12px;
 }
 .pres-zoom-btn{
  border:1px solid rgba(141,187,224,.28);
@@ -1938,8 +1974,9 @@ html.presentation-active .photo-paper{
 </div>
 </div>
 
-<!-- KONTROL ZOOM, MENU & KELUAR SAAT MODE PRESENTASI (KIRI SUDUT ATAS) -->
-<div class="pres-zoom-bar no-print" id="presZoomBar" aria-label="Kontrol Presentasi">
+<!-- KONTROL ZOOM, MENU & KELUAR SAAT MODE PRESENTASI (KIRI SUDUT ATAS - MENGAMBANG & AUTO TENGGELAM) -->
+<div class="pres-zoom-bar collapsed no-print" id="presZoomBar" aria-label="Kontrol Presentasi">
+ <button type="button" class="pres-zoom-btn" id="presDockToggleBtn" title="Tampilkan/Sembunyikan Kontrol Presentasi" aria-expanded="false">☰</button>
  <button type="button" class="pres-zoom-btn" id="presMenuPeekBtn" title="Buka/Tutup Menu">☰ Menu</button>
  <button type="button" class="pres-zoom-btn" id="presZoomOutBtn" title="Perkecil (Zoom Out)">−</button>
  <span class="pres-zoom-label" id="presZoomLabel">100%</span>
@@ -2737,8 +2774,21 @@ function applyPresentationZoom(val){
  if(label)label.textContent=Math.round(presZoom*100)+'%';
 }
 
+function setPresDockExpanded(expanded){
+ const bar=document.getElementById('presZoomBar');
+ const toggleBtn=document.getElementById('presDockToggleBtn');
+ if(!bar)return;
+ bar.classList.toggle('collapsed',!expanded);
+ if(toggleBtn){
+  toggleBtn.setAttribute('aria-expanded',String(!!expanded));
+  toggleBtn.textContent=expanded?'◀':'☰';
+  toggleBtn.title=expanded?'Sembunyikan Kontrol':'Tampilkan Menu, Zoom & Keluar';
+ }
+}
+
 function setPresentationMode(active){
  document.documentElement.classList.toggle('presentation-active',!!active);
+ setPresDockExpanded(false);
  if(!active){
   const sidebar=document.getElementById('presentationSidebar');
   if(sidebar)sidebar.classList.remove('pres-sidebar-peek');
@@ -2768,6 +2818,26 @@ document.addEventListener('fullscreenchange',()=>{
  }else{
   setPresentationMode(true);
  }
+});
+
+document.getElementById('presDockToggleBtn').addEventListener('click',e=>{
+ e.stopPropagation();
+ const bar=document.getElementById('presZoomBar');
+ if(!bar)return;
+ const willExpand=bar.classList.contains('collapsed');
+ setPresDockExpanded(willExpand);
+ if(!willExpand){
+  const sidebar=document.getElementById('presentationSidebar');
+  if(sidebar)sidebar.classList.remove('pres-sidebar-peek');
+ }
+});
+
+document.addEventListener('click',e=>{
+ if(!document.documentElement.classList.contains('presentation-active'))return;
+ if(e.target.closest('#presZoomBar')||e.target.closest('#presentationSidebar'))return;
+ setPresDockExpanded(false);
+ const sidebar=document.getElementById('presentationSidebar');
+ if(sidebar)sidebar.classList.remove('pres-sidebar-peek');
 });
 
 document.getElementById('presMenuPeekBtn').addEventListener('click',()=>{
