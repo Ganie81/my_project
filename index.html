@@ -103,7 +103,7 @@ td{padding:12px;border-top:1px solid rgba(133,177,216,.12);color:#d9e8f6;font-we
 .qm-cover{background:radial-gradient(ellipse at 78% 22%,rgba(255,174,74,.22),transparent 34%),radial-gradient(ellipse at 16% 82%,rgba(24,205,190,.20),transparent 38%),linear-gradient(128deg,#07182b 0%,#103b55 48%,#09243b 100%);border-color:rgba(255,183,91,.58)}
 .qm-cover .cover-kicker{color:#ffd49b;border-color:rgba(255,190,104,.7);background:rgba(6,27,46,.62)}.qm-cover .cover-line{background:linear-gradient(90deg,transparent,#ffbd70,#28d3c0,transparent)}.qm-cover .cover-meeting{color:#ffe2bd}.qm-cover .cover-bottom{color:#8fe4d9}
 
-/* PAGE 15: DEFECT HANDLING (KOMPAK & TANPA JUDUL KOTAK) */
+/* PAGE 15: DEFECT HANDLING */
 .report-editor{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:13px;background:linear-gradient(145deg,#102a44,#0b1d31);border:1px solid rgba(133,177,216,.2);padding:13px;border-radius:14px}
 .report-editor label{display:grid;gap:6px;flex:1 1 180px;color:#a9bfd5;font-size:11px;font-weight:900}
 .report-editor input,.report-editor select{width:100%;min-width:0;background:#0b2036;color:#f3f8ff;border:1px solid #345875;border-radius:10px;padding:11px;outline:none}
@@ -111,7 +111,7 @@ td{padding:12px;border-top:1px solid rgba(133,177,216,.12);color:#d9e8f6;font-we
 .handling-landscape:before,.handling-landscape:after{content:"";position:absolute;pointer-events:none;z-index:-1;border:1px solid #53d4e82b;border-radius:50%}
 .handling-landscape:before{width:520px;height:520px;right:-190px;top:-260px}.handling-landscape:after{width:380px;height:380px;left:-170px;bottom:-200px}
 .handling-head{text-align:center;position:relative;z-index:1}
-.handling-kicker{display:inline-flex;align-items:center;gap:10px;color:#9bdff0;font-size:10px;font-weight:900;letter-spacing:3.2px;border:1px solid rgba(103,220,235,.4);border-radius:30px;padding:6px 15px;background:rgba(6,27,46,.48);margin-bottom:10px}
+.handling-kicker{display:block;text-align:center;color:#7fa0bd;font-size:9px;font-weight:800;letter-spacing:2.2px;border:0;background:transparent;padding:0;margin:8px auto 0}
 .handling-subtitle-pill{display:inline-block;padding:8px 22px;border-radius:999px;background:linear-gradient(120deg,rgba(54,162,255,.24),rgba(83,212,232,.24));border:1px solid rgba(83,212,232,.6);color:#fff;font-size:clamp(16px,2.3vw,24px);font-weight:950;letter-spacing:1.6px;text-transform:uppercase;box-shadow:0 8px 24px rgba(54,162,255,.2)}
 .handling-date-text{color:#8daec8;font-size:11px;font-weight:800;letter-spacing:1.8px;margin-top:8px}
 .handling-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:16px 0 14px;position:relative;z-index:1}
@@ -331,12 +331,12 @@ html.presentation-active #presentationContent.can-pan{cursor:grab}html.presentat
  </div>
  <div class="handling-landscape" id="handling-paper">
   <div class="handling-head">
-   <div class="handling-kicker">PT BEHAESTEX · DEPARTMENT PRINTING</div>
    <div class="handling-subtitle-pill" id="handling-subtitle">PILIH JENIS DEFECT</div>
    <div class="handling-date-text" id="handling-date"></div>
   </div>
   <div class="handling-grid" id="handling-analysis"><div class="empty">Menunggu data defect...</div></div>
   <div class="handling-foot">QUALITY PERFORMANCE · CONTINUOUS IMPROVEMENT</div>
+  <div class="handling-kicker">PT BEHAESTEX · DEPARTMENT PRINTING</div>
  </div>
 </section>
 
